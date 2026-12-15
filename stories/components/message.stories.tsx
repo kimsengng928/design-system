@@ -15,14 +15,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Overview: Story = { name: "Overview", render: () => <SampleConversation /> }
+export const Overview: Story = { tags: ["!dev"], name: "Overview", render: () => <SampleConversation /> }
 
 export const Incoming: Story = {
+  tags: ["!dev"],
   name: "Incoming (align start)",
   render: () => <ChatMessage from="assistant" name="Assistant" text="Messages from others sit on the left." />,
 }
 
 export const Outgoing: Story = {
+  tags: ["!dev"],
   name: "Outgoing (align end)",
   render: () => <ChatMessage from="user" name="You" text="Your own messages sit on the right." />,
 }

@@ -21,30 +21,36 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Api: Story = {
   name: "Api",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Orientation: Story = {
   name: "Orientation",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Plugin: Story = {
   name: "Plugin",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Size: Story = {
   name: "Size",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Spacing: Story = {
   name: "Spacing",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }

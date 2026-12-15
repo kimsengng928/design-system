@@ -22,35 +22,42 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Disabled: Story = {
   name: "Disabled",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Lg: Story = {
   name: "Lg",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Outline: Story = {
   name: "Outline",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Single: Story = {
   name: "Single",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Sm: Story = {
   name: "Sm",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const Spacing: Story = {
   name: "Spacing",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }

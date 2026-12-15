@@ -25,6 +25,7 @@ type Story = StoryObj<typeof meta>
 const LONG = Array.from({ length: 4 }).flatMap(() => SAMPLE)
 
 export const Overview: Story = {
+  tags: ["!dev"],
   name: "Overview",
   render: () => (
     <div className="h-[420px] w-[560px] max-w-full rounded-xl border">

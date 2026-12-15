@@ -28,65 +28,78 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const AsChild: Story = {
   name: "As Child",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Default: Story = {
   name: "Default",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Destructive: Story = {
   name: "Destructive",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Ghost: Story = {
   name: "Ghost",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Icon: Story = {
   name: "Icon",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const Link: Story = {
   name: "Link",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }
 
 export const Loading: Story = {
   name: "Loading",
+  tags: ["!dev"],
   render: () => <Example7 />,
 }
 
 export const Outline: Story = {
   name: "Outline",
+  tags: ["!dev"],
   render: () => <Example8 />,
 }
 
 export const Rounded: Story = {
   name: "Rounded",
+  tags: ["!dev"],
   render: () => <Example9 />,
 }
 
 export const Secondary: Story = {
   name: "Secondary",
+  tags: ["!dev"],
   render: () => <Example10 />,
 }
 
 export const Size: Story = {
   name: "Size",
+  tags: ["!dev"],
   render: () => <Example11 />,
 }
 
 export const WithIcon: Story = {
   name: "With Icon",
+  tags: ["!dev"],
   render: () => <Example12 />,
 }

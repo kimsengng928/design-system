@@ -31,6 +31,7 @@ function Form() {
 }
 
 export const RightToLeft: Story = {
+  tags: ["!dev"],
   name: "Right to left",
   render: () => (
     <DirectionProvider dir="rtl">

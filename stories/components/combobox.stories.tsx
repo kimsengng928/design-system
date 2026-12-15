@@ -19,20 +19,24 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const DropdownMenu: Story = {
   name: "Dropdown Menu",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Popover: Story = {
   name: "Popover",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Responsive: Story = {
   name: "Responsive",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }

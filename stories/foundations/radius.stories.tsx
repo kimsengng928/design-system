@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 const meta = {
   title: "Foundations/Radius",
+  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Corner radius. Every size is calculated from the single --radius token (0.625rem), so changing it rescales all corners." } },
   },
@@ -23,6 +24,7 @@ const SIZES = [
 ]
 
 export const Scale: Story = {
+  tags: ["!dev"],
   name: "Scale",
   render: () => (
     <div className="flex flex-wrap gap-6">

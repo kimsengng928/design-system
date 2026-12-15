@@ -12,6 +12,7 @@ const ref = (v: string) => v.replace(/^\{color\.|\}$/g, "")
 
 const meta = {
   title: "Foundations/Colors",
+  tags: ["autodocs"],
   parameters: {
     layout: "padded",
     docs: {
@@ -31,6 +32,7 @@ function Swatch({ cssVar, className = "size-12" }: { cssVar: string; className?:
 }
 
 export const Semantic: Story = {
+  tags: ["!dev"],
   name: "Semantic tokens",
   render: () => (
     <div className="grid max-w-4xl gap-1">
@@ -56,6 +58,7 @@ export const Semantic: Story = {
 }
 
 export const Primitive: Story = {
+  tags: ["!dev"],
   name: "Primitive colours",
   render: () => (
     <div className="grid gap-3">

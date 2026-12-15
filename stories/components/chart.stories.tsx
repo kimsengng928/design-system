@@ -21,30 +21,36 @@ type Story = StoryObj<typeof meta>
 
 export const BarDemo: Story = {
   name: "Bar Demo",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const BarDemoAxis: Story = {
   name: "Bar Demo Axis",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const BarDemoGrid: Story = {
   name: "Bar Demo Grid",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const BarDemoLegend: Story = {
   name: "Bar Demo Legend",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const BarDemoTooltip: Story = {
   name: "Bar Demo Tooltip",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const TooltipDemo: Story = {
   name: "Tooltip Demo",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }

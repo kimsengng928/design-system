@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { Preview } from "@storybook/react-vite"
-import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks"
+import { Description, DocsContainer, Stories, Title, type DocsContainerProps } from "@storybook/addon-docs/blocks"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 import { themes } from "storybook/theming"
 import { withThemeByClassName } from "@storybook/addon-themes"
@@ -30,7 +30,17 @@ const preview: Preview = {
     layout: "centered",
     controls: { expanded: true },
     backgrounds: { disable: true },
-    docs: { container: ThemedDocsContainer },
+    docs: {
+      container: ThemedDocsContainer,
+      // One page per component: title, description, then every variant in turn.
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <Stories title="" includePrimary />
+        </>
+      ),
+    },
     options: {
       storySort: {
         order: ["Introduction", "Foundations", ["Colors", "Radius", "Typography"], "Components", "Patterns"],

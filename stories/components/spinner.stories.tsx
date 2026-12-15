@@ -25,50 +25,60 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Badge: Story = {
   name: "Badge",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Basic: Story = {
   name: "Basic",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Button: Story = {
   name: "Button",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Color: Story = {
   name: "Color",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Custom: Story = {
   name: "Custom",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const Empty: Story = {
   name: "Empty",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }
 
 export const InputGroup: Story = {
   name: "Input Group",
+  tags: ["!dev"],
   render: () => <Example7 />,
 }
 
 export const Item: Story = {
   name: "Item",
+  tags: ["!dev"],
   render: () => <Example8 />,
 }
 
 export const Size: Story = {
   name: "Size",
+  tags: ["!dev"],
   render: () => <Example9 />,
 }

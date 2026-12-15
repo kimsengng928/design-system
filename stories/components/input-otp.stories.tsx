@@ -19,20 +19,24 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Controlled: Story = {
   name: "Controlled",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Pattern: Story = {
   name: "Pattern",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Separator: Story = {
   name: "Separator",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }

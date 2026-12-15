@@ -20,25 +20,30 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Button: Story = {
   name: "Button",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Group: Story = {
   name: "Group",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const InputGroup: Story = {
   name: "Input Group",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Tooltip: Story = {
   name: "Tooltip",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }

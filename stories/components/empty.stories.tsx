@@ -22,35 +22,42 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Avatar: Story = {
   name: "Avatar",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const AvatarGroup: Story = {
   name: "Avatar Group",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Background: Story = {
   name: "Background",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Icon: Story = {
   name: "Icon",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const InputGroup: Story = {
   name: "Input Group",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const Outline: Story = {
   name: "Outline",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }

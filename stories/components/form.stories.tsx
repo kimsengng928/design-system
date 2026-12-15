@@ -25,50 +25,60 @@ type Story = StoryObj<typeof meta>
 
 export const RhfArray: Story = {
   name: "Rhf Array",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const RhfCheckbox: Story = {
   name: "Rhf Checkbox",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const RhfComplex: Story = {
   name: "Rhf Complex",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const RhfDemo: Story = {
   name: "Rhf Demo",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const RhfInput: Story = {
   name: "Rhf Input",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const RhfPassword: Story = {
   name: "Rhf Password",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const RhfRadiogroup: Story = {
   name: "Rhf Radiogroup",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }
 
 export const RhfSelect: Story = {
   name: "Rhf Select",
+  tags: ["!dev"],
   render: () => <Example7 />,
 }
 
 export const RhfSwitch: Story = {
   name: "Rhf Switch",
+  tags: ["!dev"],
   render: () => <Example8 />,
 }
 
 export const RhfTextarea: Story = {
   name: "Rhf Textarea",
+  tags: ["!dev"],
   render: () => <Example9 />,
 }

@@ -17,10 +17,12 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const HorizontalDemo: Story = {
   name: "Horizontal Demo",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }

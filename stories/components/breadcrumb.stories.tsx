@@ -21,30 +21,36 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Dropdown: Story = {
   name: "Dropdown",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Ellipsis: Story = {
   name: "Ellipsis",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Link: Story = {
   name: "Link",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Responsive: Story = {
   name: "Responsive",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Separator: Story = {
   name: "Separator",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }

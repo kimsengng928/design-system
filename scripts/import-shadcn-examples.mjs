@@ -130,7 +130,7 @@ function writeStories(file, storyTitle, description, examples, key) {
     while (used.has(n)) n += "2"
     used.add(n)
     const label = storyName(key, e.name)
-    lines.push(`export const ${n}: Story = {`, `  name: ${JSON.stringify(label)},`, `  render: () => <Example${i} />,`, "}", "")
+    lines.push(`export const ${n}: Story = {`, `  name: ${JSON.stringify(label)},`, `  tags: ["!dev"],`, `  render: () => <Example${i} />,`, "}", "")
   })
   writeFileSync(path, lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"))
 }

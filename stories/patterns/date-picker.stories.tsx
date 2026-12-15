@@ -18,15 +18,18 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const WithPresets: Story = {
   name: "With Presets",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const WithRange: Story = {
   name: "With Range",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }

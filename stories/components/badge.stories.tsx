@@ -19,20 +19,24 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Destructive: Story = {
   name: "Destructive",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const Outline: Story = {
   name: "Outline",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Secondary: Story = {
   name: "Secondary",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }

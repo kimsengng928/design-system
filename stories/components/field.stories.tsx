@@ -27,60 +27,72 @@ type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
   name: "Overview",
+  tags: ["!dev"],
   render: () => <Example0 />,
 }
 
 export const Checkbox: Story = {
   name: "Checkbox",
+  tags: ["!dev"],
   render: () => <Example1 />,
 }
 
 export const ChoiceCard: Story = {
   name: "Choice Card",
+  tags: ["!dev"],
   render: () => <Example2 />,
 }
 
 export const Fieldset: Story = {
   name: "Fieldset",
+  tags: ["!dev"],
   render: () => <Example3 />,
 }
 
 export const Group: Story = {
   name: "Group",
+  tags: ["!dev"],
   render: () => <Example4 />,
 }
 
 export const Input: Story = {
   name: "Input",
+  tags: ["!dev"],
   render: () => <Example5 />,
 }
 
 export const Radio: Story = {
   name: "Radio",
+  tags: ["!dev"],
   render: () => <Example6 />,
 }
 
 export const Responsive: Story = {
   name: "Responsive",
+  tags: ["!dev"],
   render: () => <Example7 />,
 }
 
 export const Select: Story = {
   name: "Select",
+  tags: ["!dev"],
   render: () => <Example8 />,
 }
 
 export const Slider: Story = {
   name: "Slider",
+  tags: ["!dev"],
   render: () => <Example9 />,
 }
 
 export const Switch: Story = {
   name: "Switch",
+  tags: ["!dev"],
   render: () => <Example10 />,
 }
 
 export const Textarea: Story = {
   name: "Textarea",
+  tags: ["!dev"],
   render: () => <Example11 />,
 }
