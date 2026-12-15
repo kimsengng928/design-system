@@ -30,8 +30,18 @@ The default values reproduce shadcn's **Neutral** theme exactly (checked token b
 | `docs/components.md` | All 61 components, what each is for, and the semantic tokens it uses |
 | `docs/component-token-map.json` | The same component map as data, for tools and AI agents |
 | `components/ui/` | The design system's own copy of all 61 shadcn components, changed so every colour comes from a token (see below) |
+| `stories/`, `.storybook/` | Storybook: one page per component with all its variants, plus Foundations (colours, radius, typography) |
 | `AGENTS.md` | Rules for AI agents: use only these components and tokens, and ask before inventing anything |
 | `scripts/` | Build and mapping scripts (Node 20+, no dependencies) |
+
+## Storybook
+
+Storybook shows every component and its variants, plus the colour tokens and radius scale, with a light/dark switch in the toolbar.
+
+- **Online:** published to GitHub Pages by `.github/workflows/storybook.yml` on every push to `main`.
+- **On your computer:** `npm install`, then `npm run storybook` and open http://localhost:6006.
+
+Most stories are shadcn/ui's own examples, copied into `stories/examples/` by `npm run import-examples -- <path to a shadcn-ui checkout>`. Stories marked "hand-written" (Message, Message Scroller, Direction, Colors, Radius) are kept when you re-import.
 
 ## Use it in an app
 

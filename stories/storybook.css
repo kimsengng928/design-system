@@ -1,0 +1,17 @@
+/* Storybook uses the same tokens.css that apps use, so what you see here is what apps get. */
+@import "../dist/tokens.css";
+
+@source "../components";
+@source "../stories";
+
+html,
+body {
+  @apply bg-background text-foreground;
+}
+
+/* Let full-width examples (cards, forms) take their natural max width in centered stories. */
+.sb-main-centered #storybook-root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

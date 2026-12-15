@@ -46,6 +46,8 @@ lines.push(
   "/* Use in place of the colour and radius block of shadcn's globals.css (Tailwind CSS v4). */",
   "",
   '@import "tailwindcss";',
+  '@import "tw-animate-css"; /* animations used by dialogs, menus, accordions */',
+  '@import "shadcn/tailwind.css"; /* shadcn variants (data-open, data-checked ...) and keyframes */',
   "",
   "@custom-variant dark (&:is(.dark *));",
   "",

@@ -4,14 +4,67 @@
   "private": true,
   "description": "Design system built on shadcn/ui: primitive and semantic tokens, and a map of which tokens every component uses.",
   "type": "module",
-  "files": ["dist", "tokens", "docs", "AGENTS.md"],
+  "files": [
+    "dist",
+    "tokens",
+    "docs",
+    "AGENTS.md"
+  ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./tokens/*": "./tokens/*"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "map-components": "node scripts/map-components.mjs"
+    "map-components": "node scripts/map-components.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "import-examples": "node scripts/import-shadcn-examples.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@hookform/resolvers": "^3.10.0",
+    "@shadcn/react": "^0.3.1",
+    "@tabler/icons-react": "^3.59.0",
+    "@tanstack/react-table": "^9.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.4.0",
+    "embla-carousel-autoplay": "^8.5.2",
+    "embla-carousel-react": "^8.5.2",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^0.474.0",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.8.4",
+    "react": "^19.2.3",
+    "react-day-picker": "^9.14.0",
+    "react-dom": "^19.2.3",
+    "react-hook-form": "^7.93.0",
+    "react-resizable-panels": "^4.27.3",
+    "react-textarea-autosize": "^8.5.9",
+    "recharts": "^3.8.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "vaul": "^1.1.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/addon-themes": "^10.6.10",
+    "@storybook/react-vite": "^10.6.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "shadcn": "^4.24.1",
+    "storybook": "^10.6.10",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
 }
