@@ -297,6 +297,7 @@
   --color-taupe-950: oklch(14.7% 0.004 49.3);
   --color-alpha-white-10: oklch(1 0 0 / 10%);
   --color-alpha-white-15: oklch(1 0 0 / 15%);
+  --color-alpha-black-50: oklch(0 0 0 / 50%);
   --radius-base: 0.625rem;
 }
 
@@ -317,9 +318,11 @@
   --accent: var(--color-neutral-100);
   --accent-foreground: var(--color-neutral-900);
   --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-white);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
   --ring: var(--color-neutral-400);
+  --overlay: var(--color-alpha-black-50);
   --chart-1: var(--color-neutral-300);
   --chart-2: var(--color-neutral-500);
   --chart-3: var(--color-neutral-600);
@@ -353,9 +356,11 @@
   --accent: var(--color-neutral-800);
   --accent-foreground: var(--color-neutral-50);
   --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-white);
   --border: var(--color-alpha-white-10);
   --input: var(--color-alpha-white-15);
   --ring: var(--color-neutral-500);
+  --overlay: var(--color-alpha-black-50);
   --chart-1: var(--color-neutral-300);
   --chart-2: var(--color-neutral-500);
   --chart-3: var(--color-neutral-600);
@@ -389,9 +394,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

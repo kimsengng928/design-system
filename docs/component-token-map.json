@@ -1,5 +1,5 @@
 {
-  "$source": "shadcn-ui/ui (new-york-v4 style, commit c666d3c, 8 Dec 2026)",
+  "$source": "components/ui in this repo (shadcn/ui new-york-v4, commit c666d3c, 8 Dec 2026, with hardcoded colours linked to tokens)",
   "components": {
     "accordion": {
       "description": "Stacked headings that expand to show or hide content.",
@@ -35,15 +35,16 @@
         ],
         "muted-foreground": [
           "text"
+        ],
+        "overlay": [
+          "background"
         ]
       },
       "radius": [
         "lg",
         "md"
       ],
-      "hardcoded": [
-        "bg-black/50"
-      ],
+      "hardcoded": [],
       "builtOn": [
         "button"
       ]
@@ -162,6 +163,9 @@
           "border",
           "focus ring"
         ],
+        "destructive-foreground": [
+          "text"
+        ],
         "foreground": [
           "text"
         ],
@@ -186,9 +190,7 @@
       "radius": [
         "full"
       ],
-      "hardcoded": [
-        "text-white"
-      ],
+      "hardcoded": [],
       "builtOn": []
     },
     "breadcrumb": {
@@ -303,6 +305,9 @@
           "border",
           "focus ring"
         ],
+        "destructive-foreground": [
+          "text"
+        ],
         "input": [
           "background",
           "border"
@@ -328,9 +333,7 @@
       "radius": [
         "md"
       ],
-      "hardcoded": [
-        "text-white"
-      ],
+      "hardcoded": [],
       "builtOn": []
     },
     "calendar": {
@@ -608,6 +611,9 @@
         "muted-foreground": [
           "text"
         ],
+        "overlay": [
+          "background"
+        ],
         "ring": [
           "focus ring"
         ]
@@ -615,9 +621,7 @@
       "radius": [
         "lg"
       ],
-      "hardcoded": [
-        "bg-black/50"
-      ],
+      "hardcoded": [],
       "builtOn": [
         "button"
       ]
@@ -643,15 +647,16 @@
         ],
         "muted-foreground": [
           "text"
+        ],
+        "overlay": [
+          "background"
         ]
       },
       "radius": [
         "full",
         "lg"
       ],
-      "hardcoded": [
-        "bg-black/50"
-      ],
+      "hardcoded": [],
       "builtOn": []
     },
     "dropdown-menu": {
@@ -1251,6 +1256,9 @@
         "muted-foreground": [
           "text"
         ],
+        "overlay": [
+          "background"
+        ],
         "ring": [
           "focus ring"
         ],
@@ -1259,9 +1267,7 @@
         ]
       },
       "radius": [],
-      "hardcoded": [
-        "bg-black/50"
-      ],
+      "hardcoded": [],
       "builtOn": []
     },
     "sidebar": {
@@ -1323,6 +1329,9 @@
     "slider": {
       "description": "Choose a value or range by dragging.",
       "tokens": {
+        "background": [
+          "background"
+        ],
         "muted": [
           "background"
         ],
@@ -1337,9 +1346,7 @@
       "radius": [
         "full"
       ],
-      "hardcoded": [
-        "bg-white"
-      ],
+      "hardcoded": [],
       "builtOn": []
     },
     "sonner": {

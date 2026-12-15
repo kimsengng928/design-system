@@ -100,9 +100,9 @@ md.push(
   "",
   "## Gaps: colours that skip the tokens",
   "",
-  "These come from shadcn itself. They will not change when you re-theme, so consider adding a semantic token for each (for example `overlay` for the modal backdrop and `destructive-foreground` for text on destructive).",
+  "Colours here do not come straight from a semantic token. A hardcoded colour will not change when you re-theme, so link it to a token. A tint computed from a token (such as the chat bubble's) does follow the theme, because it is calculated from that token.",
   "",
-  "| Component | Hardcoded colour |",
+  "| Component | Colour not taken straight from a token |",
   "|---|---|"
 );
 for (const [name, c] of Object.entries(result)) {

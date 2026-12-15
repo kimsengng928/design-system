@@ -23,9 +23,11 @@ Semantic tokens are what components use. Each one points to a primitive token, a
 | `--accent` | Hover and highlighted states (menu items, ghost button hover). | `color.neutral.100` (oklch(97% 0 0)) | `color.neutral.800` (oklch(26.9% 0 0)) |
 | `--accent-foreground` | Text on accent. | `color.neutral.900` (oklch(20.5% 0 0)) | `color.neutral.50` (oklch(98.5% 0 0)) |
 | `--destructive` | Errors and destructive actions. | `color.red.600` (oklch(57.7% 0.245 27.325)) | `color.red.400` (oklch(70.4% 0.191 22.216)) |
+| `--destructive-foreground` | Text and icons on destructive (destructive button and badge). | `color.white` (oklch(1 0 0)) | `color.white` (oklch(1 0 0)) |
 | `--border` | Default border and divider colour. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-10` (oklch(1 0 0 / 10%)) |
 | `--input` | Border of form controls. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-15` (oklch(1 0 0 / 15%)) |
 | `--ring` | Focus ring. | `color.neutral.400` (oklch(70.8% 0 0)) | `color.neutral.500` (oklch(55.6% 0 0)) |
+| `--overlay` | Backdrop behind dialogs, alert dialogs, drawers and sheets. | `color.alpha.black-50` (oklch(0 0 0 / 50%)) | `color.alpha.black-50` (oklch(0 0 0 / 50%)) |
 | `--chart-1` | Chart series 1. | `color.neutral.300` (oklch(87% 0 0)) | `color.neutral.300` (oklch(87% 0 0)) |
 | `--chart-2` | Chart series 2. | `color.neutral.500` (oklch(55.6% 0 0)) | `color.neutral.500` (oklch(55.6% 0 0)) |
 | `--chart-3` | Chart series 3. | `color.neutral.600` (oklch(43.9% 0 0)) | `color.neutral.600` (oklch(43.9% 0 0)) |
@@ -86,6 +88,7 @@ Colour ramps (50 to 950) for each family below, plus `white`, `black` and two al
 | `color.neutral.950` | `oklch(14.5% 0 0)` |
 | `color.alpha.white-10` | `oklch(1 0 0 / 10%)` |
 | `color.alpha.white-15` | `oklch(1 0 0 / 15%)` |
+| `color.alpha.black-50` | `oklch(0 0 0 / 50%)` |
 | `radius.base` | `0.625rem` |
 
 _Only the families used by the default theme (neutral, red, blue) are listed above; all families are in the JSON._

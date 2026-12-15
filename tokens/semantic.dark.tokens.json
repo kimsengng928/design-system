@@ -62,6 +62,10 @@
       "$value": "{color.red.400}",
       "$description": "Errors and destructive actions."
     },
+    "destructive-foreground": {
+      "$value": "{color.white}",
+      "$description": "Text and icons on destructive (destructive button and badge)."
+    },
     "border": {
       "$value": "{color.alpha.white-10}",
       "$description": "Default border and divider colour."
@@ -73,6 +77,10 @@
     "ring": {
       "$value": "{color.neutral.500}",
       "$description": "Focus ring."
+    },
+    "overlay": {
+      "$value": "{color.alpha.black-50}",
+      "$description": "Backdrop behind dialogs, alert dialogs, drawers and sheets."
     },
     "chart-1": {
       "$value": "{color.neutral.300}",

@@ -926,6 +926,10 @@
       "white-15": {
         "$value": "oklch(1 0 0 / 15%)",
         "$description": "White at 15% opacity. Used for input borders on dark surfaces."
+      },
+      "black-50": {
+        "$value": "oklch(0 0 0 / 50%)",
+        "$description": "Black at 50% opacity. Used for the modal backdrop."
       }
     }
   },
