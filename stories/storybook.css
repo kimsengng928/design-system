@@ -15,3 +15,9 @@ body {
   display: flex;
   justify-content: center;
 }
+
+/* Story previews on docs pages use the design system background, so dark mode is readable. */
+.docs-story {
+  background-color: var(--background) !important;
+  color: var(--foreground);
+}

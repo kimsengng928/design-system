@@ -1,4 +1,8 @@
+import * as React from "react"
 import type { Preview } from "@storybook/react-vite"
+import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks"
+import { GLOBALS_UPDATED } from "storybook/internal/core-events"
+import { themes } from "storybook/theming"
 import { withThemeByClassName } from "@storybook/addon-themes"
 
 import { Toaster } from "../components/ui/sonner"
@@ -6,11 +10,27 @@ import { TooltipProvider } from "../components/ui/tooltip"
 
 import "../stories/storybook.css"
 
+// Docs pages have their own (white) background, so switch the docs theme with the toolbar too.
+function ThemedDocsContainer(props: React.PropsWithChildren<DocsContainerProps>) {
+  const context = props.context as unknown as {
+    channel: { on: (e: string, f: (a: { globals: Record<string, unknown> }) => void) => void; off: (e: string, f: unknown) => void }
+    store?: { userGlobals?: { globals?: Record<string, unknown> } }
+  }
+  const [theme, setTheme] = React.useState(context.store?.userGlobals?.globals?.theme ?? "Light")
+  React.useEffect(() => {
+    const onChange = ({ globals }: { globals: Record<string, unknown> }) => setTheme(globals.theme ?? "Light")
+    context.channel.on(GLOBALS_UPDATED, onChange)
+    return () => context.channel.off(GLOBALS_UPDATED, onChange)
+  }, [context.channel])
+  return <DocsContainer {...props} theme={theme === "Dark" ? themes.dark : themes.light} />
+}
+
 const preview: Preview = {
   parameters: {
     layout: "centered",
     controls: { expanded: true },
     backgrounds: { disable: true },
+    docs: { container: ThemedDocsContainer },
     options: {
       storySort: {
         order: ["Introduction", "Foundations", ["Colors", "Radius", "Typography"], "Components", "Patterns"],
