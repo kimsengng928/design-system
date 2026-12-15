@@ -27,7 +27,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { CheckIcon, ClockIcon, CopyIcon, DownloadIcon, FileArchiveIcon, FileCodeIcon, FileSearchIcon, FileTextIcon, FileWarningIcon, PresentationIcon, RefreshCwIcon, TableIcon, XIcon } from "lucide-react"
 
 export default function AttachmentExample() {
   return (
@@ -54,12 +54,7 @@ function AttachmentFiles() {
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileTextIcon"
-                tabler="IconFileText"
-                hugeicons="FileIcon"
-                phosphor="FileTextIcon"
-                remixicon="RiFileTextLine"
+              <FileTextIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -68,24 +63,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="TableIcon"
-                tabler="IconTable"
-                hugeicons="TableIcon"
-                phosphor="TableIcon"
-                remixicon="RiTableLine"
+              <TableIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -94,24 +79,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove customer-import.csv">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileCodeIcon"
-                tabler="IconFileCode"
-                hugeicons="File01Icon"
-                phosphor="FileCodeIcon"
-                remixicon="RiFileCodeLine"
+              <FileCodeIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -120,12 +95,7 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -139,12 +109,7 @@ function AttachmentFiles() {
         <AttachmentGroup className="w-full">
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileTextIcon"
-                tabler="IconFileText"
-                hugeicons="FileIcon"
-                phosphor="FileTextIcon"
-                remixicon="RiFileTextLine"
+              <FileTextIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -153,24 +118,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="TableIcon"
-                tabler="IconTable"
-                hugeicons="TableIcon"
-                phosphor="TableIcon"
-                remixicon="RiTableLine"
+              <TableIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -179,24 +134,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove customer-import.csv">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileCodeIcon"
-                tabler="IconFileCode"
-                hugeicons="File01Icon"
-                phosphor="FileCodeIcon"
-                remixicon="RiFileCodeLine"
+              <FileCodeIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -205,24 +150,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileArchiveIcon"
-                tabler="IconFileZip"
-                hugeicons="File01Icon"
-                phosphor="FileZipIcon"
-                remixicon="RiFileZipLine"
+              <FileArchiveIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -231,24 +166,14 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove source-assets.zip">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="PresentationIcon"
-                tabler="IconPresentation"
-                hugeicons="Presentation01Icon"
-                phosphor="PresentationIcon"
-                remixicon="RiSlideshowLine"
+              <PresentationIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -257,12 +182,7 @@ function AttachmentFiles() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove quarterly-review.key">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -287,12 +207,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove React Documentation">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -303,12 +218,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Tailwind CSS">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -342,12 +252,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Building accessible components">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -359,12 +264,7 @@ function AttachmentContentOnly() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Utility-first CSS framework">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -399,12 +299,7 @@ function AttachmentStates() {
         <div className="flex flex-col gap-2">
           <Attachment state="idle" className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="ClockIcon"
-                tabler="IconClock"
-                hugeicons="Clock01Icon"
-                phosphor="ClockIcon"
-                remixicon="RiTimeLine"
+              <ClockIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -413,12 +308,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove selected-file.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -433,24 +323,14 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove design-system.zip">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="processing" className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileTextIcon"
-                tabler="IconFileText"
-                hugeicons="FileIcon"
-                phosphor="FileTextIcon"
-                remixicon="RiFileTextLine"
+              <FileTextIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -459,24 +339,14 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove market-research.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="error" className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileWarningIcon"
-                tabler="IconFileAlert"
-                hugeicons="FileCorruptIcon"
-                phosphor="FileXIcon"
-                remixicon="RiFileWarningLine"
+              <FileWarningIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -487,33 +357,18 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry upload">
-                <IconPlaceholder
-                  lucide="RefreshCwIcon"
-                  tabler="IconRefresh"
-                  hugeicons="RefreshIcon"
-                  phosphor="ArrowClockwiseIcon"
-                  remixicon="RiRefreshLine"
+                <RefreshCwIcon
                 />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove attachment">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="done" className="w-full">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="CheckIcon"
-                tabler="IconCheck"
-                hugeicons="Tick02Icon"
-                phosphor="CheckIcon"
-                remixicon="RiCheckLine"
+              <CheckIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -522,12 +377,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -541,12 +391,7 @@ function AttachmentStates() {
         <AttachmentGroup className="w-full">
           <Attachment state="idle" orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="ClockIcon"
-                tabler="IconClock"
-                hugeicons="Clock01Icon"
-                phosphor="ClockIcon"
-                remixicon="RiTimeLine"
+              <ClockIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -555,12 +400,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove selected-file.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -575,24 +415,14 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove design-system.zip">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="processing" orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileTextIcon"
-                tabler="IconFileText"
-                hugeicons="FileIcon"
-                phosphor="FileTextIcon"
-                remixicon="RiFileTextLine"
+              <FileTextIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -601,24 +431,14 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove market-research.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="error" orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="FileWarningIcon"
-                tabler="IconFileAlert"
-                hugeicons="FileCorruptIcon"
-                phosphor="FileXIcon"
-                remixicon="RiFileWarningLine"
+              <FileWarningIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -627,33 +447,18 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry financial-model.xlsx">
-                <IconPlaceholder
-                  lucide="RefreshCwIcon"
-                  tabler="IconRefresh"
-                  hugeicons="RefreshIcon"
-                  phosphor="ArrowClockwiseIcon"
-                  remixicon="RiRefreshLine"
+                <RefreshCwIcon
                 />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove financial-model.xlsx">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
           <Attachment state="done" orientation="vertical">
             <AttachmentMedia>
-              <IconPlaceholder
-                lucide="CheckIcon"
-                tabler="IconCheck"
-                hugeicons="Tick02Icon"
-                phosphor="CheckIcon"
-                remixicon="RiCheckLine"
+              <CheckIcon
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -662,12 +467,7 @@ function AttachmentStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -699,12 +499,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -730,12 +525,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -761,12 +551,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -799,12 +584,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -830,12 +610,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -861,12 +636,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -892,12 +662,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove patio-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -923,12 +688,7 @@ function AttachmentImages() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove house-exterior.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -968,12 +728,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -991,12 +746,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1014,12 +764,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1037,21 +782,11 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry image upload">
-                <IconPlaceholder
-                  lucide="RefreshCwIcon"
-                  tabler="IconRefresh"
-                  hugeicons="RefreshIcon"
-                  phosphor="ArrowClockwiseIcon"
-                  remixicon="RiRefreshLine"
+                <RefreshCwIcon
                 />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove attachment">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1069,12 +804,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1099,12 +829,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1122,12 +847,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1145,12 +865,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1168,21 +883,11 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry office-reference.jpg">
-                <IconPlaceholder
-                  lucide="RefreshCwIcon"
-                  tabler="IconRefresh"
-                  hugeicons="RefreshIcon"
-                  phosphor="ArrowClockwiseIcon"
-                  remixicon="RiRefreshLine"
+                <RefreshCwIcon
                 />
               </AttachmentAction>
               <AttachmentAction aria-label="Remove office-reference.jpg">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1200,12 +905,7 @@ function AttachmentImageStates() {
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
-                <IconPlaceholder
-                  lucide="XIcon"
-                  tabler="IconX"
-                  hugeicons="Cancel01Icon"
-                  phosphor="XIcon"
-                  remixicon="RiCloseLine"
+                <XIcon
                 />
               </AttachmentAction>
             </AttachmentActions>
@@ -1221,12 +921,7 @@ function AttachmentSizes() {
     <Example title="Sizes" className="gap-3">
       <Attachment size="default" className="w-full">
         <AttachmentMedia>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileText"
-            hugeicons="FileIcon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </AttachmentMedia>
         <AttachmentContent>
@@ -1236,12 +931,7 @@ function AttachmentSizes() {
       </Attachment>
       <Attachment size="sm" className="w-full">
         <AttachmentMedia>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileText"
-            hugeicons="FileIcon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </AttachmentMedia>
         <AttachmentContent>
@@ -1251,12 +941,7 @@ function AttachmentSizes() {
       </Attachment>
       <Attachment size="xs" className="w-full">
         <AttachmentMedia>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileText"
-            hugeicons="FileIcon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </AttachmentMedia>
         <AttachmentContent>
@@ -1273,12 +958,7 @@ function AttachmentScrollableGroup() {
       <AttachmentGroup className="w-full">
         <Attachment className="w-64">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileTextIcon"
-              tabler="IconFileText"
-              hugeicons="FileIcon"
-              phosphor="FileTextIcon"
-              remixicon="RiFileTextLine"
+            <FileTextIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1287,12 +967,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove briefing-notes.pdf">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1310,24 +985,14 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove workspace.png">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment className="w-64">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="TableIcon"
-              tabler="IconTable"
-              hugeicons="TableIcon"
-              phosphor="TableIcon"
-              remixicon="RiTableLine"
+            <TableIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1336,24 +1001,14 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove customers.csv">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment className="w-64">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileCodeIcon"
-              tabler="IconFileCode"
-              hugeicons="File01Icon"
-              phosphor="FileCodeIcon"
-              remixicon="RiFileCodeLine"
+            <FileCodeIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1362,12 +1017,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove renderer.tsx">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1376,12 +1026,7 @@ function AttachmentScrollableGroup() {
       <AttachmentGroup className="w-full">
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileTextIcon"
-              tabler="IconFileText"
-              hugeicons="FileIcon"
-              phosphor="FileTextIcon"
-              remixicon="RiFileTextLine"
+            <FileTextIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1390,12 +1035,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove invoice.pdf">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1413,24 +1053,14 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove desk.jpg">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileArchiveIcon"
-              tabler="IconFileZip"
-              hugeicons="File01Icon"
-              phosphor="FileZipIcon"
-              remixicon="RiFileZipLine"
+            <FileArchiveIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1439,12 +1069,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove assets.zip">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1462,24 +1087,14 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove office.jpg">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
         <Attachment orientation="vertical">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileTextIcon"
-              tabler="IconFileText"
-              hugeicons="FileIcon"
-              phosphor="FileTextIcon"
-              remixicon="RiFileTextLine"
+            <FileTextIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1488,12 +1103,7 @@ function AttachmentScrollableGroup() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Remove notes.pdf">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1511,12 +1121,7 @@ function AttachmentTriggers() {
       {isVisible ? (
         <Attachment className="w-full">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileTextIcon"
-              tabler="IconFileText"
-              hugeicons="FileIcon"
-              phosphor="FileTextIcon"
-              remixicon="RiFileTextLine"
+            <FileTextIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1525,24 +1130,14 @@ function AttachmentTriggers() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Download attachment">
-              <IconPlaceholder
-                lucide="DownloadIcon"
-                tabler="IconDownload"
-                hugeicons="Download01Icon"
-                phosphor="DownloadIcon"
-                remixicon="RiDownloadLine"
+              <DownloadIcon
               />
             </AttachmentAction>
             <AttachmentAction
               aria-label="Remove attachment"
               onClick={() => setIsVisible(false)}
             >
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>
@@ -1563,12 +1158,7 @@ function AttachmentTriggers() {
       <Dialog>
         <Attachment className="w-full">
           <AttachmentMedia>
-            <IconPlaceholder
-              lucide="FileSearchIcon"
-              tabler="IconFileSearch"
-              hugeicons="FileSearchIcon"
-              phosphor="FileSearchIcon"
-              remixicon="RiFileSearchLine"
+            <FileSearchIcon
             />
           </AttachmentMedia>
           <AttachmentContent>
@@ -1577,21 +1167,11 @@ function AttachmentTriggers() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Copy link">
-              <IconPlaceholder
-                lucide="CopyIcon"
-                tabler="IconCopy"
-                hugeicons="Copy01Icon"
-                phosphor="CopyIcon"
-                remixicon="RiFileCopyLine"
+              <CopyIcon
               />
             </AttachmentAction>
             <AttachmentAction aria-label="Remove research-summary.pdf">
-              <IconPlaceholder
-                lucide="XIcon"
-                tabler="IconX"
-                hugeicons="Cancel01Icon"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
+              <XIcon
               />
             </AttachmentAction>
           </AttachmentActions>

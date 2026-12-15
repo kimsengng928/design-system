@@ -19,7 +19,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { Marker, MarkerContent } from "@/components/ui/marker"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { ChevronDownIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 
 export default function BubbleExample() {
   return (
@@ -179,12 +179,7 @@ function BubbleCollapsible() {
                     className="gap-1 p-0 text-muted-foreground"
                   >
                     {open ? "Show less" : "Show more"}
-                    <IconPlaceholder
-                      lucide="ChevronDownIcon"
-                      tabler="IconChevronDown"
-                      hugeicons="ArrowDown01Icon"
-                      phosphor="CaretDownIcon"
-                      remixicon="RiArrowDownSLine"
+                    <ChevronDownIcon
                       data-icon="inline-end"
                       className="group-data-open/button:rotate-180"
                     />
@@ -400,12 +395,7 @@ function BubbleReactionsButtons() {
               aria-label="Thumbs up"
               onClick={() => toast("You agree!")}
             >
-              <IconPlaceholder
-                lucide="ThumbsUpIcon"
-                tabler="IconThumbUp"
-                hugeicons="ThumbsUpIcon"
-                phosphor="ThumbsUpIcon"
-                remixicon="RiThumbUpLine"
+              <ThumbsUpIcon
               />
             </Button>
             <Button
@@ -414,12 +404,7 @@ function BubbleReactionsButtons() {
               aria-label="Thumbs down"
               onClick={() => toast("You disagree!")}
             >
-              <IconPlaceholder
-                lucide="ThumbsDownIcon"
-                tabler="IconThumbDown"
-                hugeicons="ThumbsDownIcon"
-                phosphor="ThumbsDownIcon"
-                remixicon="RiThumbDownLine"
+              <ThumbsDownIcon
               />
             </Button>
           </BubbleReactions>

@@ -1,11 +1,11 @@
-import { IconGitBranch } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
+import { GitBranchIcon } from "lucide-react"
 
 export default function ButtonWithIcon() {
   return (
     <Button variant="outline" size="sm">
-      <IconGitBranch /> New Branch
+      <GitBranchIcon /> New Branch
     </Button>
   )
 }

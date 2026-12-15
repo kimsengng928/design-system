@@ -48,7 +48,7 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { BookOpen, BotIcon, ChevronRightIcon, ChevronsUpDownIcon, FrameIcon, MapIcon, PieChartIcon, Settings2Icon, TerminalSquareIcon } from "lucide-react"
 
 export default function SidebarIconExample() {
   const data = {
@@ -76,12 +76,7 @@ export default function SidebarIconExample() {
         title: "Playground",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="TerminalSquareIcon"
-            tabler="IconTerminal2"
-            hugeicons="ComputerTerminalIcon"
-            phosphor="TerminalIcon"
-            remixicon="RiTerminalBoxLine"
+          <TerminalSquareIcon
           />
         ),
         isActive: true,
@@ -104,12 +99,7 @@ export default function SidebarIconExample() {
         title: "Models",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="BotIcon"
-            tabler="IconRobot"
-            hugeicons="RoboticIcon"
-            phosphor="RobotIcon"
-            remixicon="RiRobotLine"
+          <BotIcon
           />
         ),
         items: [
@@ -131,12 +121,7 @@ export default function SidebarIconExample() {
         title: "Documentation",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="BookOpen"
-            tabler="IconBook"
-            hugeicons="BookOpen02Icon"
-            phosphor="BookOpenIcon"
-            remixicon="RiBookOpenLine"
+          <BookOpen
           />
         ),
         items: [
@@ -162,12 +147,7 @@ export default function SidebarIconExample() {
         title: "Settings",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="Settings2Icon"
-            tabler="IconSettings"
-            hugeicons="Settings05Icon"
-            phosphor="GearIcon"
-            remixicon="RiSettingsLine"
+          <Settings2Icon
           />
         ),
         items: [
@@ -195,12 +175,7 @@ export default function SidebarIconExample() {
         name: "Design Engineering",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="FrameIcon"
-            tabler="IconFrame"
-            hugeicons="CropIcon"
-            phosphor="CropIcon"
-            remixicon="RiCropLine"
+          <FrameIcon
           />
         ),
       },
@@ -208,12 +183,7 @@ export default function SidebarIconExample() {
         name: "Sales & Marketing",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="PieChartIcon"
-            tabler="IconChartPie"
-            hugeicons="PieChartIcon"
-            phosphor="ChartPieIcon"
-            remixicon="RiPieChartLine"
+          <PieChartIcon
           />
         ),
       },
@@ -221,12 +191,7 @@ export default function SidebarIconExample() {
         name: "Travel",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="MapIcon"
-            tabler="IconMap"
-            hugeicons="MapsIcon"
-            phosphor="MapTrifoldIcon"
-            remixicon="RiMapLine"
+          <MapIcon
           />
         ),
       },
@@ -287,12 +252,7 @@ export default function SidebarIconExample() {
                         {activeTeam.plan}
                       </span>
                     </div>
-                    <IconPlaceholder
-                      lucide="ChevronsUpDownIcon"
-                      tabler="IconSelector"
-                      hugeicons="UnfoldMoreIcon"
-                      phosphor="CaretUpDownIcon"
-                      remixicon="RiArrowUpDownLine"
+                    <ChevronsUpDownIcon
                     />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
@@ -329,12 +289,7 @@ export default function SidebarIconExample() {
                       <CollapsibleTrigger>
                         {item.icon}
                         <span>{item.title}</span>
-                        <IconPlaceholder
-                          lucide="ChevronRightIcon"
-                          tabler="IconChevronRight"
-                          hugeicons="ArrowRight01Icon"
-                          phosphor="CaretRightIcon"
-                          remixicon="RiArrowRightSLine"
+                        <ChevronRightIcon
                           className="ml-auto transition-transform duration-100 group-data-open/collapsible:rotate-90"
                         />
                       </CollapsibleTrigger>
@@ -395,12 +350,7 @@ export default function SidebarIconExample() {
                         {data.user.email}
                       </span>
                     </div>
-                    <IconPlaceholder
-                      lucide="ChevronsUpDownIcon"
-                      tabler="IconSelector"
-                      hugeicons="UnfoldMoreIcon"
-                      phosphor="CaretUpDownIcon"
-                      remixicon="RiArrowUpDownLine"
+                    <ChevronsUpDownIcon
                     />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>

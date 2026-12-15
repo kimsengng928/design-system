@@ -1,5 +1,3 @@
-import { IconCheck, IconInfoCircle, IconPlus } from "@tabler/icons-react"
-import { ArrowUpIcon, Search } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -21,6 +19,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { ArrowUpIcon, CheckIcon, InfoIcon, PlusIcon, Search } from "lucide-react"
 
 export default function InputGroupDemo() {
   return (
@@ -41,7 +40,7 @@ export default function InputGroupDemo() {
           <Tooltip>
             <TooltipTrigger asChild>
               <InputGroupButton className="rounded-full" size="icon-xs">
-                <IconInfoCircle />
+                <InfoIcon />
               </InputGroupButton>
             </TooltipTrigger>
             <TooltipContent>This is content in a tooltip.</TooltipContent>
@@ -56,7 +55,7 @@ export default function InputGroupDemo() {
             className="rounded-full"
             size="icon-xs"
           >
-            <IconPlus />
+            <PlusIcon />
           </InputGroupButton>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -89,7 +88,7 @@ export default function InputGroupDemo() {
         <InputGroupInput placeholder="@shadcn" />
         <InputGroupAddon align="inline-end">
           <div className="flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <IconCheck className="size-3" />
+            <CheckIcon className="size-3" />
           </div>
         </InputGroupAddon>
       </InputGroup>

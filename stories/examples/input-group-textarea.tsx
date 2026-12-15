@@ -1,9 +1,3 @@
-import {
-  IconBrandJavascript,
-  IconCopy,
-  IconCornerDownLeft,
-  IconRefresh,
-} from "@tabler/icons-react"
 
 import {
   InputGroup,
@@ -12,6 +6,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from "@/components/ui/input-group"
+import { CopyIcon, CornerDownLeftIcon, FileCodeIcon, RefreshCwIcon } from "lucide-react"
 
 export default function InputGroupTextareaExample() {
   return (
@@ -25,19 +20,19 @@ export default function InputGroupTextareaExample() {
         <InputGroupAddon align="block-end" className="border-t">
           <InputGroupText>Line 1, Column 1</InputGroupText>
           <InputGroupButton size="sm" className="ml-auto" variant="default">
-            Run <IconCornerDownLeft />
+            Run <CornerDownLeftIcon />
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="block-start" className="border-b">
           <InputGroupText className="font-mono font-medium">
-            <IconBrandJavascript />
+            <FileCodeIcon />
             script.js
           </InputGroupText>
           <InputGroupButton className="ml-auto" size="icon-xs">
-            <IconRefresh />
+            <RefreshCwIcon />
           </InputGroupButton>
           <InputGroupButton variant="ghost" size="icon-xs">
-            <IconCopy />
+            <CopyIcon />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

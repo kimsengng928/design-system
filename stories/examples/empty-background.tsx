@@ -1,5 +1,3 @@
-import { IconBell } from "@tabler/icons-react"
-import { RefreshCcwIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -10,13 +8,14 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { BellIcon, RefreshCcwIcon } from "lucide-react"
 
 export default function EmptyMuted() {
   return (
     <Empty className="h-full bg-gradient-to-b from-muted/50 from-30% to-background">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconBell />
+          <BellIcon />
         </EmptyMedia>
         <EmptyTitle>No Notifications</EmptyTitle>
         <EmptyDescription>

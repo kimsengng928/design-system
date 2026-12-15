@@ -40,7 +40,7 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { MoreHorizontalIcon } from "lucide-react"
 
 export default function SidebarFloatingExample() {
   const data = {
@@ -201,12 +201,7 @@ export default function SidebarFloatingExample() {
                     <DropdownMenuTrigger asChild>
                       <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
                         {item.title}{" "}
-                        <IconPlaceholder
-                          lucide="MoreHorizontalIcon"
-                          tabler="IconDots"
-                          hugeicons="MoreHorizontalCircle01Icon"
-                          phosphor="DotsThreeOutlineIcon"
-                          remixicon="RiMoreLine"
+                        <MoreHorizontalIcon
                           className="ml-auto"
                         />
                       </SidebarMenuButton>

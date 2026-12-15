@@ -29,7 +29,7 @@ import {
   MarkerIcon,
 } from "@/components/ui/marker"
 import { Spinner } from "@/components/ui/spinner"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { CheckIcon, ChevronRightIcon, CircleUserIcon, ClockIcon, FileTextIcon, GitBranchIcon, SearchIcon } from "lucide-react"
 
 export default function MarkerExamples() {
   return (
@@ -51,12 +51,7 @@ function MarkerExample() {
       </Marker>
       <Marker>
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileDescription"
-            hugeicons="File01Icon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </MarkerIcon>
         <MarkerContent>Marker with icon</MarkerContent>
@@ -81,12 +76,7 @@ function MarkerExample() {
       <Marker asChild>
         <a href="#">
           <MarkerIcon>
-            <IconPlaceholder
-              lucide="GitBranchIcon"
-              tabler="IconGitBranch"
-              hugeicons="GitBranchIcon"
-              phosphor="GitBranchIcon"
-              remixicon="RiGitBranchLine"
+            <GitBranchIcon
             />
           </MarkerIcon>
           <MarkerContent>Marker as a link</MarkerContent>
@@ -98,36 +88,21 @@ function MarkerExample() {
           className="transition-colors hover:text-foreground"
         >
           <MarkerIcon>
-            <IconPlaceholder
-              lucide="ClockIcon"
-              tabler="IconClock"
-              hugeicons="Clock01Icon"
-              phosphor="ClockIcon"
-              remixicon="RiTimeLine"
+            <ClockIcon
             />
           </MarkerIcon>
           <MarkerContent className="flex-1">
             <div>Marker as a button</div>
           </MarkerContent>
           <MarkerIcon>
-            <IconPlaceholder
-              lucide="ChevronRightIcon"
-              tabler="IconChevronRight"
-              hugeicons="ArrowRight01Icon"
-              phosphor="CaretRightIcon"
-              remixicon="RiArrowRightSLine"
+            <ChevronRightIcon
             />
           </MarkerIcon>
         </button>
       </Marker>
       <Marker>
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="CircleUserIcon"
-            tabler="IconUserCircle"
-            hugeicons="UserCircleIcon"
-            phosphor="UserCircleIcon"
-            remixicon="RiUserSmileLine"
+          <CircleUserIcon
           />
         </MarkerIcon>
         <MarkerContent>Rhea joined the chat</MarkerContent>
@@ -139,12 +114,7 @@ function MarkerExample() {
       </Marker>
       <Marker className="flex-col">
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileDescription"
-            hugeicons="File01Icon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </MarkerIcon>
         <MarkerContent>Marker with icon at the top</MarkerContent>
@@ -158,36 +128,21 @@ function MarkerBorder() {
     <Example title="Border" className="gap-3">
       <Marker variant="border">
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="GitBranchIcon"
-            tabler="IconGitBranch"
-            hugeicons="GitBranchIcon"
-            phosphor="GitBranchIcon"
-            remixicon="RiGitBranchLine"
+          <GitBranchIcon
           />
         </MarkerIcon>
         <MarkerContent>Switched to release-candidate</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="SearchIcon"
-            tabler="IconSearch"
-            hugeicons="Search01Icon"
-            phosphor="MagnifyingGlassIcon"
-            remixicon="RiSearchLine"
+          <SearchIcon
           />
         </MarkerIcon>
         <MarkerContent>Reviewed 8 related files</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="FileTextIcon"
-            tabler="IconFileDescription"
-            hugeicons="File01Icon"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
+          <FileTextIcon
           />
         </MarkerIcon>
         <MarkerContent>Opened implementation notes</MarkerContent>
@@ -213,12 +168,7 @@ function MarkerSeparator() {
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
-          <IconPlaceholder
-            lucide="CheckIcon"
-            tabler="IconCheck"
-            hugeicons="Tick02Icon"
-            phosphor="CheckIcon"
-            remixicon="RiCheckLine"
+          <CheckIcon
           />
         </MarkerIcon>
         <MarkerContent>Conversation compacted</MarkerContent>
@@ -231,12 +181,7 @@ function MarkerSeparator() {
       <Marker variant="separator">
         <MarkerContent>
           <Button variant="outline">
-            <IconPlaceholder
-              lucide="GitBranchIcon"
-              tabler="IconGitBranch"
-              hugeicons="GitBranchIcon"
-              phosphor="GitBranchIcon"
-              remixicon="RiGitBranchLine"
+            <GitBranchIcon
             />
             Button
           </Button>
@@ -254,12 +199,7 @@ function MarkerAccordion() {
           <AccordionTrigger>
             <Marker>
               <MarkerIcon>
-                <IconPlaceholder
-                  lucide="ClockIcon"
-                  tabler="IconClock"
-                  hugeicons="Clock01Icon"
-                  phosphor="ClockIcon"
-                  remixicon="RiTimeLine"
+                <ClockIcon
                 />
               </MarkerIcon>
               <MarkerContent>Worked for 42s</MarkerContent>
@@ -285,12 +225,7 @@ function MarkerDrawer() {
         <Marker variant="separator">
           <DrawerTrigger asChild>
             <Button variant="outline">
-              <IconPlaceholder
-                lucide="SearchIcon"
-                tabler="IconSearch"
-                hugeicons="SearchIcon"
-                phosphor="MagnifyingGlassIcon"
-                remixicon="RiSearchLine"
+              <SearchIcon
                 data-icon="inline-start"
               />
               Explored 4 files

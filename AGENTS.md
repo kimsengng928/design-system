@@ -7,17 +7,19 @@ These rules apply to any AI tool (Claude, Cursor, Copilot, Figma Make, v0 and ot
 - Build UI only from the shadcn/ui components listed in [docs/components.md](docs/components.md), styled with the tokens in [dist/tokens.css](dist/tokens.css).
 - Style with **semantic tokens only**: `bg-background`, `text-foreground`, `bg-primary`, `text-muted-foreground`, `border-border`, `ring-ring` and the others in [docs/tokens.md](docs/tokens.md).
 - Before using a component, read its usage guideline in [guidelines/components/](guidelines/README.md): when to use it, what to use instead, and its options.
+- Use **Lucide icons only** (`lucide-react`), as described in [guidelines/foundations/icons.md](guidelines/foundations/icons.md). Colour them with semantic tokens.
 - Use the component's existing variants and sizes. Button variants are `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`. There are no others.
 
 ## Never
 
 - Never use primitive tokens or raw colours in components: no `bg-neutral-900`, `text-blue-600`, `#hex`, `rgb()`, `oklch()` or arbitrary values like `bg-[#123456]`.
 - Never create a new component, and never rebuild an existing one from plain HTML (`<button>`, `<input>`, `<select>`, `<dialog>`).
+- Never use another icon library, an SVG file or an emoji as an icon. If no Lucide icon fits, ask the user (see below). The lint rule in `eslint/design-system.js` blocks other icon libraries.
 - Never add a new token or change a token's value without approval.
 
 ## When something is missing
 
-If the user asks for a component, variant or token that is not in [docs/components.md](docs/components.md) or [docs/tokens.md](docs/tokens.md):
+If the user asks for a component, variant, icon or token that is not in [docs/components.md](docs/components.md) or [docs/tokens.md](docs/tokens.md):
 
 1. **Stop** before writing code.
 2. Tell the user: "_<name>_ isn't in the design system. The closest options are _<A>_ and _<B>_. Do you want to use one of those, or raise a new component request?"

@@ -1,10 +1,10 @@
-import { IconPlus } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
   ButtonGroup,
   ButtonGroupSeparator,
 } from "@/components/ui/button-group"
+import { PlusIcon } from "lucide-react"
 
 export default function ButtonGroupSplit() {
   return (
@@ -12,7 +12,7 @@ export default function ButtonGroupSplit() {
       <Button variant="secondary">Button</Button>
       <ButtonGroupSeparator />
       <Button size="icon" variant="secondary">
-        <IconPlus />
+        <PlusIcon />
       </Button>
     </ButtonGroup>
   )

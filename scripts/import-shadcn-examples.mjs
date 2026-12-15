@@ -37,13 +37,56 @@ const SKIP = [
   "./form-next-", "react-day-picker/persian", "use-copy-to-clipboard", "@/lib/ai", "@ai-sdk/", "message-parts",
 ]
 
+// Lucide is the design system's only icon set. Tabler icons and shadcn's
+// IconPlaceholder (which can switch libraries) are converted to Lucide.
+const LUCIDE = await import(join(root, "node_modules/lucide-react/dist/esm/lucide-react.js"))
+const TABLER_TO_LUCIDE = {
+  IconCheck: "CheckIcon", IconInfoCircle: "InfoIcon", IconPlus: "PlusIcon", IconFolderCode: "FolderCodeIcon",
+  IconGitBranch: "GitBranchIcon", IconCloud: "CloudIcon", IconBell: "BellIcon",
+  IconBrandJavascript: "FileCodeIcon", IconRefresh: "RefreshCwIcon",
+}
+function toLucide(code) {
+  const needed = new Set()
+  // <IconPlaceholder lucide="XIcon" tabler="..." ... />  ->  <XIcon ... />
+  code = code.replace(/<IconPlaceholder\b([^>]*?)\/>/gs, (_, attrs) => {
+    const name = attrs.match(/lucide="([A-Za-z0-9]+)"/)?.[1] ?? "SquareIcon"
+    needed.add(name)
+    const rest = attrs.replace(/\s*(lucide|tabler|hugeicons|phosphor|remixicon)="[^"]*"/g, "")
+    return `<${name}${rest}/>`
+  })
+  code = code.replace(/^import \{ IconPlaceholder \} from "[^"]+"\n/m, "")
+  // Tabler imports -> Lucide
+  code = code.replace(/^import \{([^}]*)\} from "@tabler\/icons-react"\n/m, (_, names) => {
+    for (const n of names.split(",").map((x) => x.trim()).filter(Boolean)) {
+      if (!TABLER_TO_LUCIDE[n]) {
+        const guess = n.replace(/^Icon/, "") + "Icon"
+        if (!LUCIDE[guess]) throw new Error(`No Lucide icon for Tabler ${n}; add it to TABLER_TO_LUCIDE`)
+        TABLER_TO_LUCIDE[n] = guess
+      }
+      needed.add(TABLER_TO_LUCIDE[n])
+    }
+    return ""
+  })
+  for (const [t, l] of Object.entries(TABLER_TO_LUCIDE)) code = code.replace(new RegExp(`<${t}\\b`, "g"), `<${l}`)
+  if (!needed.size) return code
+  const existing = code.match(/^import \{([^}]*)\} from "lucide-react"\n/m)
+  if (existing) {
+    for (const n of existing[1].split(",").map((x) => x.trim()).filter(Boolean)) needed.add(n)
+    code = code.replace(existing[0], "")
+  }
+  const line = `import { ${[...needed].sort().join(", ")} } from "lucide-react"\n`
+  // put it after the last import statement
+  const imports = [...code.matchAll(/^import [\s\S]*? from "[^"]+"\n/gm)]
+  const at = imports.length ? imports[imports.length - 1].index + imports[imports.length - 1][0].length : 0
+  return code.slice(0, at) + line + code.slice(at)
+}
+
 function rewrite(code) {
-  return code
+  return toLucide(code)
     .replace(/@\/registry\/new-york-v4\/ui\//g, "@/components/ui/")
     .replace(/@\/registry\/bases\/radix\/ui\//g, "@/components/ui/")
     .replace(/@\/registry\/new-york-v4\/hooks\//g, "@/hooks/")
     .replace(/@\/registry\/bases\/radix\/components\/example/g, "@/stories/lib/example")
-    .replace(/@\/app\/\(create\)\/components\/icon-placeholder/g, "@/stories/lib/icon-placeholder")
     .replace(/from "cn"/g, 'from "@/lib/utils"')
 }
 

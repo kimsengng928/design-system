@@ -1,9 +1,3 @@
-import {
-  IconBookmark,
-  IconHeart,
-  IconInbox,
-  IconStar,
-} from "@tabler/icons-react"
 
 import {
   Empty,
@@ -12,6 +6,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { BookmarkIcon, HeartIcon, InboxIcon, StarIcon } from "lucide-react"
 
 export default function EmptyIcon() {
   return (
@@ -19,7 +14,7 @@ export default function EmptyIcon() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <IconInbox />
+            <InboxIcon />
           </EmptyMedia>
           <EmptyTitle>No messages</EmptyTitle>
           <EmptyDescription>
@@ -31,7 +26,7 @@ export default function EmptyIcon() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <IconStar />
+            <StarIcon />
           </EmptyMedia>
           <EmptyTitle>No favorites</EmptyTitle>
           <EmptyDescription>
@@ -43,7 +38,7 @@ export default function EmptyIcon() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <IconHeart />
+            <HeartIcon />
           </EmptyMedia>
           <EmptyTitle>No likes yet</EmptyTitle>
           <EmptyDescription>
@@ -55,7 +50,7 @@ export default function EmptyIcon() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <IconBookmark />
+            <BookmarkIcon />
           </EmptyMedia>
           <EmptyTitle>No bookmarks</EmptyTitle>
           <EmptyDescription>

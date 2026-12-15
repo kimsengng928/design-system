@@ -32,6 +32,7 @@ The default values reproduce shadcn's **Neutral** theme exactly (checked token b
 | `guidelines/` | Usage guidelines, one file per component: when to use it, when to use something else, options, accessibility. Shown on each Storybook page and read by AI agents |
 | `components/ui/` | The design system's own copy of all 61 shadcn components, changed so every colour comes from a token (see below) |
 | `stories/`, `.storybook/` | Storybook: one page per component with all its variants, plus Foundations (colours, radius, typography) |
+| `eslint/design-system.js` | Shared lint rules for apps. Blocks icon libraries other than Lucide |
 | `AGENTS.md` | Rules for AI agents: use only these components and tokens, and ask before inventing anything |
 | `scripts/` | Build and mapping scripts (Node 20+, no dependencies) |
 
@@ -48,8 +49,9 @@ Most stories are shadcn/ui's own examples, copied into `stories/examples/` by `n
 
 1. Set up shadcn/ui in the app as usual (`npx shadcn@latest init`), then add components (`npx shadcn@latest add button card ...`).
 2. Replace the added files in the app's `components/ui/` with the versions from this repo's `components/ui/`, so the token fixes below are included.
-3. Replace the `:root`, `.dark` and `@theme inline` blocks in the app's `globals.css` with the contents of `dist/tokens.css`.
-4. Copy `AGENTS.md` into the app (or reference it from the app's own `AGENTS.md` / `CLAUDE.md`), so AI tools follow the same rules.
+3. Use only Lucide icons (`lucide-react`), and add the shared lint rules to the app's `eslint.config.js`: `import designSystem from "@kimsengng928/design-system/eslint"` then `export default [...designSystem]`.
+4. Replace the `:root`, `.dark` and `@theme inline` blocks in the app's `globals.css` with the contents of `dist/tokens.css`.
+5. Copy `AGENTS.md` into the app (or reference it from the app's own `AGENTS.md` / `CLAUDE.md`), so AI tools follow the same rules.
 
 ## Change the theme
 

@@ -27,7 +27,7 @@ function ThemedDocsContainer(props: React.PropsWithChildren<DocsContainerProps>)
 
 // Usage guidelines live in guidelines/components/<name>.md (also read by AI agents).
 // Each component's docs page shows its file under the title.
-const GUIDELINES = import.meta.glob("../guidelines/components/*.md", {
+const GUIDELINES = import.meta.glob("../guidelines/*/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -37,7 +37,8 @@ function Usage() {
   const { preparedMeta } = useOf("meta")
   const [section, name = ""] = preparedMeta.title.split("/")
   const slug = name.toLowerCase().replace(/\s+/g, "-")
-  const md = section === "Components" ? GUIDELINES[`../guidelines/components/${slug}.md`] : undefined
+  const folder = { Components: "components", Foundations: "foundations" }[section]
+  const md = folder ? GUIDELINES[`../guidelines/${folder}/${slug}.md`] : undefined
   if (!md) return <Description />
   // Drop the file's own H1; the page already shows the title.
   return <Markdown>{md.replace(/^# .*\n+/, "")}</Markdown>
@@ -61,7 +62,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", ["Colors", "Radius", "Typography"], "Components", "Patterns"],
+        order: ["Introduction", "Foundations", ["Colors", "Typography", "Icons", "Radius"], "Components", "Patterns"],
       },
     },
   },

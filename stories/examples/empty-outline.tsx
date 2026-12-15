@@ -1,4 +1,3 @@
-import { IconCloud } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -9,13 +8,14 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { CloudIcon } from "lucide-react"
 
 export default function EmptyOutline() {
   return (
     <Empty className="border border-dashed">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconCloud />
+          <CloudIcon />
         </EmptyMedia>
         <EmptyTitle>Cloud Storage Empty</EmptyTitle>
         <EmptyDescription>

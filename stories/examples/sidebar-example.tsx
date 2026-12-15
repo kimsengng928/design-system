@@ -35,7 +35,7 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon } from "lucide-react"
 
 export default function SidebarExample() {
   const data = {
@@ -189,12 +189,7 @@ export default function SidebarExample() {
                         <ItemDescription>v{selectedVersion}</ItemDescription>
                       </ItemContent>
                       <ItemActions>
-                        <IconPlaceholder
-                          lucide="ChevronsUpDownIcon"
-                          tabler="IconSelector"
-                          hugeicons="UnfoldMoreIcon"
-                          phosphor="CaretUpDownIcon"
-                          remixicon="RiArrowUpDownLine"
+                        <ChevronsUpDownIcon
                         />
                       </ItemActions>
                     </Item>
@@ -209,12 +204,7 @@ export default function SidebarExample() {
                       >
                         v{version}{" "}
                         {version === selectedVersion && (
-                          <IconPlaceholder
-                            lucide="CheckIcon"
-                            tabler="IconCheck"
-                            hugeicons="Tick02Icon"
-                            phosphor="CheckIcon"
-                            remixicon="RiCheckLine"
+                          <CheckIcon
                             className="ml-auto"
                           />
                         )}
@@ -236,12 +226,7 @@ export default function SidebarExample() {
                   placeholder="Search the docs..."
                   className="pl-8"
                 />
-                <IconPlaceholder
-                  lucide="SearchIcon"
-                  tabler="IconSearch"
-                  hugeicons="SearchIcon"
-                  phosphor="MagnifyingGlassIcon"
-                  remixicon="RiSearchLine"
+                <SearchIcon
                   className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none"
                 />
               </SidebarGroupContent>

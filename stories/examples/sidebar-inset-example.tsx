@@ -25,7 +25,7 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { IconPlaceholder } from "@/stories/lib/icon-placeholder"
+import { ChartLineIcon, ChevronRightIcon, FileIcon, HomeIcon, LifeBuoy, Send, Settings2Icon, ShoppingBagIcon, ShoppingCartIcon, UserIcon } from "lucide-react"
 
 export default function SidebarInsetExample() {
   const data = {
@@ -34,12 +34,7 @@ export default function SidebarInsetExample() {
         title: "Dashboard",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="HomeIcon"
-            tabler="IconHome"
-            hugeicons="Home01Icon"
-            phosphor="HouseIcon"
-            remixicon="RiHomeLine"
+          <HomeIcon
           />
         ),
         isActive: true,
@@ -58,12 +53,7 @@ export default function SidebarInsetExample() {
         title: "Analytics",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="ChartLineIcon"
-            tabler="IconChartLine"
-            hugeicons="ChartIcon"
-            phosphor="ChartLineIcon"
-            remixicon="RiLineChartLine"
+          <ChartLineIcon
           />
         ),
         items: [
@@ -81,12 +71,7 @@ export default function SidebarInsetExample() {
         title: "Orders",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="ShoppingBagIcon"
-            tabler="IconShoppingBag"
-            hugeicons="ShoppingBag01Icon"
-            phosphor="BagIcon"
-            remixicon="RiShoppingBagLine"
+          <ShoppingBagIcon
           />
         ),
         items: [
@@ -108,12 +93,7 @@ export default function SidebarInsetExample() {
         title: "Products",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="ShoppingCartIcon"
-            tabler="IconShoppingCart"
-            hugeicons="ShoppingCart01Icon"
-            phosphor="ShoppingCartIcon"
-            remixicon="RiShoppingCartLine"
+          <ShoppingCartIcon
           />
         ),
         items: [
@@ -131,12 +111,7 @@ export default function SidebarInsetExample() {
         title: "Invoices",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="FileIcon"
-            tabler="IconFile"
-            hugeicons="File01Icon"
-            phosphor="FileIcon"
-            remixicon="RiFileLine"
+          <FileIcon
           />
         ),
       },
@@ -144,12 +119,7 @@ export default function SidebarInsetExample() {
         title: "Customers",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="UserIcon"
-            tabler="IconUser"
-            hugeicons="UserIcon"
-            phosphor="UserIcon"
-            remixicon="RiUserLine"
+          <UserIcon
           />
         ),
       },
@@ -157,12 +127,7 @@ export default function SidebarInsetExample() {
         title: "Settings",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="Settings2Icon"
-            tabler="IconSettings"
-            hugeicons="Settings05Icon"
-            phosphor="GearIcon"
-            remixicon="RiSettingsLine"
+          <Settings2Icon
           />
         ),
       },
@@ -172,12 +137,7 @@ export default function SidebarInsetExample() {
         title: "Support",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="LifeBuoy"
-            tabler="IconLifebuoy"
-            hugeicons="ChartRingIcon"
-            phosphor="LifebuoyIcon"
-            remixicon="RiLifebuoyLine"
+          <LifeBuoy
           />
         ),
       },
@@ -185,12 +145,7 @@ export default function SidebarInsetExample() {
         title: "Feedback",
         url: "#",
         icon: (
-          <IconPlaceholder
-            lucide="Send"
-            tabler="IconSend"
-            hugeicons="SentIcon"
-            phosphor="PaperPlaneTiltIcon"
-            remixicon="RiSendPlaneLine"
+          <Send
           />
         ),
       },
@@ -225,12 +180,7 @@ export default function SidebarInsetExample() {
                       <>
                         <CollapsibleTrigger asChild>
                           <SidebarMenuAction className="data-[state=open]:rotate-90">
-                            <IconPlaceholder
-                              lucide="ChevronRightIcon"
-                              tabler="IconChevronRight"
-                              hugeicons="ArrowRight01Icon"
-                              phosphor="CaretRightIcon"
-                              remixicon="RiArrowRightSLine"
+                            <ChevronRightIcon
                             />
                             <span className="sr-only">Toggle</span>
                           </SidebarMenuAction>
