@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { Preview } from "@storybook/react-vite"
-import { Description, DocsContainer, Stories, Title, type DocsContainerProps } from "@storybook/addon-docs/blocks"
+import { Description, DocsContainer, Markdown, Stories, Title, useOf, type DocsContainerProps } from "@storybook/addon-docs/blocks"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 import { themes } from "storybook/theming"
 import { withThemeByClassName } from "@storybook/addon-themes"
@@ -25,6 +25,24 @@ function ThemedDocsContainer(props: React.PropsWithChildren<DocsContainerProps>)
   return <DocsContainer {...props} theme={theme === "Dark" ? themes.dark : themes.light} />
 }
 
+// Usage guidelines live in guidelines/components/<name>.md (also read by AI agents).
+// Each component's docs page shows its file under the title.
+const GUIDELINES = import.meta.glob("../guidelines/components/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>
+
+function Usage() {
+  const { preparedMeta } = useOf("meta")
+  const [section, name = ""] = preparedMeta.title.split("/")
+  const slug = name.toLowerCase().replace(/\s+/g, "-")
+  const md = section === "Components" ? GUIDELINES[`../guidelines/components/${slug}.md`] : undefined
+  if (!md) return <Description />
+  // Drop the file's own H1; the page already shows the title.
+  return <Markdown>{md.replace(/^# .*\n+/, "")}</Markdown>
+}
+
 const preview: Preview = {
   parameters: {
     layout: "centered",
@@ -36,8 +54,8 @@ const preview: Preview = {
       page: () => (
         <>
           <Title />
-          <Description />
-          <Stories title="" includePrimary />
+          <Usage />
+          <Stories title="Examples" includePrimary />
         </>
       ),
     },

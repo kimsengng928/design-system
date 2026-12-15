@@ -29,6 +29,7 @@ The default values reproduce shadcn's **Neutral** theme exactly (checked token b
 | `docs/tokens.md` | Every semantic token, its purpose, and the primitive it points to in light and dark |
 | `docs/components.md` | All 61 components, what each is for, and the semantic tokens it uses |
 | `docs/component-token-map.json` | The same component map as data, for tools and AI agents |
+| `guidelines/` | Usage guidelines, one file per component: when to use it, when to use something else, options, accessibility. Shown on each Storybook page and read by AI agents |
 | `components/ui/` | The design system's own copy of all 61 shadcn components, changed so every colour comes from a token (see below) |
 | `stories/`, `.storybook/` | Storybook: one page per component with all its variants, plus Foundations (colours, radius, typography) |
 | `AGENTS.md` | Rules for AI agents: use only these components and tokens, and ask before inventing anything |

@@ -6,6 +6,7 @@ These rules apply to any AI tool (Claude, Cursor, Copilot, Figma Make, v0 and ot
 
 - Build UI only from the shadcn/ui components listed in [docs/components.md](docs/components.md), styled with the tokens in [dist/tokens.css](dist/tokens.css).
 - Style with **semantic tokens only**: `bg-background`, `text-foreground`, `bg-primary`, `text-muted-foreground`, `border-border`, `ring-ring` and the others in [docs/tokens.md](docs/tokens.md).
+- Before using a component, read its usage guideline in [guidelines/components/](guidelines/README.md): when to use it, what to use instead, and its options.
 - Use the component's existing variants and sizes. Button variants are `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`. There are no others.
 
 ## Never
@@ -20,5 +21,5 @@ If the user asks for a component, variant or token that is not in [docs/componen
 
 1. **Stop** before writing code.
 2. Tell the user: "_<name>_ isn't in the design system. The closest options are _<A>_ and _<B>_. Do you want to use one of those, or raise a new component request?"
-   Pick A and B by matching the request against the "What it is for" column in [docs/components.md](docs/components.md).
+   Pick A and B by matching the request against [guidelines/README.md](guidelines/README.md) and the "When not to use" sections, which name the right alternative.
 3. Wait for the answer. If they want something new, open a GitHub issue in this repository describing the need, instead of building it.
