@@ -15,7 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Overview: Story = { tags: ["!dev"], name: "Overview", render: () => <SampleConversation /> }
+export const Overview: Story = { tags: ["!dev"], name: "Example", render: () => <SampleConversation /> }
 
 export const Incoming: Story = {
   tags: ["!dev"],

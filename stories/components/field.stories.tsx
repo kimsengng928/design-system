@@ -25,8 +25,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Overview: Story = {
-  name: "Overview",
+export const Example: Story = {
+  name: "Example",
   tags: ["!dev"],
   render: () => <Example0 />,
 }
