@@ -1,0 +1,1540 @@
+{
+  "$source": "shadcn-ui/ui (new-york-v4 style, commit c666d3c, 8 Dec 2026)",
+  "components": {
+    "accordion": {
+      "description": "Stacked headings that expand to show or hide content.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "alert-dialog": {
+      "description": "Modal that interrupts the user to confirm an important action.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "border": [
+          "border (default colour)"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "lg",
+        "md"
+      ],
+      "hardcoded": [
+        "bg-black/50"
+      ],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "alert": {
+      "description": "Inline message that calls attention to information or an error.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "card": [
+          "background"
+        ],
+        "card-foreground": [
+          "text"
+        ],
+        "destructive": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "lg"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "aspect-ratio": {
+      "description": "Keeps content (image, video) at a fixed width-to-height ratio.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "attachment": {
+      "description": "File or media attachment card with title, description and actions (chat and messaging).",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "card": [
+          "background"
+        ],
+        "card-foreground": [
+          "text"
+        ],
+        "destructive": [
+          "background",
+          "border",
+          "text"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "lg",
+        "md",
+        "xl"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "avatar": {
+      "description": "User image with a fallback for initials.",
+      "tokens": {
+        "background": [
+          "focus ring"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "background"
+        ],
+        "primary-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "badge": {
+      "description": "Small label for status, count or category.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "border"
+        ],
+        "destructive": [
+          "background",
+          "border",
+          "focus ring"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "primary": [
+          "background",
+          "text"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ],
+        "secondary": [
+          "background"
+        ],
+        "secondary-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [
+        "text-white"
+      ],
+      "builtOn": []
+    },
+    "breadcrumb": {
+      "description": "Shows the current page's location in a hierarchy.",
+      "tokens": {
+        "foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "bubble": {
+      "description": "Chat message bubble, with grouping and reactions.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "border": [
+          "border"
+        ],
+        "card": [
+          "focus ring"
+        ],
+        "destructive": [
+          "background",
+          "text"
+        ],
+        "foreground": [
+          "css variable",
+          "text"
+        ],
+        "input": [
+          "background"
+        ],
+        "muted": [
+          "background",
+          "css variable"
+        ],
+        "primary": [
+          "background",
+          "css variable"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ],
+        "secondary": [
+          "background",
+          "css variable"
+        ],
+        "secondary-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "full",
+        "none",
+        "xl"
+      ],
+      "hardcoded": [
+        "tint computed from --primary"
+      ],
+      "builtOn": []
+    },
+    "button-group": {
+      "description": "Groups related buttons together as one control.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "input": [
+          "background"
+        ],
+        "muted": [
+          "background"
+        ]
+      },
+      "radius": [
+        "md",
+        "none"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "separator"
+      ]
+    },
+    "button": {
+      "description": "Triggers an action. Variants: default, destructive, outline, secondary, ghost, link.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "background": [
+          "background"
+        ],
+        "border": [
+          "border (default colour)"
+        ],
+        "destructive": [
+          "background",
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "primary": [
+          "background",
+          "text"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ],
+        "secondary": [
+          "background"
+        ],
+        "secondary-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [
+        "text-white"
+      ],
+      "builtOn": []
+    },
+    "calendar": {
+      "description": "Date picker grid for choosing a date or range.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "background": [
+          "background"
+        ],
+        "input": [
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "primary": [
+          "background"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "none"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "card": {
+      "description": "Container with header, content and footer.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "card": [
+          "background"
+        ],
+        "card-foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "xl"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "carousel": {
+      "description": "Horizontally scrolling set of slides with previous and next buttons.",
+      "tokens": {},
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "chart": {
+      "description": "Wrapper for Recharts charts that applies chart-1 to chart-5 colours, tooltip and legend.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "border": [
+          "border",
+          "css variable",
+          "icon stroke"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "icon fill"
+        ],
+        "muted-foreground": [
+          "icon fill",
+          "text"
+        ]
+      },
+      "radius": [
+        "lg"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "checkbox": {
+      "description": "Toggle a single option on or off.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "primary": [
+          "background",
+          "border"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "collapsible": {
+      "description": "Show or hide a single section of content.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "combobox": {
+      "description": "Text input with a filterable list of options.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "background"
+        ],
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "foreground": [
+          "focus ring",
+          "text"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button",
+        "input-group"
+      ]
+    },
+    "command": {
+      "description": "Searchable command menu (command palette).",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "dialog"
+      ]
+    },
+    "context-menu": {
+      "description": "Menu that opens on right-click.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "destructive": [
+          "background",
+          "text"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "dialog": {
+      "description": "Modal window over the page.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "background": [
+          "background",
+          "focus ring offset"
+        ],
+        "border": [
+          "border (default colour)"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "lg"
+      ],
+      "hardcoded": [
+        "bg-black/50"
+      ],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "direction": {
+      "description": "Provider that sets left-to-right or right-to-left layout. No visual styling.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "drawer": {
+      "description": "Panel that slides up from the bottom (mobile-friendly dialog).",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "full",
+        "lg"
+      ],
+      "hardcoded": [
+        "bg-black/50"
+      ],
+      "builtOn": []
+    },
+    "dropdown-menu": {
+      "description": "Menu that opens from a button.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "destructive": [
+          "background",
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "empty": {
+      "description": "Empty state with icon, title, description and actions.",
+      "tokens": {
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "text"
+        ]
+      },
+      "radius": [
+        "lg"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "field": {
+      "description": "Form field layout: label, control, description and error message.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "destructive": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "background",
+          "border",
+          "text"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "label",
+        "separator"
+      ]
+    },
+    "form": {
+      "description": "React Hook Form wrapper that connects labels, controls and validation messages.",
+      "tokens": {
+        "destructive": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": [
+        "label"
+      ]
+    },
+    "hover-card": {
+      "description": "Preview card shown on hover over a link.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "input-group": {
+      "description": "Input with attached icons, text or buttons.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "none"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    "input-otp": {
+      "description": "One-time passcode input split into boxes.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "foreground": [
+          "background"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "input": {
+      "description": "Single-line text field.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "background"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "item": {
+      "description": "Flexible list row with media, title, description and actions.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "border": [
+          "border",
+          "border (default colour)"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "separator"
+      ]
+    },
+    "kbd": {
+      "description": "Displays a keyboard key or shortcut.",
+      "tokens": {
+        "background": [
+          "background",
+          "text"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "label": {
+      "description": "Accessible label for a form control.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "marker": {
+      "description": "Inline marker in a message stream, such as a date divider or system note.",
+      "tokens": {
+        "border": [
+          "background",
+          "border"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "menubar": {
+      "description": "Horizontal application menu bar (File, Edit, View).",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "background": [
+          "background"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "destructive": [
+          "background",
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "message-scroller": {
+      "description": "Scroll container for a chat thread that keeps the latest message in view.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "border": [
+          "border"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "background"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "message": {
+      "description": "Chat message layout with avatar, header, content and footer.",
+      "tokens": {
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "native-select": {
+      "description": "Styled browser-native select element.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "primary": [
+          "background"
+        ],
+        "primary-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "navigation-menu": {
+      "description": "Site navigation with dropdown panels.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "background": [
+          "background"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "pagination": {
+      "description": "Page navigation with previous, next and page numbers.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": [
+        "button"
+      ]
+    },
+    "popover": {
+      "description": "Floating panel anchored to a trigger.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "progress": {
+      "description": "Bar showing completion of a task.",
+      "tokens": {
+        "primary": [
+          "background"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "radio-group": {
+      "description": "Choose one option from a set.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "primary": [
+          "icon fill",
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "resizable": {
+      "description": "Panels the user can resize by dragging a handle.",
+      "tokens": {
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "scroll-area": {
+      "description": "Scroll container with custom scrollbars.",
+      "tokens": {
+        "border": [
+          "background"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "select": {
+      "description": "Choose one option from a dropdown list.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "border": [
+          "background",
+          "border (default colour)"
+        ],
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "popover": [
+          "background"
+        ],
+        "popover-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md",
+        "sm"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "separator": {
+      "description": "Horizontal or vertical divider line.",
+      "tokens": {
+        "border": [
+          "background"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "sheet": {
+      "description": "Panel that slides in from an edge of the screen.",
+      "tokens": {
+        "background": [
+          "background",
+          "focus ring offset"
+        ],
+        "border": [
+          "border (default colour)"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "focus ring"
+        ],
+        "secondary": [
+          "background"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [
+        "bg-black/50"
+      ],
+      "builtOn": []
+    },
+    "sidebar": {
+      "description": "App sidebar with groups, menus, collapse and mobile behaviour.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "sidebar": [
+          "background"
+        ],
+        "sidebar-accent": [
+          "background",
+          "css variable"
+        ],
+        "sidebar-accent-foreground": [
+          "text"
+        ],
+        "sidebar-border": [
+          "background",
+          "border",
+          "css variable"
+        ],
+        "sidebar-foreground": [
+          "text"
+        ],
+        "sidebar-ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "lg",
+        "md",
+        "xl"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "button",
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip"
+      ]
+    },
+    "skeleton": {
+      "description": "Placeholder shape shown while content loads.",
+      "tokens": {
+        "accent": [
+          "background"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "slider": {
+      "description": "Choose a value or range by dragging.",
+      "tokens": {
+        "muted": [
+          "background"
+        ],
+        "primary": [
+          "background",
+          "border"
+        ],
+        "ring": [
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [
+        "bg-white"
+      ],
+      "builtOn": []
+    },
+    "sonner": {
+      "description": "Toast notifications (built on the Sonner library).",
+      "tokens": {
+        "border": [
+          "css variable"
+        ],
+        "popover": [
+          "css variable"
+        ],
+        "popover-foreground": [
+          "css variable"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "spinner": {
+      "description": "Animated loading indicator.",
+      "tokens": {},
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "switch": {
+      "description": "On/off toggle for a setting.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "foreground": [
+          "background"
+        ],
+        "input": [
+          "background"
+        ],
+        "primary": [
+          "background"
+        ],
+        "primary-foreground": [
+          "background"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "full"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "table": {
+      "description": "Data table layout: header, rows, cells, footer, caption.",
+      "tokens": {
+        "border": [
+          "border (default colour)"
+        ],
+        "foreground": [
+          "text"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ]
+      },
+      "radius": [],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "tabs": {
+      "description": "Switch between views in the same space.",
+      "tokens": {
+        "background": [
+          "background"
+        ],
+        "foreground": [
+          "background",
+          "text"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring",
+          "outline"
+        ]
+      },
+      "radius": [
+        "lg",
+        "md",
+        "none"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "textarea": {
+      "description": "Multi-line text field.",
+      "tokens": {
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "background",
+          "border"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "toggle-group": {
+      "description": "Set of toggle buttons, single or multiple selection.",
+      "tokens": {},
+      "radius": [
+        "md",
+        "none"
+      ],
+      "hardcoded": [],
+      "builtOn": [
+        "toggle"
+      ]
+    },
+    "toggle": {
+      "description": "Button that switches between on and off.",
+      "tokens": {
+        "accent": [
+          "background"
+        ],
+        "accent-foreground": [
+          "text"
+        ],
+        "destructive": [
+          "border",
+          "focus ring"
+        ],
+        "input": [
+          "border"
+        ],
+        "muted": [
+          "background"
+        ],
+        "muted-foreground": [
+          "text"
+        ],
+        "ring": [
+          "border",
+          "focus ring"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    },
+    "tooltip": {
+      "description": "Short text label shown on hover or focus.",
+      "tokens": {
+        "background": [
+          "text"
+        ],
+        "foreground": [
+          "background",
+          "icon fill"
+        ]
+      },
+      "radius": [
+        "md"
+      ],
+      "hardcoded": [],
+      "builtOn": []
+    }
+  }
+}

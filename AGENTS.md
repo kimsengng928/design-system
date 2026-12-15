@@ -1,0 +1,24 @@
+# Rules for AI agents using this design system
+
+These rules apply to any AI tool (Claude, Cursor, Copilot, Figma Make, v0 and others) building UI with this design system.
+
+## Always
+
+- Build UI only from the shadcn/ui components listed in [docs/components.md](docs/components.md), styled with the tokens in [dist/tokens.css](dist/tokens.css).
+- Style with **semantic tokens only**: `bg-background`, `text-foreground`, `bg-primary`, `text-muted-foreground`, `border-border`, `ring-ring` and the others in [docs/tokens.md](docs/tokens.md).
+- Use the component's existing variants and sizes. Button variants are `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`. There are no others.
+
+## Never
+
+- Never use primitive tokens or raw colours in components: no `bg-neutral-900`, `text-blue-600`, `#hex`, `rgb()`, `oklch()` or arbitrary values like `bg-[#123456]`.
+- Never create a new component, and never rebuild an existing one from plain HTML (`<button>`, `<input>`, `<select>`, `<dialog>`).
+- Never add a new token or change a token's value without approval.
+
+## When something is missing
+
+If the user asks for a component, variant or token that is not in [docs/components.md](docs/components.md) or [docs/tokens.md](docs/tokens.md):
+
+1. **Stop** before writing code.
+2. Tell the user: "_<name>_ isn't in the design system. The closest options are _<A>_ and _<B>_. Do you want to use one of those, or raise a new component request?"
+   Pick A and B by matching the request against the "What it is for" column in [docs/components.md](docs/components.md).
+3. Wait for the answer. If they want something new, open a GitHub issue in this repository describing the need, instead of building it.

@@ -1,0 +1,17 @@
+{
+  "name": "@kimsengng928/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design system built on shadcn/ui: primitive and semantic tokens, and a map of which tokens every component uses.",
+  "type": "module",
+  "files": ["dist", "tokens", "docs", "AGENTS.md"],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens/*": "./tokens/*"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "map-components": "node scripts/map-components.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

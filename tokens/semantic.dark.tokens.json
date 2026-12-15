@@ -1,0 +1,135 @@
+{
+  "$description": "Semantic tokens, dark mode. Each one names a purpose and points to a primitive. Components use only these. Names match shadcn/ui CSS variables.",
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": "{color.neutral.950}",
+      "$description": "Default page background."
+    },
+    "foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Default text colour on background."
+    },
+    "card": {
+      "$value": "{color.neutral.900}",
+      "$description": "Card surface."
+    },
+    "card-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on card."
+    },
+    "popover": {
+      "$value": "{color.neutral.900}",
+      "$description": "Floating surfaces: popover, dropdown, select, tooltip menus."
+    },
+    "popover-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on popover."
+    },
+    "primary": {
+      "$value": "{color.neutral.200}",
+      "$description": "Main brand / call-to-action colour (default button, checked states)."
+    },
+    "primary-foreground": {
+      "$value": "{color.neutral.900}",
+      "$description": "Text and icons on primary."
+    },
+    "secondary": {
+      "$value": "{color.neutral.800}",
+      "$description": "Lower-emphasis actions (secondary button, badge)."
+    },
+    "secondary-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on secondary."
+    },
+    "muted": {
+      "$value": "{color.neutral.800}",
+      "$description": "Subtle backgrounds (tabs list, skeleton areas, table footer)."
+    },
+    "muted-foreground": {
+      "$value": "{color.neutral.400}",
+      "$description": "Secondary text: descriptions, placeholders, helper text."
+    },
+    "accent": {
+      "$value": "{color.neutral.800}",
+      "$description": "Hover and highlighted states (menu items, ghost button hover)."
+    },
+    "accent-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on accent."
+    },
+    "destructive": {
+      "$value": "{color.red.400}",
+      "$description": "Errors and destructive actions."
+    },
+    "border": {
+      "$value": "{color.alpha.white-10}",
+      "$description": "Default border and divider colour."
+    },
+    "input": {
+      "$value": "{color.alpha.white-15}",
+      "$description": "Border of form controls."
+    },
+    "ring": {
+      "$value": "{color.neutral.500}",
+      "$description": "Focus ring."
+    },
+    "chart-1": {
+      "$value": "{color.neutral.300}",
+      "$description": "Chart series 1."
+    },
+    "chart-2": {
+      "$value": "{color.neutral.500}",
+      "$description": "Chart series 2."
+    },
+    "chart-3": {
+      "$value": "{color.neutral.600}",
+      "$description": "Chart series 3."
+    },
+    "chart-4": {
+      "$value": "{color.neutral.700}",
+      "$description": "Chart series 4."
+    },
+    "chart-5": {
+      "$value": "{color.neutral.800}",
+      "$description": "Chart series 5."
+    },
+    "sidebar": {
+      "$value": "{color.neutral.900}",
+      "$description": "Sidebar background."
+    },
+    "sidebar-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text in sidebar."
+    },
+    "sidebar-primary": {
+      "$value": "{color.blue.700}",
+      "$description": "Active / primary item in sidebar."
+    },
+    "sidebar-primary-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on sidebar-primary."
+    },
+    "sidebar-accent": {
+      "$value": "{color.neutral.800}",
+      "$description": "Sidebar item hover."
+    },
+    "sidebar-accent-foreground": {
+      "$value": "{color.neutral.50}",
+      "$description": "Text on sidebar-accent."
+    },
+    "sidebar-border": {
+      "$value": "{color.alpha.white-10}",
+      "$description": "Sidebar borders."
+    },
+    "sidebar-ring": {
+      "$value": "{color.neutral.500}",
+      "$description": "Focus ring in sidebar."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "{radius.base}",
+    "$description": "Corner radius. Components use rounded-sm to rounded-4xl, which are calculated from this."
+  }
+}
