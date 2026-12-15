@@ -49,9 +49,18 @@ const preview: Preview = {
   },
   decorators: [
     // App-level providers that shadcn expects at the root of an app.
-    (Story) => (
+    // Centered stories also get a fixed-width frame: without it, examples that use
+    // w-full (Accordion, Tabs, forms) shrink to fit their content and change width
+    // as they open and close.
+    (Story, context) => (
       <TooltipProvider>
-        <Story />
+        {context.parameters.layout === "fullscreen" ? (
+          <Story />
+        ) : (
+          <div className="mx-auto flex w-full max-w-2xl justify-center">
+            <Story />
+          </div>
+        )}
         <Toaster />
       </TooltipProvider>
     ),

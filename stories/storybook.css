@@ -21,3 +21,9 @@ body {
   background-color: var(--background) !important;
   color: var(--foreground);
 }
+
+/* Docs pages center each story in a shrink-to-fit box; give it the full width so
+   stories keep a stable width (the story frame in preview.tsx then centers them). */
+.docs-story > div {
+  width: 100%;
+}
