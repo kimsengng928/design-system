@@ -42,6 +42,9 @@ Semantic tokens are what components use. Each one points to a primitive token, a
 | `--sidebar-border` | Sidebar borders. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-10` (oklch(1 0 0 / 10%)) |
 | `--sidebar-ring` | Focus ring in sidebar. | `color.neutral.400` (oklch(70.8% 0 0)) | `color.neutral.500` (oklch(55.6% 0 0)) |
 | `--radius` | Corner radius. Components use rounded-sm to rounded-4xl, which are calculated from this. | `radius.base` (0.625rem) | `radius.base` (0.625rem) |
+| `--font-heading` | Font for headings (shadcn's --font-heading). Points to the body font by default. | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') |
+| `--border-width` | Default border width, used by the plain border, border-t, border-b ... classes and dividers. | `border-width.1` (1px) | `border-width.1` (1px) |
+| `--focus-ring-width` | Width of the focus ring on controls. Used through the ring-focus class. | `ring-width.3` (3px) | `ring-width.3` (3px) |
 
 ## Primitive tokens
 
@@ -131,5 +134,243 @@ Used for padding, margin, gap and sizes. The step name is the Tailwind class suf
 | `72` | `gap-72`, `p-72` | `18rem` | 288px |
 | `80` | `gap-80`, `p-80` | `20rem` | 320px |
 | `96` | `gap-96`, `p-96` | `24rem` | 384px |
+
+## Font family
+
+Font families (Tailwind defaults: system font stacks). Replace sans with your brand font.
+
+| Token | Class | Value |
+|---|---|---|
+| `--font-sans` | `font-sans` | `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'` |
+| `--font-serif` | `font-serif` | `ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif` |
+| `--font-mono` | `font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace` |
+
+## Font size (with line height)
+
+Font sizes, each with its own line height (key--line-height). Tailwind defaults; used as text-xs, text-sm ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--text-xs` | `text-xs` | `0.75rem` |
+| `--text-sm` | `text-sm` | `0.875rem` |
+| `--text-base` | `text-base` | `1rem` |
+| `--text-lg` | `text-lg` | `1.125rem` |
+| `--text-xl` | `text-xl` | `1.25rem` |
+| `--text-2xl` | `text-2xl` | `1.5rem` |
+| `--text-3xl` | `text-3xl` | `1.875rem` |
+| `--text-4xl` | `text-4xl` | `2.25rem` |
+| `--text-5xl` | `text-5xl` | `3rem` |
+| `--text-6xl` | `text-6xl` | `3.75rem` |
+| `--text-7xl` | `text-7xl` | `4.5rem` |
+| `--text-8xl` | `text-8xl` | `6rem` |
+| `--text-9xl` | `text-9xl` | `8rem` |
+
+## Font weight
+
+Font weights. Used as font-normal, font-medium ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--font-weight-thin` | `font-thin` | `100` |
+| `--font-weight-extralight` | `font-extralight` | `200` |
+| `--font-weight-light` | `font-light` | `300` |
+| `--font-weight-normal` | `font-normal` | `400` |
+| `--font-weight-medium` | `font-medium` | `500` |
+| `--font-weight-semibold` | `font-semibold` | `600` |
+| `--font-weight-bold` | `font-bold` | `700` |
+| `--font-weight-extrabold` | `font-extrabold` | `800` |
+| `--font-weight-black` | `font-black` | `900` |
+
+## Line height
+
+Line heights. Used as leading-none, leading-tight ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--leading-tight` | `leading-tight` | `1.25` |
+| `--leading-snug` | `leading-snug` | `1.375` |
+| `--leading-normal` | `leading-normal` | `1.5` |
+| `--leading-relaxed` | `leading-relaxed` | `1.625` |
+| `--leading-loose` | `leading-loose` | `2` |
+
+## Letter spacing
+
+Letter spacing. Used as tracking-tight, tracking-widest ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--tracking-tighter` | `tracking-tighter` | `-0.05em` |
+| `--tracking-tight` | `tracking-tight` | `-0.025em` |
+| `--tracking-normal` | `tracking-normal` | `0em` |
+| `--tracking-wide` | `tracking-wide` | `0.025em` |
+| `--tracking-wider` | `tracking-wider` | `0.05em` |
+| `--tracking-widest` | `tracking-widest` | `0.1em` |
+
+## Shadow
+
+Box shadows for elevation. Used as shadow-xs ... shadow-2xl.
+
+| Token | Class | Value |
+|---|---|---|
+| `--shadow-2xs` | `shadow-2xs` | `0 1px rgb(0 0 0 / 0.05)` |
+| `--shadow-xs` | `shadow-xs` | `0 1px 2px 0 rgb(0 0 0 / 0.05)` |
+| `--shadow-sm` | `shadow-sm` | `0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)` |
+| `--shadow-md` | `shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` |
+| `--shadow-lg` | `shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+| `--shadow-xl` | `shadow-xl` | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` |
+| `--shadow-2xl` | `shadow-2xl` | `0 25px 50px -12px rgb(0 0 0 / 0.25)` |
+| `--shadow-inner` | `shadow-inner` | `inset 0 2px 4px 0 rgb(0 0 0 / 0.05)` |
+
+## Inset shadow
+
+Inner shadows. Used as inset-shadow-xs ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--inset-shadow-2xs` | `inset-shadow-2xs` | `inset 0 1px rgb(0 0 0 / 0.05)` |
+| `--inset-shadow-xs` | `inset-shadow-xs` | `inset 0 1px 1px rgb(0 0 0 / 0.05)` |
+| `--inset-shadow-sm` | `inset-shadow-sm` | `inset 0 2px 4px rgb(0 0 0 / 0.05)` |
+
+## Text shadow
+
+Text shadows. Used as text-shadow-xs ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--text-shadow-2xs` | `text-shadow-2xs` | `0px 1px 0px rgb(0 0 0 / 0.15)` |
+| `--text-shadow-xs` | `text-shadow-xs` | `0px 1px 1px rgb(0 0 0 / 0.2)` |
+| `--text-shadow-sm` | `text-shadow-sm` | `0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)` |
+| `--text-shadow-md` | `text-shadow-md` | `0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)` |
+| `--text-shadow-lg` | `text-shadow-lg` | `0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)` |
+
+## Drop shadow
+
+Drop shadows that follow a shape (icons, images). Used as drop-shadow-sm ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--drop-shadow-xs` | `drop-shadow-xs` | `0 1px 1px rgb(0 0 0 / 0.05)` |
+| `--drop-shadow-sm` | `drop-shadow-sm` | `0 1px 2px rgb(0 0 0 / 0.15)` |
+| `--drop-shadow-md` | `drop-shadow-md` | `0 3px 3px rgb(0 0 0 / 0.12)` |
+| `--drop-shadow-lg` | `drop-shadow-lg` | `0 4px 4px rgb(0 0 0 / 0.15)` |
+| `--drop-shadow-xl` | `drop-shadow-xl` | `0 9px 7px rgb(0 0 0 / 0.1)` |
+| `--drop-shadow-2xl` | `drop-shadow-2xl` | `0 25px 25px rgb(0 0 0 / 0.15)` |
+
+## Border width
+
+Border widths. border-1 ... (plain border uses the semantic border-width).
+
+| Token | Class | Value |
+|---|---|---|
+| `--border-width-0` | `border-0` | `0px` |
+| `--border-width-1` | `border-1` | `1px` |
+| `--border-width-2` | `border-2` | `2px` |
+| `--border-width-4` | `border-4` | `4px` |
+| `--border-width-8` | `border-8` | `8px` |
+| `--border-width-1\.5` | `border-1.5` | `1.5px` |
+
+## Ring width
+
+Ring (outline shadow) widths. ring-1 ... (focus rings use the semantic focus-ring-width via ring-focus).
+
+| Token | Class | Value |
+|---|---|---|
+| `--ring-width-0` | `ring-0` | `0px` |
+| `--ring-width-1` | `ring-1` | `1px` |
+| `--ring-width-2` | `ring-2` | `2px` |
+| `--ring-width-3` | `ring-3` | `3px` |
+| `--ring-width-4` | `ring-4` | `4px` |
+| `--ring-width-8` | `ring-8` | `8px` |
+
+## Outline width
+
+Outline widths. outline-1 ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--outline-width-0` | `outline-0` | `0px` |
+| `--outline-width-1` | `outline-1` | `1px` |
+| `--outline-width-2` | `outline-2` | `2px` |
+| `--outline-width-4` | `outline-4` | `4px` |
+| `--outline-width-8` | `outline-8` | `8px` |
+
+## Opacity
+
+Opacity steps (multiples of 5). opacity-50 ... and colour modifiers like bg-black/50.
+
+| Token | Class | Value |
+|---|---|---|
+| `--opacity-0` | `opacity-0` | `0%` |
+| `--opacity-5` | `opacity-5` | `5%` |
+| `--opacity-10` | `opacity-10` | `10%` |
+| `--opacity-15` | `opacity-15` | `15%` |
+| `--opacity-20` | `opacity-20` | `20%` |
+| `--opacity-25` | `opacity-25` | `25%` |
+| `--opacity-30` | `opacity-30` | `30%` |
+| `--opacity-35` | `opacity-35` | `35%` |
+| `--opacity-40` | `opacity-40` | `40%` |
+| `--opacity-45` | `opacity-45` | `45%` |
+| `--opacity-50` | `opacity-50` | `50%` |
+| `--opacity-55` | `opacity-55` | `55%` |
+| `--opacity-60` | `opacity-60` | `60%` |
+| `--opacity-65` | `opacity-65` | `65%` |
+| `--opacity-70` | `opacity-70` | `70%` |
+| `--opacity-75` | `opacity-75` | `75%` |
+| `--opacity-80` | `opacity-80` | `80%` |
+| `--opacity-85` | `opacity-85` | `85%` |
+| `--opacity-90` | `opacity-90` | `90%` |
+| `--opacity-95` | `opacity-95` | `95%` |
+| `--opacity-100` | `opacity-100` | `100%` |
+
+## Z-index
+
+Stacking order. z-10 ... z-50 (overlays, dialogs and menus use z-50).
+
+| Token | Class | Value |
+|---|---|---|
+| `--z-index-0` | `z-0` | `0` |
+| `--z-index-10` | `z-10` | `10` |
+| `--z-index-20` | `z-20` | `20` |
+| `--z-index-30` | `z-30` | `30` |
+| `--z-index-40` | `z-40` | `40` |
+| `--z-index-50` | `z-50` | `50` |
+
+## Duration
+
+Animation and transition durations. duration-150 ...
+
+| Token | Class | Value |
+|---|---|---|
+| `--transition-duration-0` | `duration-0` | `0ms` |
+| `--transition-duration-75` | `duration-75` | `75ms` |
+| `--transition-duration-100` | `duration-100` | `100ms` |
+| `--transition-duration-150` | `duration-150` | `150ms` |
+| `--transition-duration-200` | `duration-200` | `200ms` |
+| `--transition-duration-300` | `duration-300` | `300ms` |
+| `--transition-duration-500` | `duration-500` | `500ms` |
+| `--transition-duration-700` | `duration-700` | `700ms` |
+| `--transition-duration-1000` | `duration-1000` | `1000ms` |
+
+## Easing
+
+Easing curves. ease-in, ease-out, ease-in-out (ease-linear is built in).
+
+| Token | Class | Value |
+|---|---|---|
+| `--ease-in` | `ease-in` | `cubic-bezier(0.4, 0, 1, 1)` |
+| `--ease-out` | `ease-out` | `cubic-bezier(0, 0, 0.2, 1)` |
+| `--ease-in-out` | `ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` |
+
+## Breakpoint
+
+Screen widths for responsive prefixes sm:, md:, lg:, xl:, 2xl:.
+
+| Token | Class | Value |
+|---|---|---|
+| `--breakpoint-sm` | `sm:` | `40rem` |
+| `--breakpoint-md` | `md:` | `48rem` |
+| `--breakpoint-lg` | `lg:` | `64rem` |
+| `--breakpoint-xl` | `xl:` | `80rem` |
+| `--breakpoint-2xl` | `2xl:` | `96rem` |
 
 _Only the families used by the default theme (neutral, red, blue) are listed above; all families are in the JSON._

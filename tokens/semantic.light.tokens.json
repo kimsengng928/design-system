@@ -139,5 +139,20 @@
     "$type": "dimension",
     "$value": "{radius.base}",
     "$description": "Corner radius. Components use rounded-sm to rounded-4xl, which are calculated from this."
+  },
+  "font-heading": {
+    "$type": "fontFamily",
+    "$value": "{font.sans}",
+    "$description": "Font for headings (shadcn's --font-heading). Points to the body font by default."
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$value": "{border-width.1}",
+    "$description": "Default border width, used by the plain border, border-t, border-b ... classes and dividers."
+  },
+  "focus-ring-width": {
+    "$type": "dimension",
+    "$value": "{ring-width.3}",
+    "$description": "Width of the focus ring on controls. Used through the ring-focus class."
   }
 }

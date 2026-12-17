@@ -1,4 +1,4 @@
-# Component guidelines
+# Kimseng Design System: component guidelines
 
 One file per component: when to use it, when to use something else, its options, and accessibility notes. AI agents: read the file for a component before using it. If nothing here fits the request, follow the "When something is missing" rule in [AGENTS.md](../AGENTS.md).
 

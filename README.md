@@ -1,4 +1,6 @@
-# Design system (built on shadcn/ui)
+# Kimseng Design System
+
+Built on shadcn/ui.
 
 One source of truth for colours, radius and components, so every app, and every AI tool that builds apps, uses the same design system.
 

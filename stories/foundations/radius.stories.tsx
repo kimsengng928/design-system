@@ -5,7 +5,7 @@ const meta = {
   title: "Foundations/Radius",
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "Corner radius. Every size is calculated from the single --radius token (0.625rem), so changing it rescales all corners." } },
+    docs: { description: { component: "Corner radius. Every size is calculated from the single --radius token (0.625rem), so changing it rescales all corners. rounded-full (pills, circles) and rounded-none are fixed shapes." } },
   },
 } satisfies Meta
 
@@ -13,6 +13,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const SIZES = [
+  ["rounded-xs", "--radius × 0.2"],
   ["rounded-sm", "--radius × 0.6"],
   ["rounded-md", "--radius × 0.8"],
   ["rounded-lg", "--radius"],

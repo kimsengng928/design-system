@@ -83,6 +83,10 @@ function toLucide(code) {
 
 function rewrite(code) {
   return toLucide(code)
+    // Widths come from tokens: focus ring -> ring-focus, 1.5px border -> border-1.5
+    .replace(/ring-\[3px\]/g, "ring-focus")
+    .replace(/border-\[1\.5px\]/g, "border-1.5")
+    .replace(/rounded-\[2px\]/g, "rounded-xs")
     .replace(/@\/registry\/new-york-v4\/ui\//g, "@/components/ui/")
     .replace(/@\/registry\/bases\/radix\/ui\//g, "@/components/ui/")
     .replace(/@\/registry\/new-york-v4\/hooks\//g, "@/hooks/")

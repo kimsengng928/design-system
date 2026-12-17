@@ -1077,6 +1077,470 @@
       "$description": "384px"
     }
   },
+  "font": {
+    "$type": "fontFamily",
+    "$description": "Font families (Tailwind defaults: system font stacks). Replace sans with your brand font.",
+    "sans": {
+      "$value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'"
+    },
+    "serif": {
+      "$value": "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif"
+    },
+    "mono": {
+      "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "$description": "Font sizes, each with its own line height (key--line-height). Tailwind defaults; used as text-xs, text-sm ...",
+    "xs": {
+      "$value": "0.75rem"
+    },
+    "xs--line-height": {
+      "$value": "calc(1 / 0.75)"
+    },
+    "sm": {
+      "$value": "0.875rem"
+    },
+    "sm--line-height": {
+      "$value": "calc(1.25 / 0.875)"
+    },
+    "base": {
+      "$value": "1rem"
+    },
+    "base--line-height": {
+      "$value": "calc(1.5 / 1)"
+    },
+    "lg": {
+      "$value": "1.125rem"
+    },
+    "lg--line-height": {
+      "$value": "calc(1.75 / 1.125)"
+    },
+    "xl": {
+      "$value": "1.25rem"
+    },
+    "xl--line-height": {
+      "$value": "calc(1.75 / 1.25)"
+    },
+    "2xl": {
+      "$value": "1.5rem"
+    },
+    "2xl--line-height": {
+      "$value": "calc(2 / 1.5)"
+    },
+    "3xl": {
+      "$value": "1.875rem"
+    },
+    "3xl--line-height": {
+      "$value": "calc(2.25 / 1.875)"
+    },
+    "4xl": {
+      "$value": "2.25rem"
+    },
+    "4xl--line-height": {
+      "$value": "calc(2.5 / 2.25)"
+    },
+    "5xl": {
+      "$value": "3rem"
+    },
+    "5xl--line-height": {
+      "$value": "1"
+    },
+    "6xl": {
+      "$value": "3.75rem"
+    },
+    "6xl--line-height": {
+      "$value": "1"
+    },
+    "7xl": {
+      "$value": "4.5rem"
+    },
+    "7xl--line-height": {
+      "$value": "1"
+    },
+    "8xl": {
+      "$value": "6rem"
+    },
+    "8xl--line-height": {
+      "$value": "1"
+    },
+    "9xl": {
+      "$value": "8rem"
+    },
+    "9xl--line-height": {
+      "$value": "1"
+    }
+  },
+  "text-shadow": {
+    "$type": "shadow",
+    "$description": "Text shadows. Used as text-shadow-xs ...",
+    "2xs": {
+      "$value": "0px 1px 0px rgb(0 0 0 / 0.15)"
+    },
+    "xs": {
+      "$value": "0px 1px 1px rgb(0 0 0 / 0.2)"
+    },
+    "sm": {
+      "$value": "0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)"
+    },
+    "md": {
+      "$value": "0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)"
+    },
+    "lg": {
+      "$value": "0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)"
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "$description": "Font weights. Used as font-normal, font-medium ...",
+    "thin": {
+      "$value": "100"
+    },
+    "extralight": {
+      "$value": "200"
+    },
+    "light": {
+      "$value": "300"
+    },
+    "normal": {
+      "$value": "400"
+    },
+    "medium": {
+      "$value": "500"
+    },
+    "semibold": {
+      "$value": "600"
+    },
+    "bold": {
+      "$value": "700"
+    },
+    "extrabold": {
+      "$value": "800"
+    },
+    "black": {
+      "$value": "900"
+    }
+  },
+  "leading": {
+    "$type": "number",
+    "$description": "Line heights. Used as leading-none, leading-tight ...",
+    "tight": {
+      "$value": "1.25"
+    },
+    "snug": {
+      "$value": "1.375"
+    },
+    "normal": {
+      "$value": "1.5"
+    },
+    "relaxed": {
+      "$value": "1.625"
+    },
+    "loose": {
+      "$value": "2"
+    }
+  },
+  "tracking": {
+    "$type": "dimension",
+    "$description": "Letter spacing. Used as tracking-tight, tracking-widest ...",
+    "tighter": {
+      "$value": "-0.05em"
+    },
+    "tight": {
+      "$value": "-0.025em"
+    },
+    "normal": {
+      "$value": "0em"
+    },
+    "wide": {
+      "$value": "0.025em"
+    },
+    "wider": {
+      "$value": "0.05em"
+    },
+    "widest": {
+      "$value": "0.1em"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Box shadows for elevation. Used as shadow-xs ... shadow-2xl.",
+    "2xs": {
+      "$value": "0 1px rgb(0 0 0 / 0.05)"
+    },
+    "xs": {
+      "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+    },
+    "sm": {
+      "$value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)"
+    },
+    "md": {
+      "$value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
+    },
+    "lg": {
+      "$value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
+    },
+    "xl": {
+      "$value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
+    },
+    "2xl": {
+      "$value": "0 25px 50px -12px rgb(0 0 0 / 0.25)"
+    },
+    "inner": {
+      "$value": "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)"
+    }
+  },
+  "inset-shadow": {
+    "$type": "shadow",
+    "$description": "Inner shadows. Used as inset-shadow-xs ...",
+    "2xs": {
+      "$value": "inset 0 1px rgb(0 0 0 / 0.05)"
+    },
+    "xs": {
+      "$value": "inset 0 1px 1px rgb(0 0 0 / 0.05)"
+    },
+    "sm": {
+      "$value": "inset 0 2px 4px rgb(0 0 0 / 0.05)"
+    }
+  },
+  "drop-shadow": {
+    "$type": "shadow",
+    "$description": "Drop shadows that follow a shape (icons, images). Used as drop-shadow-sm ...",
+    "xs": {
+      "$value": "0 1px 1px rgb(0 0 0 / 0.05)"
+    },
+    "sm": {
+      "$value": "0 1px 2px rgb(0 0 0 / 0.15)"
+    },
+    "md": {
+      "$value": "0 3px 3px rgb(0 0 0 / 0.12)"
+    },
+    "lg": {
+      "$value": "0 4px 4px rgb(0 0 0 / 0.15)"
+    },
+    "xl": {
+      "$value": "0 9px 7px rgb(0 0 0 / 0.1)"
+    },
+    "2xl": {
+      "$value": "0 25px 25px rgb(0 0 0 / 0.15)"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$description": "Border widths. border-1 ... (plain border uses the semantic border-width).",
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "1px"
+    },
+    "1-5": {
+      "$value": "1.5px"
+    },
+    "2": {
+      "$value": "2px"
+    },
+    "4": {
+      "$value": "4px"
+    },
+    "8": {
+      "$value": "8px"
+    }
+  },
+  "ring-width": {
+    "$type": "dimension",
+    "$description": "Ring (outline shadow) widths. ring-1 ... (focus rings use the semantic focus-ring-width via ring-focus).",
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "1px"
+    },
+    "2": {
+      "$value": "2px"
+    },
+    "3": {
+      "$value": "3px"
+    },
+    "4": {
+      "$value": "4px"
+    },
+    "8": {
+      "$value": "8px"
+    }
+  },
+  "outline-width": {
+    "$type": "dimension",
+    "$description": "Outline widths. outline-1 ...",
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "1px"
+    },
+    "2": {
+      "$value": "2px"
+    },
+    "4": {
+      "$value": "4px"
+    },
+    "8": {
+      "$value": "8px"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "$description": "Opacity steps (multiples of 5). opacity-50 ... and colour modifiers like bg-black/50.",
+    "0": {
+      "$value": "0%"
+    },
+    "5": {
+      "$value": "5%"
+    },
+    "10": {
+      "$value": "10%"
+    },
+    "15": {
+      "$value": "15%"
+    },
+    "20": {
+      "$value": "20%"
+    },
+    "25": {
+      "$value": "25%"
+    },
+    "30": {
+      "$value": "30%"
+    },
+    "35": {
+      "$value": "35%"
+    },
+    "40": {
+      "$value": "40%"
+    },
+    "45": {
+      "$value": "45%"
+    },
+    "50": {
+      "$value": "50%"
+    },
+    "55": {
+      "$value": "55%"
+    },
+    "60": {
+      "$value": "60%"
+    },
+    "65": {
+      "$value": "65%"
+    },
+    "70": {
+      "$value": "70%"
+    },
+    "75": {
+      "$value": "75%"
+    },
+    "80": {
+      "$value": "80%"
+    },
+    "85": {
+      "$value": "85%"
+    },
+    "90": {
+      "$value": "90%"
+    },
+    "95": {
+      "$value": "95%"
+    },
+    "100": {
+      "$value": "100%"
+    }
+  },
+  "z-index": {
+    "$type": "number",
+    "$description": "Stacking order. z-10 ... z-50 (overlays, dialogs and menus use z-50).",
+    "0": {
+      "$value": "0"
+    },
+    "10": {
+      "$value": "10"
+    },
+    "20": {
+      "$value": "20"
+    },
+    "30": {
+      "$value": "30"
+    },
+    "40": {
+      "$value": "40"
+    },
+    "50": {
+      "$value": "50"
+    }
+  },
+  "transition-duration": {
+    "$type": "duration",
+    "$description": "Animation and transition durations. duration-150 ...",
+    "0": {
+      "$value": "0ms"
+    },
+    "75": {
+      "$value": "75ms"
+    },
+    "100": {
+      "$value": "100ms"
+    },
+    "150": {
+      "$value": "150ms"
+    },
+    "200": {
+      "$value": "200ms"
+    },
+    "300": {
+      "$value": "300ms"
+    },
+    "500": {
+      "$value": "500ms"
+    },
+    "700": {
+      "$value": "700ms"
+    },
+    "1000": {
+      "$value": "1000ms"
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves. ease-in, ease-out, ease-in-out (ease-linear is built in).",
+    "in": {
+      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "out": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    "in-out": {
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Screen widths for responsive prefixes sm:, md:, lg:, xl:, 2xl:.",
+    "sm": {
+      "$value": "40rem"
+    },
+    "md": {
+      "$value": "48rem"
+    },
+    "lg": {
+      "$value": "64rem"
+    },
+    "xl": {
+      "$value": "80rem"
+    },
+    "2xl": {
+      "$value": "96rem"
+    }
+  },
   "radius": {
     "$type": "dimension",
     "base": {

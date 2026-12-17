@@ -1,5 +1,6 @@
 /* Storybook uses the same tokens.css that apps use, so what you see here is what apps get. */
 @import "../dist/tokens.css";
+@import "./token-classes.css";
 
 @source "../components";
 @source "../stories";

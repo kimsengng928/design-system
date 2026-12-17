@@ -48,7 +48,7 @@ function IconBrowser() {
               navigator.clipboard?.writeText(`${name}Icon`)
               setCopied(`${name}Icon`)
             }}
-            className="flex flex-col items-center gap-2 rounded-lg border p-3 text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="flex flex-col items-center gap-2 rounded-lg border p-3 text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-focus focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <Icon className="size-6" />
             <span className="w-full truncate text-center text-[11px] text-muted-foreground">{name}</span>

@@ -44,6 +44,22 @@ function Usage() {
   return <Markdown>{md.replace(/^# .*\n+/, "")}</Markdown>
 }
 
+// After a new version is published, an open tab may ask for files that no longer exist.
+// Reload once to pick up the new version instead of showing an error.
+if (typeof window !== "undefined") {
+  const retry = () => {
+    if (!sessionStorage.getItem("ds-reloaded")) {
+      sessionStorage.setItem("ds-reloaded", "1")
+      window.location.reload()
+    }
+  }
+  window.addEventListener("vite:preloadError", retry)
+  window.addEventListener("unhandledrejection", (e) => {
+    if (String(e.reason?.message ?? e.reason).includes("dynamically imported module")) retry()
+  })
+  window.addEventListener("load", () => setTimeout(() => sessionStorage.removeItem("ds-reloaded"), 5000))
+}
+
 const preview: Preview = {
   parameters: {
     layout: "centered",
@@ -62,7 +78,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", ["Colors", "Typography", "Spacing", "Icons", "Radius"], "Components", "Patterns"],
+        order: ["Introduction", "Foundations", ["Colors", "Typography", "Spacing", "Radius", "Borders", "Shadows", "Opacity", "Z-index", "Motion", "Breakpoints", "Icons"], "Components", "Patterns"],
       },
     },
   },
