@@ -14,7 +14,7 @@ color.red.600             --destructive                   Alert: text-destructiv
 color.alpha.white-10      --border (dark)                 Card: border, bg-card
 ```
 
-- **Primitive tokens** hold raw values and have no meaning: colour ramps (the Tailwind CSS v4 palette that shadcn's themes are made from), the spacing scale (multiples of 2px, named like Tailwind's `gap-2`, `p-4`), and the base radius.
+- **Primitive tokens** hold raw values and have no meaning: colour ramps (the Tailwind CSS v4 palette that shadcn's themes are made from), the spacing scale (multiples of 2px, named like Tailwind's `gap-2`, `p-4`), and the corner radius scale (Tailwind's `rounded-xs` to `rounded-4xl`).
 - **Semantic tokens** describe a purpose (`primary`, `muted-foreground`, `border`). They have the same names as shadcn's CSS variables, so every shadcn component works with them unchanged. Each one points to a primitive, with a different primitive in light and dark mode.
 - **Components** use semantic tokens only. [docs/components.md](docs/components.md) lists every shadcn component and the tokens it uses.
 

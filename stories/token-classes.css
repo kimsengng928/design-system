@@ -6,6 +6,7 @@
 @source inline("tracking-{tighter,tight,normal,wide,wider,widest}");
 @source inline("shadow-{2xs,xs,sm,md,lg,xl,2xl,inner}");
 @source inline("text-shadow-{2xs,xs,sm,md,lg}");
+@source inline("rounded-{none,xs,sm,md,lg,xl,2xl,3xl,4xl,full}");
 @source inline("inset-shadow-{2xs,xs,sm}");
 @source inline("drop-shadow-{xs,sm,md,lg,xl,2xl}");
 @source inline("border-{0,1,2,4,8,1.5}");

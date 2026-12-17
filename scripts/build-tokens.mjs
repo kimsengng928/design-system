@@ -98,14 +98,6 @@ for (const path of Object.keys(lightFlat)) {
 lines.push(
   `  --font-heading: var(${primVar(refOf(lightFlat["font-heading"].$value))}); /* font-heading, from the semantic token */`,
   "  --ring-width-focus: var(--focus-ring-width); /* ring-focus */",
-  "  --radius-xs: calc(var(--radius) * 0.2);",
-  "  --radius-sm: calc(var(--radius) * 0.6);",
-  "  --radius-md: calc(var(--radius) * 0.8);",
-  "  --radius-lg: var(--radius);",
-  "  --radius-xl: calc(var(--radius) * 1.4);",
-  "  --radius-2xl: calc(var(--radius) * 1.8);",
-  "  --radius-3xl: calc(var(--radius) * 2.2);",
-  "  --radius-4xl: calc(var(--radius) * 2.6);",
   "}",
   "",
   "@layer base {",
@@ -181,7 +173,7 @@ writeFileSync(join(root, "docs", "tokens.md"), md.join("\n"));
 // ---------- stories/token-classes.css ----------
 // Storybook's foundation pages build class names from the token files (text-${key} ...),
 // which Tailwind can't see in the source, so list them here.
-const SAFE = { font: "font", text: "text", "font-weight": "font", leading: "leading", tracking: "tracking", shadow: "shadow", "text-shadow": "text-shadow",
+const SAFE = { font: "font", text: "text", "font-weight": "font", leading: "leading", tracking: "tracking", shadow: "shadow", "text-shadow": "text-shadow", radius: "rounded",
   "inset-shadow": "inset-shadow", "drop-shadow": "drop-shadow", "border-width": "border", "ring-width": "ring",
   "outline-width": "outline", opacity: "opacity", "transition-duration": "duration", ease: "ease" };
 const safe = [];

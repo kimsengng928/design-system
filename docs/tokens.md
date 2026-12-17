@@ -41,7 +41,7 @@ Semantic tokens are what components use. Each one points to a primitive token, a
 | `--sidebar-accent-foreground` | Text on sidebar-accent. | `color.neutral.900` (oklch(20.5% 0 0)) | `color.neutral.50` (oklch(98.5% 0 0)) |
 | `--sidebar-border` | Sidebar borders. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-10` (oklch(1 0 0 / 10%)) |
 | `--sidebar-ring` | Focus ring in sidebar. | `color.neutral.400` (oklch(70.8% 0 0)) | `color.neutral.500` (oklch(55.6% 0 0)) |
-| `--radius` | Corner radius. Components use rounded-sm to rounded-4xl, which are calculated from this. | `radius.base` (0.625rem) | `radius.base` (0.625rem) |
+| `--radius` | Default corner radius (shadcn's --radius), for the few places that use the variable directly (toasts). | `radius.lg` (0.5rem) | `radius.lg` (0.5rem) |
 | `--font-heading` | Font for headings (shadcn's --font-heading). Points to the body font by default. | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') |
 | `--border-width` | Default border width, used by the plain border, border-t, border-b ... classes and dividers. | `border-width.1` (1px) | `border-width.1` (1px) |
 | `--focus-ring-width` | Width of the focus ring on controls. Used through the ring-focus class. | `ring-width.3` (3px) | `ring-width.3` (3px) |
@@ -92,7 +92,16 @@ Colour ramps (50 to 950) for each family below, plus `white`, `black` and two al
 | `color.alpha.white-10` | `oklch(1 0 0 / 10%)` |
 | `color.alpha.white-15` | `oklch(1 0 0 / 15%)` |
 | `color.alpha.black-50` | `oklch(0 0 0 / 50%)` |
-| `radius.base` | `0.625rem` |
+| `radius.none` | `0` |
+| `radius.xs` | `0.125rem` |
+| `radius.sm` | `0.25rem` |
+| `radius.md` | `0.375rem` |
+| `radius.lg` | `0.5rem` |
+| `radius.xl` | `0.75rem` |
+| `radius.2xl` | `1rem` |
+| `radius.3xl` | `1.5rem` |
+| `radius.4xl` | `2rem` |
+| `radius.full` | `calc(infinity * 1px)` |
 
 ## Spacing
 

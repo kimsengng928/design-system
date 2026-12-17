@@ -137,8 +137,8 @@
   },
   "radius": {
     "$type": "dimension",
-    "$value": "{radius.base}",
-    "$description": "Corner radius. Components use rounded-sm to rounded-4xl, which are calculated from this."
+    "$value": "{radius.lg}",
+    "$description": "Default corner radius (shadcn's --radius), for the few places that use the variable directly (toasts)."
   },
   "font-heading": {
     "$type": "fontFamily",
