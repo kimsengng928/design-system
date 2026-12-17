@@ -1328,15 +1328,12 @@
   },
   "border-width": {
     "$type": "dimension",
-    "$description": "Border widths. border-1 ... (plain border uses the semantic border-width).",
+    "$description": "Border widths (Tailwind scale). border-0, border (1px, via the semantic border-width), border-2, border-4, border-8.",
     "0": {
       "$value": "0px"
     },
     "1": {
       "$value": "1px"
-    },
-    "1-5": {
-      "$value": "1.5px"
     },
     "2": {
       "$value": "2px"
@@ -1350,7 +1347,7 @@
   },
   "ring-width": {
     "$type": "dimension",
-    "$description": "Ring (outline shadow) widths. ring-1 ... (focus rings use the semantic focus-ring-width via ring-focus).",
+    "$description": "Ring widths (Tailwind scale). ring-1, ring-2 ... Focus rings use ring-focus (semantic focus-ring-width, 2px).",
     "0": {
       "$value": "0px"
     },
@@ -1359,9 +1356,6 @@
     },
     "2": {
       "$value": "2px"
-    },
-    "3": {
-      "$value": "3px"
     },
     "4": {
       "$value": "4px"

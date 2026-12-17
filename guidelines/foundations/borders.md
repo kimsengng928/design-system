@@ -1,6 +1,6 @@
 # Borders
 
-Border, ring and outline widths come from tokens. The plain `border` class (and `border-t`, `border-b`, dividers) uses the semantic `--border-width` (1px). Focus rings use `ring-focus`, which reads `--focus-ring-width` (3px).
+Border, ring and outline widths come from tokens. The plain `border` class (and `border-t`, `border-b`, dividers) uses the semantic `--border-width` (1px). Focus rings use `ring-focus`, which reads `--focus-ring-width` (2px, the `border-width.2` primitive).
 
 ## How to use
 
@@ -10,4 +10,4 @@ Border, ring and outline widths come from tokens. The plain `border` class (and 
 
 ## When not to use
 
-- Never use arbitrary widths such as `border-[3px]` or `ring-[3px]`. Use `ring-focus` for focus rings.
+- Only use widths on the scale (0, 1, 2, 4, 8px). Never use arbitrary or off-scale widths such as `border-[3px]`, `ring-3` or `border-[1.5px]`. Use `ring-focus` for focus rings.

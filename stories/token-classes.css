@@ -9,8 +9,8 @@
 @source inline("rounded-{none,xs,sm,md,lg,xl,2xl,3xl,4xl,full}");
 @source inline("inset-shadow-{2xs,xs,sm}");
 @source inline("drop-shadow-{xs,sm,md,lg,xl,2xl}");
-@source inline("border-{0,1,2,4,8,1.5}");
-@source inline("ring-{0,1,2,3,4,8}");
+@source inline("border-{0,1,2,4,8}");
+@source inline("ring-{0,1,2,4,8}");
 @source inline("outline-{0,1,2,4,8}");
 @source inline("opacity-{0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100}");
 @source inline("duration-{0,75,100,150,200,300,500,700,1000}");

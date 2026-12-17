@@ -51,7 +51,7 @@ export default function FormRhfTextarea() {
         content: "flex flex-col gap-2",
       },
       style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
+        "--border-radius": "var(--radius-xl)",
       } as React.CSSProperties,
     })
   }

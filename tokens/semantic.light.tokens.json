@@ -135,11 +135,6 @@
       "$description": "Focus ring in sidebar."
     }
   },
-  "radius": {
-    "$type": "dimension",
-    "$value": "{radius.lg}",
-    "$description": "Default corner radius (shadcn's --radius), for the few places that use the variable directly (toasts)."
-  },
   "font-heading": {
     "$type": "fontFamily",
     "$value": "{font.sans}",
@@ -152,7 +147,7 @@
   },
   "focus-ring-width": {
     "$type": "dimension",
-    "$value": "{ring-width.3}",
-    "$description": "Width of the focus ring on controls. Used through the ring-focus class."
+    "$value": "{border-width.2}",
+    "$description": "Width of the focus ring on controls (2px). Used through the ring-focus class."
   }
 }

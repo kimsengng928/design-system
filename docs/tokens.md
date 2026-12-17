@@ -41,10 +41,9 @@ Semantic tokens are what components use. Each one points to a primitive token, a
 | `--sidebar-accent-foreground` | Text on sidebar-accent. | `color.neutral.900` (oklch(20.5% 0 0)) | `color.neutral.50` (oklch(98.5% 0 0)) |
 | `--sidebar-border` | Sidebar borders. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-10` (oklch(1 0 0 / 10%)) |
 | `--sidebar-ring` | Focus ring in sidebar. | `color.neutral.400` (oklch(70.8% 0 0)) | `color.neutral.500` (oklch(55.6% 0 0)) |
-| `--radius` | Default corner radius (shadcn's --radius), for the few places that use the variable directly (toasts). | `radius.lg` (0.5rem) | `radius.lg` (0.5rem) |
 | `--font-heading` | Font for headings (shadcn's --font-heading). Points to the body font by default. | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') | `font.sans` (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji') |
 | `--border-width` | Default border width, used by the plain border, border-t, border-b ... classes and dividers. | `border-width.1` (1px) | `border-width.1` (1px) |
-| `--focus-ring-width` | Width of the focus ring on controls. Used through the ring-focus class. | `ring-width.3` (3px) | `ring-width.3` (3px) |
+| `--focus-ring-width` | Width of the focus ring on controls (2px). Used through the ring-focus class. | `border-width.2` (2px) | `border-width.2` (2px) |
 
 ## Primitive tokens
 
@@ -267,7 +266,7 @@ Drop shadows that follow a shape (icons, images). Used as drop-shadow-sm ...
 
 ## Border width
 
-Border widths. border-1 ... (plain border uses the semantic border-width).
+Border widths (Tailwind scale). border-0, border (1px, via the semantic border-width), border-2, border-4, border-8.
 
 | Token | Class | Value |
 |---|---|---|
@@ -276,18 +275,16 @@ Border widths. border-1 ... (plain border uses the semantic border-width).
 | `--border-width-2` | `border-2` | `2px` |
 | `--border-width-4` | `border-4` | `4px` |
 | `--border-width-8` | `border-8` | `8px` |
-| `--border-width-1\.5` | `border-1.5` | `1.5px` |
 
 ## Ring width
 
-Ring (outline shadow) widths. ring-1 ... (focus rings use the semantic focus-ring-width via ring-focus).
+Ring widths (Tailwind scale). ring-1, ring-2 ... Focus rings use ring-focus (semantic focus-ring-width, 2px).
 
 | Token | Class | Value |
 |---|---|---|
 | `--ring-width-0` | `ring-0` | `0px` |
 | `--ring-width-1` | `ring-1` | `1px` |
 | `--ring-width-2` | `ring-2` | `2px` |
-| `--ring-width-3` | `ring-3` | `3px` |
 | `--ring-width-4` | `ring-4` | `4px` |
 | `--ring-width-8` | `ring-8` | `8px` |
 

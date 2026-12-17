@@ -21,7 +21,7 @@ export const Semantic: Story = {
       <div className="flex items-center gap-4">
         <Button variant="outline" className="border-ring ring-focus ring-ring/50">Focused</Button>
         <Input className="w-48 border-ring ring-focus ring-ring/50" defaultValue="Focused" />
-        <span className="text-sm text-muted-foreground"><code>ring-focus</code> uses <code>--focus-ring-width</code> (3px)</span>
+        <span className="text-sm text-muted-foreground"><code>ring-focus</code> uses <code>--focus-ring-width</code> (2px)</span>
       </div>
     </div>
   ),

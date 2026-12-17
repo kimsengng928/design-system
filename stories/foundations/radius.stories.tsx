@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Corner radius scale (Tailwind's defaults). Every component uses these classes. The semantic --radius token points to rounded-lg for the few places that read the variable directly.",
+          "Corner radius scale (Tailwind's defaults). Every component uses these classes.",
       },
     },
   },
