@@ -62,7 +62,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", ["Colors", "Typography", "Icons", "Radius"], "Components", "Patterns"],
+        order: ["Introduction", "Foundations", ["Colors", "Typography", "Spacing", "Icons", "Radius"], "Components", "Patterns"],
       },
     },
   },

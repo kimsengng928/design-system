@@ -30,7 +30,12 @@ const refOf = (value) => value.match(/^\{(.+)\}$/)?.[1];
 
 // CSS variable name for a primitive path, matching Tailwind's names.
 // color.neutral.500 -> --color-neutral-500, color.alpha.white-10 -> --color-alpha-white-10
-const primVar = (path) => "--" + path.replace(/\./g, "-");
+// spacing.2 -> --spacing-2, spacing.0-5 -> --spacing-0\.5 (Tailwind's class gap-0.5), spacing.base -> --spacing
+const primVar = (path) => {
+  if (path === "spacing.base") return "--spacing";
+  if (path.startsWith("spacing.")) return "--spacing-" + path.slice(8).replace("-", "\\.");
+  return "--" + path.replace(/\./g, "-");
+};
 
 function resolve(path) {
   const t = prim[path];
@@ -130,8 +135,16 @@ const families = [...new Set(Object.keys(prim).filter((p) => p.startsWith("color
 md.push(families.map((f) => `\`${f}\``).join(", "), "");
 md.push("| Primitive | Value |", "|---|---|");
 for (const [path, t] of Object.entries(prim)) {
+  if (!path.startsWith("color.") && !path.startsWith("radius.")) continue;
   if (path.startsWith("color.") && !/^color\.(neutral|red|blue|white|black|alpha)/.test(path)) continue;
   md.push(`| \`${path}\` | \`${t.$value}\` |`);
+}
+md.push("", "## Spacing", "", "Used for padding, margin, gap and sizes. The step name is the Tailwind class suffix: `gap-2` is 8px, `p-4` is 16px. Every step is a multiple of 2px.", "", "| Step | Class example | Value | Pixels |", "|---|---|---|---|");
+const stepOf = (p) => parseFloat(p.slice(8).replace("-", "."));
+const spacing = Object.entries(prim).filter(([p]) => p.startsWith("spacing.") && p !== "spacing.base").sort(([a], [b]) => stepOf(a) - stepOf(b));
+for (const [path, t] of spacing) {
+  const step = path.slice(8).replace("-", ".");
+  md.push(`| \`${step}\` | \`gap-${step}\`, \`p-${step}\` | \`${t.$value}\` | ${t.$description} |`);
 }
 md.push("", "_Only the families used by the default theme (neutral, red, blue) are listed above; all families are in the JSON._", "");
 mkdirSync(join(root, "docs"), { recursive: true });

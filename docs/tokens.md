@@ -91,4 +91,45 @@ Colour ramps (50 to 950) for each family below, plus `white`, `black` and two al
 | `color.alpha.black-50` | `oklch(0 0 0 / 50%)` |
 | `radius.base` | `0.625rem` |
 
+## Spacing
+
+Used for padding, margin, gap and sizes. The step name is the Tailwind class suffix: `gap-2` is 8px, `p-4` is 16px. Every step is a multiple of 2px.
+
+| Step | Class example | Value | Pixels |
+|---|---|---|---|
+| `0` | `gap-0`, `p-0` | `0` | 0px |
+| `0.5` | `gap-0.5`, `p-0.5` | `0.125rem` | 2px |
+| `1` | `gap-1`, `p-1` | `0.25rem` | 4px |
+| `1.5` | `gap-1.5`, `p-1.5` | `0.375rem` | 6px |
+| `2` | `gap-2`, `p-2` | `0.5rem` | 8px |
+| `2.5` | `gap-2.5`, `p-2.5` | `0.625rem` | 10px |
+| `3` | `gap-3`, `p-3` | `0.75rem` | 12px |
+| `3.5` | `gap-3.5`, `p-3.5` | `0.875rem` | 14px |
+| `4` | `gap-4`, `p-4` | `1rem` | 16px |
+| `5` | `gap-5`, `p-5` | `1.25rem` | 20px |
+| `6` | `gap-6`, `p-6` | `1.5rem` | 24px |
+| `7` | `gap-7`, `p-7` | `1.75rem` | 28px |
+| `8` | `gap-8`, `p-8` | `2rem` | 32px |
+| `9` | `gap-9`, `p-9` | `2.25rem` | 36px |
+| `10` | `gap-10`, `p-10` | `2.5rem` | 40px |
+| `11` | `gap-11`, `p-11` | `2.75rem` | 44px |
+| `12` | `gap-12`, `p-12` | `3rem` | 48px |
+| `14` | `gap-14`, `p-14` | `3.5rem` | 56px |
+| `16` | `gap-16`, `p-16` | `4rem` | 64px |
+| `20` | `gap-20`, `p-20` | `5rem` | 80px |
+| `24` | `gap-24`, `p-24` | `6rem` | 96px |
+| `28` | `gap-28`, `p-28` | `7rem` | 112px |
+| `32` | `gap-32`, `p-32` | `8rem` | 128px |
+| `36` | `gap-36`, `p-36` | `9rem` | 144px |
+| `40` | `gap-40`, `p-40` | `10rem` | 160px |
+| `44` | `gap-44`, `p-44` | `11rem` | 176px |
+| `48` | `gap-48`, `p-48` | `12rem` | 192px |
+| `52` | `gap-52`, `p-52` | `13rem` | 208px |
+| `56` | `gap-56`, `p-56` | `14rem` | 224px |
+| `60` | `gap-60`, `p-60` | `15rem` | 240px |
+| `64` | `gap-64`, `p-64` | `16rem` | 256px |
+| `72` | `gap-72`, `p-72` | `18rem` | 288px |
+| `80` | `gap-80`, `p-80` | `20rem` | 320px |
+| `96` | `gap-96`, `p-96` | `24rem` | 384px |
+
 _Only the families used by the default theme (neutral, red, blue) are listed above; all families are in the JSON._
