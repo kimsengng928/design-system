@@ -1161,7 +1161,6 @@ const meta = {
   title: "Components/Attachment",
   component: Attachment,
   subcomponents: { AttachmentGroup, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger },
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: { description: { component: "File or media attachment card with title, description and actions (chat and messaging)." } },

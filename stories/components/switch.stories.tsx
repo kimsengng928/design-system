@@ -6,7 +6,6 @@ import { Switch } from "@/components/ui/switch"
 const meta = {
   title: "Components/Switch",
   component: Switch,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "On/off toggle for a setting." } },
   },

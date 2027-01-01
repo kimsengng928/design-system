@@ -16,7 +16,6 @@ const meta = {
   title: "Components/Sidebar",
   component: Sidebar,
   subcomponents: { SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger },
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: { description: { component: "App sidebar with groups, menus, collapse and mobile behaviour." } },

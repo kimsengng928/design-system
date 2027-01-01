@@ -1,0 +1,57 @@
+{/* Usage guidance for the Kbd component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as KbdStories from "../../stories/components/kbd.stories"
+
+<Meta of={KbdStories} />
+
+# Kbd
+
+Displays a keyboard key or shortcut.
+
+```tsx
+import { Kbd } from "@/components/ui/kbd"
+```
+
+## Usage
+
+```tsx
+<Kbd>Ctrl</Kbd>
+```
+
+## When to use
+
+- Showing keyboard keys and shortcuts in text, menus and tooltips
+
+## When not to use
+
+- Code snippets: use a code element
+
+## Related
+
+- [Tooltip](?path=/docs/components-tooltip--docs)
+- [Command](?path=/docs/components-command--docs)
+
+## Do
+
+- Use KbdGroup for key combinations (Ctrl + K)
+- Show the keys for the person's platform (Cmd on Mac)
+
+## Don't
+
+- Don't use it for code snippets: use a code element
+- Don't use it for buttons
+
+## Options
+
+- KbdGroup to show combinations (⌘ + K)
+
+## Accessibility and content
+
+- Use the platform's symbols (⌘ on Mac, Ctrl on Windows)
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

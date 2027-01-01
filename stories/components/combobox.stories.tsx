@@ -137,7 +137,6 @@ const meta = {
   title: "Components/Combobox",
   component: Combobox,
   subcomponents: { ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTrigger, ComboboxValue },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Text input with a filterable list of options." } },
   },

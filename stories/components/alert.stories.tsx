@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Alert",
   component: Alert,
   subcomponents: { AlertTitle, AlertDescription },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Inline message that calls attention to information or an error." } },
   },

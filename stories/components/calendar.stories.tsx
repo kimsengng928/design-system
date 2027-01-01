@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Calendar",
   component: Calendar,
   subcomponents: { CalendarDayButton },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Date picker grid for choosing a date or range." } },
   },

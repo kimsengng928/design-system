@@ -1,0 +1,64 @@
+{/* Usage guidance for the Avatar component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AvatarStories from "../../stories/components/avatar.stories"
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+User image with a fallback for initials.
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+```
+
+## Usage
+
+```tsx
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
+```
+
+## When to use
+
+- Representing a person or account: comments, menus, member lists
+
+## When not to use
+
+- Logos or product images: use an img or [Aspect Ratio](?path=/docs/components-aspect-ratio--docs)
+- Status labels: use [Badge](?path=/docs/components-badge--docs)
+
+## Related
+
+- [Badge](?path=/docs/components-badge--docs)
+- [Item](?path=/docs/components-item--docs)
+- [Aspect Ratio](?path=/docs/components-aspect-ratio--docs)
+
+## Do
+
+- Always include AvatarFallback with the person's initials
+- Give AvatarImage an alt text with the person's name
+
+## Don't
+
+- Don't use Avatar for logos or product images
+- Don't change its size with arbitrary values; use the spacing scale (`size-8`)
+
+## Options
+
+- `size="sm"`, `"default"`, `"lg"`
+- AvatarFallback shows initials while the image loads or if it fails
+
+## Accessibility and content
+
+- Give AvatarImage alt text with the person's name
+- Use two-letter initials in the fallback
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

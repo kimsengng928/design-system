@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Menubar",
   component: Menubar,
   subcomponents: { MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup, MenubarSeparator, MenubarLabel, MenubarItem, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Horizontal application menu bar (File, Edit, View)." } },
   },

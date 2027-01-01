@@ -5,10 +5,9 @@ import * as React from "react"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
 
 const meta = {
-  title: "Components/Input Otp",
+  title: "Components/Input OTP",
   component: InputOTP,
   subcomponents: { InputOTPGroup, InputOTPSlot, InputOTPSeparator },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "One-time passcode input split into boxes." } },
   },

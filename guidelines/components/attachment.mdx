@@ -1,0 +1,84 @@
+{/* Usage guidance for the Attachment component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AttachmentStories from "../../stories/components/attachment.stories"
+
+<Meta of={AttachmentStories} />
+
+# Attachment
+
+File or media attachment card with title, description and actions (chat and messaging).
+
+```tsx
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/components/ui/attachment"
+```
+
+## Usage
+
+```tsx
+<Attachment>
+  <AttachmentMedia>
+    <FileTextIcon />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+      <XIcon />
+    </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+## When to use
+
+- Showing files or media attached to a message, form or record, including upload progress
+
+## When not to use
+
+- General file lists in a page: use [Item](?path=/docs/components-item--docs) or [Table](?path=/docs/components-table--docs)
+- Image galleries: use [Carousel](?path=/docs/components-carousel--docs) or a grid of [Aspect Ratio](?path=/docs/components-aspect-ratio--docs) images
+
+## Related
+
+- [Item](?path=/docs/components-item--docs)
+- [Message](?path=/docs/components-message--docs)
+- [Bubble](?path=/docs/components-bubble--docs)
+
+## Do
+
+- Show the file name, type and size in the title and description
+- Give remove and download actions an aria-label
+
+## Don't
+
+- Don't use it for file lists in a page: use Item or Table
+- Don't build a custom file card from div elements
+
+## Options
+
+- `variant="icon"` (file type icon) or `"image"` (thumbnail)
+- `size="default"`, `"sm"`, `"xs"`
+- `orientation="horizontal"` or `"vertical"`
+- `state="idle"`, `"uploading"`, `"processing"`, `"error"`, `"done"` drives the status display
+
+## Accessibility and content
+
+- Show the file name and size in AttachmentTitle / AttachmentDescription
+- Give icon-only actions (remove, download) an aria-label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

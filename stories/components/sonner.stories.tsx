@@ -7,7 +7,6 @@ import { Toaster } from "@/components/ui/sonner"
 const meta = {
   title: "Components/Sonner",
   component: Toaster,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Toast notifications (built on the Sonner library)." } },
   },

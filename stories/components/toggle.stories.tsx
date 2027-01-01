@@ -6,7 +6,6 @@ import { Toggle } from "@/components/ui/toggle"
 const meta = {
   title: "Components/Toggle",
   component: Toggle,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Button that switches between on and off." } },
   },

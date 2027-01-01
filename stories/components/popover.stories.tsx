@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Popover",
   component: Popover,
   subcomponents: { PopoverTrigger, PopoverContent, PopoverAnchor, PopoverHeader, PopoverTitle, PopoverDescription },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Floating panel anchored to a trigger." } },
   },

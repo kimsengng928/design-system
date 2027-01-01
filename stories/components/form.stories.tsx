@@ -226,7 +226,6 @@ const meta = {
   title: "Components/Form",
   component: Form,
   subcomponents: { FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "React Hook Form wrapper that connects labels, controls and validation messages." } },
   },

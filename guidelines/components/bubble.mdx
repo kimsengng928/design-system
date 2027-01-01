@@ -1,0 +1,69 @@
+{/* Usage guidance for the Bubble component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as BubbleStories from "../../stories/components/bubble.stories"
+
+<Meta of={BubbleStories} />
+
+# Bubble
+
+Chat message bubble, with grouping and reactions.
+
+```tsx
+import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/bubble"
+```
+
+## Usage
+
+```tsx
+<Bubble>
+  <BubbleContent>
+    I checked the registry output and removed the stale route.
+  </BubbleContent>
+  <BubbleReactions>
+    <span>👍</span>
+  </BubbleReactions>
+</Bubble>
+```
+
+## When to use
+
+- Message bodies in a chat or conversation, together with Message
+
+## When not to use
+
+- Comments or notes outside a conversation: use [Card](?path=/docs/components-card--docs) or [Item](?path=/docs/components-item--docs)
+- Status banners: use [Alert](?path=/docs/components-alert--docs)
+
+## Related
+
+- [Message](?path=/docs/components-message--docs)
+- [Message Scroller](?path=/docs/components-message-scroller--docs)
+- [Marker](?path=/docs/components-marker--docs)
+
+## Do
+
+- Use it inside Message for chat conversations
+- Group consecutive messages from the same sender
+
+## Don't
+
+- Don't use it for comments or notes outside a chat: use Card or Item
+- Don't use it for status banners: use Alert
+
+## Options
+
+- `variant="default"` (your messages, primary colour), `"secondary"` (others' messages), `"muted"` (system notes), `"tinted"` (soft primary tint), `"outline"`, `"ghost"` (no background, for long AI answers), `"destructive"` (failed messages)
+- `align="start"` or `"end"`
+- BubbleReactions shows emoji reactions
+
+## Accessibility and content
+
+- Keep the sender visible (Message header or avatar), not only the side of the screen
+- Failed messages need text that says they failed, not just red
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

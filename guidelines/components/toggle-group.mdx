@@ -1,0 +1,67 @@
+{/* Usage guidance for the Toggle Group component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ToggleGroupStories from "../../stories/components/toggle-group.stories"
+
+<Meta of={ToggleGroupStories} />
+
+# Toggle Group
+
+Set of toggle buttons, single or multiple selection.
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+```
+
+## Usage
+
+```tsx
+<ToggleGroup type="single">
+  <ToggleGroupItem value="a">A</ToggleGroupItem>
+  <ToggleGroupItem value="b">B</ToggleGroupItem>
+  <ToggleGroupItem value="c">C</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## When to use
+
+- Choosing one or several options shown as buttons: text alignment, view mode, formatting
+
+## When not to use
+
+- [Form](?path=/docs/components-form--docs) choices submitted later: use [Radio Group](?path=/docs/components-radio-group--docs) or [Checkbox](?path=/docs/components-checkbox--docs)
+- Separate actions: use [Button Group](?path=/docs/components-button-group--docs)
+
+## Related
+
+- [Toggle](?path=/docs/components-toggle--docs)
+- [Radio Group](?path=/docs/components-radio-group--docs)
+- [Button Group](?path=/docs/components-button-group--docs)
+- [Tabs](?path=/docs/components-tabs--docs)
+
+## Do
+
+- Use `type="single"` or `type="multiple"` to match the choice
+- Give icon-only items an aria-label
+
+## Don't
+
+- Don't use it for form choices submitted later: use Radio Group or Checkbox
+- Don't use it for separate actions: use Button Group
+
+## Options
+
+- `type="single"` or `"multiple"`
+- `variant="default"` or `"outline"`
+- `size="sm"`, `"default"`, `"lg"`
+
+## Accessibility and content
+
+- Icon-only items need an aria-label
+- Group needs a label describing the setting
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

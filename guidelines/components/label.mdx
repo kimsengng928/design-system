@@ -1,0 +1,60 @@
+{/* Usage guidance for the Label component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as LabelStories from "../../stories/components/label.stories"
+
+<Meta of={LabelStories} />
+
+# Label
+
+Accessible label for a form control.
+
+```tsx
+import { Label } from "@/components/ui/label"
+```
+
+## Usage
+
+```tsx
+<Label htmlFor="email">Your email address</Label>
+```
+
+## When to use
+
+- Labelling any form control
+
+## When not to use
+
+- General text: use plain text
+- Section headings: use a heading
+
+## Related
+
+- [Field](?path=/docs/components-field--docs)
+- [Input](?path=/docs/components-input--docs)
+- [Checkbox](?path=/docs/components-checkbox--docs)
+
+## Do
+
+- Connect it to its control with `htmlFor`
+- Prefer FieldLabel inside Field for form layouts
+
+## Don't
+
+- Don't use it for general text or headings
+- Don't leave a control without any label
+
+## Options
+
+- Use htmlFor to link to the control's id
+- Field wraps it for full form layouts
+
+## Accessibility and content
+
+- Every input, select, checkbox, radio and switch needs one
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

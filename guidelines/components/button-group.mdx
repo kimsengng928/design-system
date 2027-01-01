@@ -1,0 +1,67 @@
+{/* Usage guidance for the Button Group component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ButtonGroupStories from "../../stories/components/button-group.stories"
+
+<Meta of={ButtonGroupStories} />
+
+# Button Group
+
+Groups related buttons together as one control.
+
+```tsx
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+```
+
+## Usage
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## When to use
+
+- Grouping closely related actions into one control: a split button, pagination controls, editor toolbars
+
+## When not to use
+
+- Unrelated actions: space separate Buttons instead
+- Choosing one option from a set: use [Toggle Group](?path=/docs/components-toggle-group--docs) or [Tabs](?path=/docs/components-tabs--docs)
+
+## Related
+
+- [Button](?path=/docs/components-button--docs)
+- [Toggle Group](?path=/docs/components-toggle-group--docs)
+- [Input Group](?path=/docs/components-input-group--docs)
+
+## Do
+
+- Group only actions that belong together, such as split buttons or pagination
+- Keep the same variant and size for every button in the group
+
+## Don't
+
+- Don't group unrelated actions: space separate Buttons instead
+- Don't use it to choose one option: use Toggle Group or Tabs
+
+## Options
+
+- `orientation="horizontal"` or `"vertical"`
+- Combine with ButtonGroupSeparator, Input or Select for compound controls
+
+## Accessibility and content
+
+- Give the group an aria-label that describes it ("Text formatting")
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

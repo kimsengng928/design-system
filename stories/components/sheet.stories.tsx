@@ -13,7 +13,6 @@ const meta = {
   title: "Components/Sheet",
   component: Sheet,
   subcomponents: { SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Panel that slides in from an edge of the screen." } },
   },

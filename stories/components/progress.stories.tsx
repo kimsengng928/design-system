@@ -6,7 +6,6 @@ import { Progress } from "@/components/ui/progress"
 const meta = {
   title: "Components/Progress",
   component: Progress,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Bar showing completion of a task." } },
   },

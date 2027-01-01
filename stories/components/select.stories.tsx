@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Select",
   component: Select,
   subcomponents: { SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Choose one option from a dropdown list." } },
   },

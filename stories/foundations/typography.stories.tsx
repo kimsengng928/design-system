@@ -6,7 +6,6 @@ import { TokenTable } from "@/stories/lib/token-table"
 
 const meta = {
   title: "Foundations/Typography",
-  tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
 

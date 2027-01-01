@@ -24,7 +24,6 @@ function Spinner2({ className, ...props }: React.ComponentProps<"svg">) {
 const meta = {
   title: "Components/Spinner",
   component: Spinner,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Animated loading indicator." } },
   },

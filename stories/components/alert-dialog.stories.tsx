@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Alert Dialog",
   component: AlertDialog,
   subcomponents: { AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Modal that interrupts the user to confirm an important action." } },
   },

@@ -8,7 +8,6 @@ import { Spinner } from "@/components/ui/spinner"
 const meta = {
   title: "Components/Button",
   component: Button,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Triggers an action. Variants: default, destructive, outline, secondary, ghost, link." } },
   },

@@ -51,7 +51,6 @@ const meta = {
   title: "Components/Table",
   component: Table,
   subcomponents: { TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Data table layout: header, rows, cells, footer, caption." } },
   },

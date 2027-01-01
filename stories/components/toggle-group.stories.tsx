@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Toggle Group",
   component: ToggleGroup,
   subcomponents: { ToggleGroupItem },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Set of toggle buttons, single or multiple selection." } },
   },

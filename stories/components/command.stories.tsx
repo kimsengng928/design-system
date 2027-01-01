@@ -8,7 +8,6 @@ const meta = {
   title: "Components/Command",
   component: Command,
   subcomponents: { CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Searchable command menu (command palette)." } },
   },

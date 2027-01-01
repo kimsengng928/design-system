@@ -1,0 +1,68 @@
+{/* Usage guidance for the Native Select component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as NativeSelectStories from "../../stories/components/native-select.stories"
+
+<Meta of={NativeSelectStories} />
+
+# Native Select
+
+Styled browser-native select element.
+
+```tsx
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@/components/ui/native-select"
+```
+
+## Usage
+
+```tsx
+<NativeSelect>
+  <NativeSelectOption value="">Select a fruit</NativeSelectOption>
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+  <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
+</NativeSelect>
+```
+
+## When to use
+
+- Choosing one option where the browser's own picker is best: mobile forms, very simple lists
+
+## When not to use
+
+- Styled custom menus or options with icons: use [Select](?path=/docs/components-select--docs)
+- Long searchable lists: use [Combobox](?path=/docs/components-combobox--docs)
+
+## Related
+
+- [Select](?path=/docs/components-select--docs)
+- [Combobox](?path=/docs/components-combobox--docs)
+
+## Do
+
+- Use it where the browser's own picker works best, such as mobile forms
+- Put it in Field with a FieldLabel
+
+## Don't
+
+- Don't use it when options need icons or custom styling: use Select
+- Don't use it for long searchable lists: use Combobox
+
+## Options
+
+- `size="sm"` or `"default"`
+
+## Accessibility and content
+
+- Fully accessible by default; always pair with a Label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

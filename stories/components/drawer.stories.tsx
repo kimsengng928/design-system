@@ -73,7 +73,6 @@ const meta = {
   title: "Components/Drawer",
   component: Drawer,
   subcomponents: { DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Panel that slides up from the bottom (mobile-friendly dialog)." } },
   },

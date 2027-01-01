@@ -1,0 +1,92 @@
+{/* Usage guidance for the Message Scroller component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as MessageScrollerStories from "../../stories/components/message-scroller.stories"
+
+<Meta of={MessageScrollerStories} />
+
+# Message Scroller
+
+Scroll container for a chat thread that keeps the latest message in view.
+
+```tsx
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+```
+
+## Usage
+
+```tsx
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {messages.map((message) => (
+          <MessageScrollerItem
+            key={message.id}
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            <Message />
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+```tsx
+<div className="flex h-screen flex-col">
+  <MessageScrollerProvider>
+    <MessageScroller className="flex-1">{/* transcript */}</MessageScroller>
+  </MessageScrollerProvider>
+</div>
+```
+
+## When to use
+
+- Scrolling chat threads that should stay pinned to the newest message
+
+## When not to use
+
+- Ordinary scrolling content: use [Scroll Area](?path=/docs/components-scroll-area--docs)
+
+## Related
+
+- [Message](?path=/docs/components-message--docs)
+- [Scroll Area](?path=/docs/components-scroll-area--docs)
+- [Bubble](?path=/docs/components-bubble--docs)
+
+## Do
+
+- Wrap the list of Messages of a chat thread in it
+- Let it keep the newest message in view
+
+## Don't
+
+- Don't use it for ordinary scrolling content: use Scroll Area
+- Don't write your own scroll-to-bottom code
+
+## Options
+
+- MessageScrollerItem per message
+- MessageScrollerButton jumps back to the latest message
+
+## Accessibility and content
+
+- New messages should be announced to screen readers (aria-live) by the app
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

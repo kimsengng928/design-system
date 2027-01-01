@@ -93,7 +93,6 @@ const meta = {
   title: "Components/Item",
   component: Item,
   subcomponents: { ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, ItemTitle, ItemDescription, ItemHeader, ItemFooter },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Flexible list row with media, title, description and actions." } },
   },

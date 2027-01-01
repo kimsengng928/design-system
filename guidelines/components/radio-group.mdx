@@ -1,0 +1,73 @@
+{/* Usage guidance for the Radio Group component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as RadioGroupStories from "../../stories/components/radio-group.stories"
+
+<Meta of={RadioGroupStories} />
+
+# Radio Group
+
+Choose one option from a set.
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+```
+
+## Usage
+
+```tsx
+<RadioGroup defaultValue="option-one">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-one" id="option-one" />
+    <Label htmlFor="option-one">Option One</Label>
+  </div>
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-two" id="option-two" />
+    <Label htmlFor="option-two">Option Two</Label>
+  </div>
+</RadioGroup>
+```
+
+## When to use
+
+- Choosing exactly one option from a small set (2–6) that people should see all at once
+
+## When not to use
+
+- Many options: use [Select](?path=/docs/components-select--docs) or [Combobox](?path=/docs/components-combobox--docs)
+- Multiple choices: use [Checkbox](?path=/docs/components-checkbox--docs)
+- On/off: use [Switch](?path=/docs/components-switch--docs)
+
+## Related
+
+- [Select](?path=/docs/components-select--docs)
+- [Checkbox](?path=/docs/components-checkbox--docs)
+- [Switch](?path=/docs/components-switch--docs)
+- [Toggle Group](?path=/docs/components-toggle-group--docs)
+
+## Do
+
+- Use it for 2 to about 6 options where people should see them all
+- Give every RadioGroupItem a Label
+
+## Don't
+
+- Don't use it for many options: use Select or Combobox
+- Don't use it when several options can be chosen: use Checkbox
+
+## Options
+
+- Use with Field for labels and descriptions
+- Can be laid out vertically or in cards
+
+## Accessibility and content
+
+- Each option has a Label
+- Group has a legend or label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

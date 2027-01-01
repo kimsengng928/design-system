@@ -23,7 +23,6 @@ const meta = {
   title: "Components/Breadcrumb",
   component: Breadcrumb,
   subcomponents: { BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Shows the current page's location in a hierarchy." } },
   },

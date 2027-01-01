@@ -5,7 +5,6 @@ import { Separator } from "@/components/ui/separator"
 const meta = {
   title: "Components/Separator",
   component: Separator,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Horizontal or vertical divider line." } },
   },

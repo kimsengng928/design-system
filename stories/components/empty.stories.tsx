@@ -11,7 +11,6 @@ const meta = {
   title: "Components/Empty",
   component: Empty,
   subcomponents: { EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Empty state with icon, title, description and actions." } },
   },

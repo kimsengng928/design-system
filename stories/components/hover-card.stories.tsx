@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Hover Card",
   component: HoverCard,
   subcomponents: { HoverCardTrigger, HoverCardContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Preview card shown on hover over a link." } },
   },

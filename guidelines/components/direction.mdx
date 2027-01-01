@@ -1,0 +1,62 @@
+{/* Usage guidance for the Direction component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as DirectionStories from "../../stories/components/direction.stories"
+
+<Meta of={DirectionStories} />
+
+# Direction
+
+Provider that sets left-to-right or right-to-left layout. No visual styling.
+
+```tsx
+import { DirectionProvider } from "@/components/ui/direction"
+```
+
+## Usage
+
+```tsx
+<html dir="rtl">
+  <body>
+    <DirectionProvider direction="rtl">
+      {/* Your app content */}
+    </DirectionProvider>
+  </body>
+</html>
+```
+
+## When to use
+
+- Setting right-to-left (RTL) layout for languages such as Arabic or Hebrew
+
+## When not to use
+
+- Visual alignment changes in a left-to-right language: use layout utilities instead
+
+## Related
+
+- [Sidebar](?path=/docs/components-sidebar--docs)
+
+## Do
+
+- Wrap the app once at the root with the reading direction of the language
+- Use logical utilities (`ms-2`, `ps-4`, `start-0`) so layouts flip correctly
+
+## Don't
+
+- Don't use it for visual alignment changes in a left-to-right language
+- Don't use `ml-`/`mr-` where the layout must flip in right-to-left
+
+## Options
+
+- `dir="ltr"` or `"rtl"` on DirectionProvider, usually at the app root alongside the html dir attribute
+
+## Accessibility and content
+
+- Test icons that imply direction (arrows, chevrons) in RTL
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

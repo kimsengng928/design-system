@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label"
 const meta = {
   title: "Components/Input",
   component: Input,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Single-line text field." } },
   },

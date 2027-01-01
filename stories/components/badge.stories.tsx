@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge"
 const meta = {
   title: "Components/Badge",
   component: Badge,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Small label for status, count or category." } },
   },

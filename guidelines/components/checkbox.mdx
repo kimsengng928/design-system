@@ -1,0 +1,62 @@
+{/* Usage guidance for the Checkbox component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as CheckboxStories from "../../stories/components/checkbox.stories"
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+Toggle a single option on or off.
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+```
+
+## Usage
+
+```tsx
+<Checkbox />
+```
+
+## When to use
+
+- Selecting one or more options from a list
+- A single on/off choice that takes effect on submit ("I agree to the terms")
+
+## When not to use
+
+- Settings that apply immediately: use [Switch](?path=/docs/components-switch--docs)
+- Choosing exactly one option: use [Radio Group](?path=/docs/components-radio-group--docs)
+
+## Related
+
+- [Switch](?path=/docs/components-switch--docs)
+- [Radio Group](?path=/docs/components-radio-group--docs)
+- [Field](?path=/docs/components-field--docs)
+
+## Do
+
+- Pair every Checkbox with a Label or FieldLabel
+- Use it for choices that apply when a form is submitted
+
+## Don't
+
+- Don't use it for settings that apply immediately: use Switch
+- Don't use a group of Checkboxes when only one can be chosen: use Radio Group
+
+## Options
+
+- checked can be true, false or `"indeterminate"` (for a parent of partly selected items)
+- Use with Field and Label for layout and errors
+
+## Accessibility and content
+
+- Always pair with a visible Label
+- Clicking the label toggles the box
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

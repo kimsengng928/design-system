@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Carousel",
   component: Carousel,
   subcomponents: { CarouselContent, CarouselItem, CarouselPrevious, CarouselNext },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Horizontally scrolling set of slides with previous and next buttons." } },
   },

@@ -1,0 +1,78 @@
+{/* Usage guidance for the Alert component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AlertStories from "../../stories/components/alert.stories"
+
+<Meta of={AlertStories} />
+
+# Alert
+
+Inline message that calls attention to information or an error.
+
+```tsx
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+```
+
+## Usage
+
+```tsx
+<Alert>
+  <InfoIcon />
+  <AlertTitle>Heads up!</AlertTitle>
+  <AlertDescription>
+    You can add components and dependencies to your app using the cli.
+  </AlertDescription>
+  <AlertAction>
+    <Button variant="outline">Enable</Button>
+  </AlertAction>
+</Alert>
+```
+
+## When to use
+
+- Inline, persistent messages tied to a section of the page: warnings, errors, important notes
+
+## When not to use
+
+- Temporary confirmations ("Saved"): use [Sonner](?path=/docs/components-sonner--docs)
+- Messages that need a decision: use [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+- [Field](?path=/docs/components-field--docs)-level validation: use [Field](?path=/docs/components-field--docs)'s error message
+
+## Related
+
+- [Sonner](?path=/docs/components-sonner--docs)
+- [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+- [Field](?path=/docs/components-field--docs)
+
+## Do
+
+- Start with an icon and a short AlertTitle, then AlertDescription with what to do
+- Use `variant="destructive"` only for errors
+
+## Don't
+
+- Don't use Alert for short-lived confirmations: use Sonner
+- Don't stack several Alerts in one place
+
+## Options
+
+- `variant="default"` for information
+- `variant="destructive"` for errors and problems
+- Add an icon before AlertTitle for faster scanning
+
+## Accessibility and content
+
+- Keep the title to one line and the description short
+- Say what happened and what to do next
+- Don't rely on colour alone: the title should state the type
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

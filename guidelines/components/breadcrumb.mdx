@@ -1,0 +1,82 @@
+{/* Usage guidance for the Breadcrumb component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as BreadcrumbStories from "../../stories/components/breadcrumb.stories"
+
+<Meta of={BreadcrumbStories} />
+
+# Breadcrumb
+
+Shows the current page's location in a hierarchy.
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+```
+
+## Usage
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## When to use
+
+- Showing where a page sits in a hierarchy of three or more levels, and letting people go back up
+
+## When not to use
+
+- Flat sites or the top level of an app
+- Step-by-step flows: show progress instead
+
+## Related
+
+- [Navigation Menu](?path=/docs/components-navigation-menu--docs)
+- [Pagination](?path=/docs/components-pagination--docs)
+- [Sidebar](?path=/docs/components-sidebar--docs)
+
+## Do
+
+- Make every item a link except the current page (BreadcrumbPage)
+- Collapse long paths with BreadcrumbEllipsis
+
+## Don't
+
+- Don't use it on flat sites or the top level of an app
+- Don't use it for the steps of a flow
+
+## Options
+
+- Use BreadcrumbEllipsis or a dropdown to collapse long paths
+- The last item is BreadcrumbPage (current page, not a link)
+
+## Accessibility and content
+
+- Rendered as nav with aria-`label="breadcrumb"`
+- Current page has aria-`current="page"`
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

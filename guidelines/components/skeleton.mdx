@@ -1,0 +1,59 @@
+{/* Usage guidance for the Skeleton component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SkeletonStories from "../../stories/components/skeleton.stories"
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+Placeholder shape shown while content loads.
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+```
+
+## Usage
+
+```tsx
+<Skeleton className="h-[20px] w-[100px] rounded-full" />
+```
+
+## When to use
+
+- Placeholders that match the shape of content while it loads
+
+## When not to use
+
+- Actions in progress: use [Spinner](?path=/docs/components-spinner--docs) or a button's loading state
+- Long or unknown waits: show progress or a message
+
+## Related
+
+- [Spinner](?path=/docs/components-spinner--docs)
+- [Progress](?path=/docs/components-progress--docs)
+- [Empty](?path=/docs/components-empty--docs)
+
+## Do
+
+- Match the Skeleton's shape to the content that will load
+- Use it for sections with a known layout
+
+## Don't
+
+- Don't use it for actions in progress: use Spinner
+- Don't show it for long or unknown waits without a message
+
+## Options
+
+- Size it with width/height utilities to match the real content
+
+## Accessibility and content
+
+- Mark the loading region with aria-busy
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

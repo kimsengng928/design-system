@@ -1,0 +1,38 @@
+{/* Brand guidelines for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Foundations/Branding" />
+
+# Branding
+
+The Kimseng Design System looks like shadcn/ui's Neutral theme: calm, mostly black, white and grey, with colour kept for meaning. Follow this page for anything that affects the look and voice of a product.
+
+## Look
+
+- **Colour:** neutral surfaces and text. The only strong colour is `destructive` for errors and deleting. There are no brand accent colours yet, so never add one (no blue buttons, no gradient backgrounds). Use `primary` for the main action.
+- **Type:** the system font stack (`font-sans`), with `font-heading` for headings. Titles use `font-semibold` or `font-medium` and `tracking-tight` at large sizes.
+- **Shape:** soft corners. Controls and menus use `rounded-md`, dialogs `rounded-lg` and cards `rounded-xl`. Pills (`rounded-full`) are for avatars, badges and round icon buttons only.
+- **Depth:** mostly flat, with borders (`border`) to separate areas. Use `shadow-xs` or `shadow-sm` for controls and cards, and larger shadows only on floating layers (menus, dialogs).
+- **Icons:** Lucide only, at the default stroke width. See [Icons](?path=/docs/foundations-icons--docs).
+- **Light and dark:** every screen must work in both. Use semantic tokens and they will.
+
+## Voice and tone
+
+- Plain, short and friendly. Say what happens, in the words people use.
+- Sentence case everywhere: "Save changes", not "Save Changes".
+- Buttons start with a verb and name the action ("Delete project", not "OK").
+- Errors say what went wrong and how to fix it, without blame ("Enter an email address like name@example.com").
+- Empty states say what will appear and how to start.
+
+## Do
+
+- Let content and whitespace carry the design; use the spacing scale generously
+- Keep one main (`default` variant) button per area
+- Use the same word for the same thing across the product
+
+## Don't
+
+- Don't add colours, gradients, fonts or icon styles that aren't in the design system
+- Don't use emoji as icons or decoration in UI
+- Don't use all caps for labels or headings
+- Don't use exclamation marks in system messages

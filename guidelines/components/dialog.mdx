@@ -1,0 +1,84 @@
+{/* Usage guidance for the Dialog component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as DialogStories from "../../stories/components/dialog.stories"
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+Modal window over the page.
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+## Usage
+
+```tsx
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## When to use
+
+- Focused tasks that need the user's full attention without leaving the page: short forms, details, settings
+
+## When not to use
+
+- Confirming destructive actions: use [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+- Long or complex flows: use a page
+- Mobile-first bottom panels: use [Drawer](?path=/docs/components-drawer--docs)
+- Side panels: use [Sheet](?path=/docs/components-sheet--docs)
+
+## Related
+
+- [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+- [Sheet](?path=/docs/components-sheet--docs)
+- [Drawer](?path=/docs/components-drawer--docs)
+- [Popover](?path=/docs/components-popover--docs)
+
+## Do
+
+- Give every Dialog a DialogTitle, and a DialogDescription where it helps
+- Keep it to one short, focused task
+
+## Don't
+
+- Don't use it to confirm destructive actions: use Alert Dialog
+- Don't open a Dialog from another Dialog
+- Don't build a modal from a div
+
+## Options
+
+- DialogHeader (DialogTitle, DialogDescription), content, DialogFooter
+- showCloseButton to hide the X when needed
+
+## Accessibility and content
+
+- Every dialog needs a DialogTitle (can be visually hidden)
+- Focus is trapped inside; Escape closes
+- Don't open a dialog from another dialog
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

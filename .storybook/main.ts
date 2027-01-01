@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite"
 const root = fileURLToPath(new URL("..", import.meta.url))
 
 const config: StorybookConfig = {
-  stories: ["../stories/**/*.mdx", "../stories/**/*.stories.@(ts|tsx)"],
+  stories: ["../stories/**/*.mdx", "../guidelines/**/*.mdx", "../stories/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-docs", "@storybook/addon-themes", "@storybook/addon-a11y", "@storybook/addon-vitest", "@storybook/addon-mcp"],
   framework: { name: "@storybook/react-vite", options: {} },
   async viteFinal(config) {
@@ -19,7 +19,7 @@ const config: StorybookConfig = {
     ]
     return config
   },
-  storySorts: [{ order: ["Introduction", "Foundations", ["Colors", "Typography", "Spacing", "Radius", "Borders", "Shadows", "Opacity", "Z-index", "Motion", "Breakpoints", "Icons"], "Components", "Patterns"] }],
+  storySorts: [{ order: ["Introduction", "Foundations", ["Design tokens", "Colors", "Typography", "Spacing", "Radius", "Borders", "Shadows", "Opacity", "Z-index", "Motion", "Breakpoints", "Icons", "Branding", "Accessibility"], "Components", "Patterns"] }],
 }
 
 export default config

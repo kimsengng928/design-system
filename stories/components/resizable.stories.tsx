@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Resizable",
   component: ResizableHandle,
   subcomponents: { ResizablePanel, ResizablePanelGroup },
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: { description: { component: "Panels the user can resize by dragging a handle." } },

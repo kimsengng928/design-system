@@ -1,0 +1,60 @@
+{/* Usage guidance for the Spinner component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SpinnerStories from "../../stories/components/spinner.stories"
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+Animated loading indicator.
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+```
+
+## Usage
+
+```tsx
+<Spinner />
+```
+
+## When to use
+
+- Showing that something is loading or an action is in progress, especially inside buttons
+
+## When not to use
+
+- Page or section loading with known layout: use [Skeleton](?path=/docs/components-skeleton--docs)
+- Known progress: use [Progress](?path=/docs/components-progress--docs)
+
+## Related
+
+- [Skeleton](?path=/docs/components-skeleton--docs)
+- [Progress](?path=/docs/components-progress--docs)
+- [Button](?path=/docs/components-button--docs)
+
+## Do
+
+- Put it inside a disabled Button while an action is in progress
+- Give it an aria-label when it stands alone
+
+## Don't
+
+- Don't use it for page sections with a known layout: use Skeleton
+- Don't build a custom spinner from an svg
+
+## Options
+
+- Size with size-* utilities
+- Put it in a Button with disabled while submitting
+
+## Accessibility and content
+
+- Has `role="status"` and a label for screen readers
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -6,7 +6,6 @@ import { AspectRatio } from "@/components/ui/aspect-ratio"
 const meta = {
   title: "Components/Aspect Ratio",
   component: AspectRatio,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Keeps content (image, video) at a fixed width-to-height ratio." } },
   },

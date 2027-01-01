@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Radio Group",
   component: RadioGroup,
   subcomponents: { RadioGroupItem },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Choose one option from a set." } },
   },

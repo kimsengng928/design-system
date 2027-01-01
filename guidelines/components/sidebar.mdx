@@ -1,0 +1,97 @@
+{/* Usage guidance for the Sidebar component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SidebarStories from "../../stories/components/sidebar.stories"
+
+<Meta of={SidebarStories} />
+
+# Sidebar
+
+App sidebar with groups, menus, collapse and mobile behaviour.
+
+```tsx
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <main>
+        <SidebarTrigger />
+        {children}
+      </main>
+    </SidebarProvider>
+  )
+}
+```
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+} from "@/components/ui/sidebar"
+
+export function AppSidebar() {
+  return (
+    <Sidebar>
+      <SidebarHeader />
+      <SidebarContent>
+        <SidebarGroup />
+        <SidebarGroup />
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
+  )
+}
+```
+
+## When to use
+
+- The main navigation of an app with many sections
+
+## When not to use
+
+- Simple websites: use [Navigation Menu](?path=/docs/components-navigation-menu--docs)
+- Temporary panels: use [Sheet](?path=/docs/components-sheet--docs)
+
+## Related
+
+- [Navigation Menu](?path=/docs/components-navigation-menu--docs)
+- [Sheet](?path=/docs/components-sheet--docs)
+- [Resizable](?path=/docs/components-resizable--docs)
+
+## Do
+
+- Use it for app navigation with several sections
+- Wrap the app in SidebarProvider and add SidebarTrigger to collapse it
+
+## Don't
+
+- Don't use it for simple websites: use Navigation Menu
+- Don't build a sidebar from divs
+
+## Options
+
+- `variant="sidebar"`, `"floating"` or `"inset"`
+- `collapsible="offcanvas"`, `"icon"` or `"none"`
+- `side="left"` or `"right"`
+- SidebarMenuButton `variant="default"` or `"outline"`, `size="default"`, `"sm"`, `"lg"`
+- Wrap the app in SidebarProvider
+
+## Accessibility and content
+
+- Mark the active item with isActive
+- Collapsed icon mode needs tooltips on items
+- Keyboard shortcut (⌘/Ctrl+B) toggles it
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

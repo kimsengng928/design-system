@@ -1,0 +1,94 @@
+{/* Usage guidance for the Field component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as FieldStories from "../../stories/components/field.stories"
+
+<Meta of={FieldStories} />
+
+# Field
+
+Form field layout: label, control, description and error message.
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+} from "@/components/ui/field"
+```
+
+## Usage
+
+```tsx
+<FieldSet>
+  <FieldLegend>Profile</FieldLegend>
+  <FieldDescription>This appears on invoices and emails.</FieldDescription>
+  <FieldGroup>
+    <Field>
+      <FieldLabel htmlFor="name">Full name</FieldLabel>
+      <Input id="name" autoComplete="off" placeholder="Evil Rabbit" />
+      <FieldDescription>This appears on invoices and emails.</FieldDescription>
+    </Field>
+    <Field>
+      <FieldLabel htmlFor="username">Username</FieldLabel>
+      <Input id="username" autoComplete="off" aria-invalid />
+      <FieldError>Choose another username.</FieldError>
+    </Field>
+    <Field orientation="horizontal">
+      <Switch id="newsletter" />
+      <FieldLabel htmlFor="newsletter">Subscribe to the newsletter</FieldLabel>
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+## When to use
+
+- Laying out any form control with its label, description and error message
+
+## When not to use
+
+- Not needed for standalone buttons
+
+## Related
+
+- [Form](?path=/docs/components-form--docs)
+- [Label](?path=/docs/components-label--docs)
+- [Input](?path=/docs/components-input--docs)
+
+## Do
+
+- Wrap every form control in Field with a FieldLabel
+- Use FieldDescription for help text and FieldError for errors
+- Set `data-invalid` on Field and `aria-invalid` on the control when there is an error
+
+## Don't
+
+- Don't place a control without a label
+- Don't write your own error text styles
+
+## Options
+
+- `orientation="vertical"`, `"horizontal"` or `"responsive"`
+- FieldSet and FieldLegend to group related fields
+- FieldError shows validation messages
+- FieldSeparator between groups
+
+## Accessibility and content
+
+- Every control has a FieldLabel
+- Errors say how to fix the problem
+- Mark the field invalid (aria-invalid) when it has an error
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

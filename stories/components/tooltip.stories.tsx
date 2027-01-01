@@ -7,7 +7,6 @@ const meta = {
   title: "Components/Tooltip",
   component: Tooltip,
   subcomponents: { TooltipTrigger, TooltipContent, TooltipProvider },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Short text label shown on hover or focus." } },
   },

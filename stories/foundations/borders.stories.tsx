@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { TokenTable } from "@/stories/lib/token-table"
 
-const meta = { title: "Foundations/Borders", tags: ["autodocs"], parameters: { layout: "padded" } } satisfies Meta
+const meta = { title: "Foundations/Borders", parameters: { layout: "padded" } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

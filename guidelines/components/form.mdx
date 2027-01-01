@@ -1,0 +1,89 @@
+{/* Usage guidance for the Form component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as FormStories from "../../stories/components/form.stories"
+
+<Meta of={FormStories} />
+
+# Form
+
+React Hook Form wrapper that connects labels, controls and validation messages.
+
+```tsx
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+```
+
+## Usage
+
+```tsx
+const schema = z.object({ username: z.string().min(2, "Username must be at least 2 characters.") })
+
+function ProfileForm() {
+  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { username: "" } })
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(console.log)} className="space-y-6">
+        <FormField
+          control={form.control}
+          name="username"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Username</FormLabel>
+              <FormControl>
+                <Input placeholder="shadcn" {...field} />
+              </FormControl>
+              <FormDescription>This is your public display name.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit">Submit</Button>
+      </form>
+    </Form>
+  )
+}
+```
+
+## When to use
+
+- Forms using React Hook Form and Zod, with labels, controls and messages wired together
+
+## When not to use
+
+- Simple forms without validation: [Field](?path=/docs/components-field--docs) on its own is enough
+
+## Related
+
+- [Field](?path=/docs/components-field--docs)
+- [Input](?path=/docs/components-input--docs)
+- [Select](?path=/docs/components-select--docs)
+
+## Do
+
+- Use it with React Hook Form and a zod schema for validation
+- Use FormField with FormItem, FormLabel, FormControl and FormMessage
+
+## Don't
+
+- Don't use it for simple forms with no validation: Field on its own is enough
+- Don't show validation messages outside FormMessage
+
+## Options
+
+- FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage
+
+## Accessibility and content
+
+- Validate on submit or blur, not on every keystroke
+- Move focus to the first error on submit
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

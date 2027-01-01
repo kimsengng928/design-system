@@ -33,7 +33,6 @@ const meta = {
   title: "Components/Scroll Area",
   component: ScrollArea,
   subcomponents: { ScrollBar },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Scroll container with custom scrollbars." } },
   },

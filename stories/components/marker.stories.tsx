@@ -234,7 +234,6 @@ const meta = {
   title: "Components/Marker",
   component: Marker,
   subcomponents: { MarkerIcon, MarkerContent },
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: { description: { component: "Inline marker in a message stream, such as a date divider or system note." } },

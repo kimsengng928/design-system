@@ -1,0 +1,63 @@
+{/* Usage guidance for the Input component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as InputStories from "../../stories/components/input.stories"
+
+<Meta of={InputStories} />
+
+# Input
+
+Single-line text field.
+
+```tsx
+import { Input } from "@/components/ui/input"
+```
+
+## Usage
+
+```tsx
+<Input />
+```
+
+## When to use
+
+- Single-line text: names, emails, search, numbers
+
+## When not to use
+
+- Multi-line text: use [Textarea](?path=/docs/components-textarea--docs)
+- Choosing from fixed options: use [Select](?path=/docs/components-select--docs), [Radio Group](?path=/docs/components-radio-group--docs) or [Combobox](?path=/docs/components-combobox--docs)
+- Inputs with icons or buttons: use [Input Group](?path=/docs/components-input-group--docs)
+
+## Related
+
+- [Textarea](?path=/docs/components-textarea--docs)
+- [Input Group](?path=/docs/components-input-group--docs)
+- [Select](?path=/docs/components-select--docs)
+- [Field](?path=/docs/components-field--docs)
+
+## Do
+
+- Use the right `type` (`email`, `number`, `password`) for the value
+- Put it in Field with a FieldLabel
+
+## Don't
+
+- Don't use placeholder text instead of a label
+- Don't use it for several lines of text: use Textarea
+
+## Options
+
+- Use the right type (email, password, number, search, file)
+- Pair with Field for label, description and error
+
+## Accessibility and content
+
+- Always have a visible Label; placeholder text is not a label
+- Use autocomplete attributes for personal data
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

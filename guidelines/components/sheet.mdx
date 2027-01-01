@@ -1,0 +1,78 @@
+{/* Usage guidance for the Sheet component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SheetStories from "../../stories/components/sheet.stories"
+
+<Meta of={SheetStories} />
+
+# Sheet
+
+Panel that slides in from an edge of the screen.
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+## Usage
+
+```tsx
+<Sheet>
+  <SheetTrigger>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## When to use
+
+- Side panels for secondary tasks: filters, details, edit forms, mobile navigation
+
+## When not to use
+
+- Short focused tasks: use [Dialog](?path=/docs/components-dialog--docs)
+- Mobile bottom panels: use [Drawer](?path=/docs/components-drawer--docs)
+
+## Related
+
+- [Dialog](?path=/docs/components-dialog--docs)
+- [Drawer](?path=/docs/components-drawer--docs)
+- [Sidebar](?path=/docs/components-sidebar--docs)
+
+## Do
+
+- Use it for side panels with more content than a Dialog, such as filters or details
+- Give it a SheetTitle
+
+## Don't
+
+- Don't use it for short focused tasks: use Dialog
+- Don't use it for the main app navigation: use Sidebar
+
+## Options
+
+- `side="right"` (default), `"left"`, `"top"` or `"bottom"`
+- SheetHeader, SheetFooter for structure
+
+## Accessibility and content
+
+- Needs a SheetTitle
+- Focus is trapped inside; Escape closes
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

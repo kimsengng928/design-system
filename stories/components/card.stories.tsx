@@ -11,7 +11,6 @@ const meta = {
   title: "Components/Card",
   component: Card,
   subcomponents: { CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Container with header, content and footer." } },
   },

@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea"
 const meta = {
   title: "Components/Textarea",
   component: Textarea,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Multi-line text field." } },
   },

@@ -1,0 +1,65 @@
+{/* Usage guidance for the Marker component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as MarkerStories from "../../stories/components/marker.stories"
+
+<Meta of={MarkerStories} />
+
+# Marker
+
+Inline marker in a message stream, such as a date divider or system note.
+
+```tsx
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
+```
+
+## Usage
+
+```tsx
+<Marker>
+  <MarkerIcon>
+    <CheckIcon />
+  </MarkerIcon>
+  <MarkerContent>Explored 4 files</MarkerContent>
+</Marker>
+```
+
+## When to use
+
+- Inline markers in a conversation or feed: date dividers ("Today"), system notes ("Alex joined")
+
+## When not to use
+
+- Section headings on a page: use a heading
+- Separators with no text: use [Separator](?path=/docs/components-separator--docs)
+
+## Related
+
+- [Message](?path=/docs/components-message--docs)
+- [Bubble](?path=/docs/components-bubble--docs)
+- [Separator](?path=/docs/components-separator--docs)
+
+## Do
+
+- Use it for date dividers and system notes in a chat
+- Keep the text short ("Today", "Alex joined")
+
+## Don't
+
+- Don't use it for page section headings: use a heading
+- Don't use it as a plain divider: use Separator
+
+## Options
+
+- Default shows text with lines either side
+- MarkerIcon adds an icon
+
+## Accessibility and content
+
+- Keep marker text short and factual
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

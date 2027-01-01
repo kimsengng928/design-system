@@ -8,7 +8,6 @@ import { Label } from "@/components/ui/label"
 
 const meta = {
   title: "Components/Direction",
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Provider that sets left-to-right or right-to-left layout for the components inside it. It has no visual styling of its own." } },
   },

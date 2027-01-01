@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label"
 const meta = {
   title: "Components/Checkbox",
   component: Checkbox,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Toggle a single option on or off." } },
   },

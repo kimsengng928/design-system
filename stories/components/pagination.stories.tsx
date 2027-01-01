@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Pagination",
   component: Pagination,
   subcomponents: { PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Page navigation with previous, next and page numbers." } },
   },

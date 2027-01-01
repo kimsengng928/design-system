@@ -203,7 +203,6 @@ const meta = {
   title: "Components/Chart",
   component: ChartContainer,
   subcomponents: { ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Wrapper for Recharts charts that applies chart-1 to chart-5 colours, tooltip and legend." } },
   },

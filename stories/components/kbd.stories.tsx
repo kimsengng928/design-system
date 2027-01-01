@@ -11,7 +11,6 @@ const meta = {
   title: "Components/Kbd",
   component: Kbd,
   subcomponents: { KbdGroup },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Displays a keyboard key or shortcut." } },
   },

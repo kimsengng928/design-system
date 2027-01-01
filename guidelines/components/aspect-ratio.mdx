@@ -1,0 +1,62 @@
+{/* Usage guidance for the Aspect Ratio component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AspectRatioStories from "../../stories/components/aspect-ratio.stories"
+
+<Meta of={AspectRatioStories} />
+
+# Aspect Ratio
+
+Keeps content (image, video) at a fixed width-to-height ratio.
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+```
+
+## Usage
+
+```tsx
+<AspectRatio ratio={16 / 9}>
+  <Image src="..." alt="Image" className="rounded-md object-cover" />
+</AspectRatio>
+```
+
+## When to use
+
+- Images, videos, maps or embeds that must keep a fixed shape while resizing
+
+## When not to use
+
+- Text content (it will overflow)
+- Layouts where height should follow content
+
+## Related
+
+- [Avatar](?path=/docs/components-avatar--docs)
+- [Carousel](?path=/docs/components-carousel--docs)
+- [Card](?path=/docs/components-card--docs)
+
+## Do
+
+- Wrap images and video with a fixed `ratio`, such as `16 / 9`
+- Give images `object-cover` and a meaningful alt text
+
+## Don't
+
+- Don't put text content inside it; it will overflow
+- Don't use it where the height should follow the content
+
+## Options
+
+- `ratio={16 / 9}`, {4 / 3}, {1} and so on
+- Put an image with object-cover inside to crop rather than stretch
+
+## Accessibility and content
+
+- Always give images meaningful alt text, or `alt=""` if decorative
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { Preview } from "@storybook/react-vite"
-import { Description, DocsContainer, Markdown, Stories, Title, useOf, type DocsContainerProps } from "@storybook/addon-docs/blocks"
+import { Description, DocsContainer, Stories, Title, type DocsContainerProps } from "@storybook/addon-docs/blocks"
 import { GLOBALS_UPDATED } from "storybook/internal/core-events"
 import { themes } from "storybook/theming"
 import { withThemeByClassName } from "@storybook/addon-themes"
@@ -23,25 +23,6 @@ function ThemedDocsContainer(props: React.PropsWithChildren<DocsContainerProps>)
     return () => context.channel.off(GLOBALS_UPDATED, onChange)
   }, [context.channel])
   return <DocsContainer {...props} theme={theme === "Dark" ? themes.dark : themes.light} />
-}
-
-// Usage guidelines live in guidelines/components/<name>.md (also read by AI agents).
-// Each component's docs page shows its file under the title.
-const GUIDELINES = import.meta.glob("../guidelines/*/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>
-
-function Usage() {
-  const { preparedMeta } = useOf("meta")
-  const [section, name = ""] = preparedMeta.title.split("/")
-  const slug = name.toLowerCase().replace(/\s+/g, "-")
-  const folder = { Components: "components", Foundations: "foundations" }[section]
-  const md = folder ? GUIDELINES[`../guidelines/${folder}/${slug}.md`] : undefined
-  if (!md) return <Description />
-  // Drop the file's own H1; the page already shows the title.
-  return <Markdown>{md.replace(/^# .*\n+/, "")}</Markdown>
 }
 
 // After a new version is published, an open tab may ask for files that no longer exist.
@@ -67,11 +48,12 @@ const preview: Preview = {
     backgrounds: { disable: true },
     docs: {
       container: ThemedDocsContainer,
-      // One page per component: title, description, then every variant in turn.
+      // Components and some foundations have their own MDX page in guidelines/.
+      // Other pages: title, description, then every story in turn.
       page: () => (
         <>
           <Title />
-          <Usage />
+          <Description />
           <Stories title="Examples" includePrimary />
         </>
       ),

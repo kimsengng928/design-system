@@ -5,7 +5,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 const meta = {
   title: "Components/Skeleton",
   component: Skeleton,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Placeholder shape shown while content loads." } },
   },

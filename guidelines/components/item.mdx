@@ -1,0 +1,80 @@
+{/* Usage guidance for the Item component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ItemStories from "../../stories/components/item.stories"
+
+<Meta of={ItemStories} />
+
+# Item
+
+Flexible list row with media, title, description and actions.
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item"
+```
+
+## Usage
+
+```tsx
+<Item>
+  <ItemMedia variant="icon">
+    <Icon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Title</ItemTitle>
+    <ItemDescription>Description</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button>Action</Button>
+  </ItemActions>
+</Item>
+```
+
+## When to use
+
+- List rows with media, title, description and actions: settings rows, file lists, notifications
+
+## When not to use
+
+- Tabular data with columns: use [Table](?path=/docs/components-table--docs)
+- Large content blocks: use [Card](?path=/docs/components-card--docs)
+
+## Related
+
+- [Card](?path=/docs/components-card--docs)
+- [Table](?path=/docs/components-table--docs)
+- [Attachment](?path=/docs/components-attachment--docs)
+
+## Do
+
+- Use ItemMedia, ItemContent (ItemTitle, ItemDescription) and ItemActions
+- Use ItemGroup with ItemSeparator for lists
+
+## Don't
+
+- Don't use it for data with columns: use Table
+- Don't build list rows from plain divs
+
+## Options
+
+- `variant="default"`, `"outline"`, `"muted"`
+- `size="default"` or `"sm"`
+- ItemMedia `variant="default"`, `"icon"`, `"image"`
+- Use asChild to make the whole row a link
+
+## Accessibility and content
+
+- If the row is clickable, make it a link or button, not a div
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

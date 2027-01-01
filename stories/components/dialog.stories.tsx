@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Dialog",
   component: Dialog,
   subcomponents: { DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Modal window over the page." } },
   },

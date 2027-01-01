@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Native Select",
   component: NativeSelect,
   subcomponents: { NativeSelectOptGroup, NativeSelectOption },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Styled browser-native select element." } },
   },

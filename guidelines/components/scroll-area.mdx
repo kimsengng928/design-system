@@ -1,0 +1,61 @@
+{/* Usage guidance for the Scroll Area component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ScrollAreaStories from "../../stories/components/scroll-area.stories"
+
+<Meta of={ScrollAreaStories} />
+
+# Scroll Area
+
+Scroll container with custom scrollbars.
+
+```tsx
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+```
+
+## Usage
+
+```tsx
+<ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+  Your scrollable content here.
+</ScrollArea>
+```
+
+## When to use
+
+- Custom-styled scrolling regions inside a page: long lists in a panel, horizontal galleries
+
+## When not to use
+
+- The page itself (let the browser scroll)
+- Chat threads: use [Message Scroller](?path=/docs/components-message-scroller--docs)
+
+## Related
+
+- [Message Scroller](?path=/docs/components-message-scroller--docs)
+- [Carousel](?path=/docs/components-carousel--docs)
+- [Table](?path=/docs/components-table--docs)
+
+## Do
+
+- Use it for fixed-height regions such as lists in a panel
+- Give the area a height from the spacing scale
+
+## Don't
+
+- Don't wrap the whole page in it
+- Don't use it for chat threads: use Message Scroller
+
+## Options
+
+- Vertical by default; add ScrollBar `orientation="horizontal"` for horizontal scrolling
+
+## Accessibility and content
+
+- Content must remain reachable by keyboard
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -11,7 +11,6 @@ const meta = {
   title: "Components/Tabs",
   component: Tabs,
   subcomponents: { TabsList, TabsTrigger, TabsContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Switch between views in the same space." } },
   },

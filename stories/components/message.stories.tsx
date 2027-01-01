@@ -5,7 +5,6 @@ import { ChatMessage, SampleConversation } from "@/stories/lib/chat-sample"
 
 const meta = {
   title: "Components/Message",
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Chat message layout with avatar, header, content and footer. Use with Bubble for the message body." } },
   },

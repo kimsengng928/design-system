@@ -14,7 +14,6 @@ const meta = {
   title: "Components/Input Group",
   component: InputGroup,
   subcomponents: { InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput, InputGroupTextarea },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Input with attached icons, text or buttons." } },
   },

@@ -1,0 +1,87 @@
+{/* Usage guidance for the Combobox component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ComboboxStories from "../../stories/components/combobox.stories"
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+Text input with a filterable list of options.
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+```
+
+## Usage
+
+```tsx
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+export function ExampleCombobox() {
+  return (
+    <Combobox items={frameworks}>
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {(item) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## When to use
+
+- Choosing from a long list (10+ items) where typing to filter helps: countries, users, tags
+
+## When not to use
+
+- Short lists: use [Select](?path=/docs/components-select--docs) or [Radio Group](?path=/docs/components-radio-group--docs)
+- Free text with no fixed options: use [Input](?path=/docs/components-input--docs)
+
+## Related
+
+- [Select](?path=/docs/components-select--docs)
+- [Command](?path=/docs/components-command--docs)
+- [Input](?path=/docs/components-input--docs)
+
+## Do
+
+- Use it for long lists people need to search
+- Show an empty message when nothing matches
+
+## Don't
+
+- Don't use it for fewer than about 10 options: use Select or Radio Group
+- Don't build a searchable list from Input and a div
+
+## Options
+
+- Single or multiple selection
+- Show selected items as chips for multi-select
+- Empty state when nothing matches
+
+## Accessibility and content
+
+- Keyboard: type to filter, arrows to move, Enter to choose
+- Always give it a visible label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

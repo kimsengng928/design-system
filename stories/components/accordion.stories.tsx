@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Accordion",
   component: Accordion,
   subcomponents: { AccordionItem, AccordionTrigger, AccordionContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Stacked headings that expand to show or hide content." } },
   },

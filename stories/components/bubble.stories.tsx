@@ -478,7 +478,6 @@ const meta = {
   title: "Components/Bubble",
   component: Bubble,
   subcomponents: { BubbleGroup, BubbleContent, BubbleReactions },
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: { description: { component: "Chat message bubble, with grouping and reactions." } },

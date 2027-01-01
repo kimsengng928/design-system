@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input"
 
 const meta = {
   title: "Foundations/Icons",
-  tags: ["autodocs"],
   parameters: { layout: "fullscreen" },
 } satisfies Meta
 

@@ -68,7 +68,6 @@ const meta = {
   title: "Components/Navigation Menu",
   component: NavigationMenu,
   subcomponents: { NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Site navigation with dropdown panels." } },
   },

@@ -13,7 +13,6 @@ import { ChatMessage, SAMPLE } from "@/stories/lib/chat-sample"
 
 const meta = {
   title: "Components/Message Scroller",
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Scroll container for a chat thread. It keeps the latest message in view and shows a button to jump back down." } },
   },

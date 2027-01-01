@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label"
 const meta = {
   title: "Components/Label",
   component: Label,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Accessible label for a form control." } },
   },

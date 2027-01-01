@@ -1,0 +1,75 @@
+{/* Usage guidance for the Message component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as MessageStories from "../../stories/components/message.stories"
+
+<Meta of={MessageStories} />
+
+# Message
+
+Chat message layout with avatar, header, content and footer.
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+import { Message, MessageAvatar, MessageContent } from "@/components/ui/message"
+```
+
+## Usage
+
+```tsx
+<Message>
+  <MessageAvatar>
+    <Avatar>
+      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+      <AvatarFallback>CN</AvatarFallback>
+    </Avatar>
+  </MessageAvatar>
+  <MessageContent>
+    <Bubble>
+      <BubbleContent>How can I help you today?</BubbleContent>
+    </Bubble>
+  </MessageContent>
+</Message>
+```
+
+## When to use
+
+- Laying out one message in a conversation: avatar, sender, body, time
+
+## When not to use
+
+- Comments outside a conversation: use [Item](?path=/docs/components-item--docs) or [Card](?path=/docs/components-card--docs)
+
+## Related
+
+- [Bubble](?path=/docs/components-bubble--docs)
+- [Message Scroller](?path=/docs/components-message-scroller--docs)
+- [Avatar](?path=/docs/components-avatar--docs)
+
+## Do
+
+- Use it for each message in a chat, with an Avatar for the sender
+- Put the text in Bubble
+
+## Don't
+
+- Don't use it for comments outside a conversation: use Item or Card
+- Don't build chat rows from plain divs
+
+## Options
+
+- `align="start"` (others) or `"end"` (you)
+- MessageGroup for consecutive messages
+- Use Bubble for the body
+
+## Accessibility and content
+
+- Show the sender's name, not only the avatar
+- Times should be readable text
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

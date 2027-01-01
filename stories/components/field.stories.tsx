@@ -15,7 +15,6 @@ const meta = {
   title: "Components/Field",
   component: Field,
   subcomponents: { FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegend, FieldSeparator, FieldSet, FieldContent, FieldTitle },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Form field layout: label, control, description and error message." } },
   },

@@ -32,7 +32,6 @@ const meta = {
   title: "Components/Button Group",
   component: ButtonGroup,
   subcomponents: { ButtonGroupSeparator, ButtonGroupText },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Groups related buttons together as one control." } },
   },

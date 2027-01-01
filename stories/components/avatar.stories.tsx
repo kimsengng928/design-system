@@ -6,7 +6,6 @@ const meta = {
   title: "Components/Avatar",
   component: Avatar,
   subcomponents: { AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "User image with a fallback for initials." } },
   },

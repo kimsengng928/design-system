@@ -20,7 +20,6 @@ const meta = {
   title: "Components/Dropdown Menu",
   component: DropdownMenu,
   subcomponents: { DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Menu that opens from a button." } },
   },

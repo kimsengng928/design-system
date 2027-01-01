@@ -8,7 +8,6 @@ type SliderProps = React.ComponentProps<typeof Slider>
 const meta = {
   title: "Components/Slider",
   component: Slider,
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Choose a value or range by dragging." } },
   },

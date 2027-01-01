@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Collapsible",
   component: Collapsible,
   subcomponents: { CollapsibleTrigger, CollapsibleContent },
-  tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Show or hide a single section of content." } },
   },

@@ -10,7 +10,6 @@ const STEPS = Object.entries(primitive.spacing).filter(([k]) => !k.startsWith("$
 
 const meta = {
   title: "Foundations/Spacing",
-  tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
 
