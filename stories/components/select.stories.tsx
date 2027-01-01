@@ -20,7 +20,7 @@ export const GroupedOptions: Story = {
   render: function SelectDemo() {
     return (
       <Select>
-        <SelectTrigger className="w-44">
+        <SelectTrigger aria-label="Fruit" className="w-44">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
@@ -43,7 +43,7 @@ export const LongScrollableList: Story = {
   render: function SelectScrollable() {
     return (
       <Select>
-        <SelectTrigger className="w-72">
+        <SelectTrigger aria-label="Timezone" className="w-72">
           <SelectValue placeholder="Select a timezone" />
         </SelectTrigger>
         <SelectContent>

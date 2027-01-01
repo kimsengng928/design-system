@@ -24,6 +24,6 @@ export const Determinate: Story = {
       return () => clearTimeout(timer)
     }, [])
 
-    return <Progress value={progress} className="w-3/5" />
+    return <Progress aria-label="Upload progress" value={progress} className="w-3/5" />
   },
 }

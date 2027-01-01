@@ -1024,7 +1024,7 @@ export const PasswordWithStrengthMeter: Story = {
 
                     {/* Password strength meter. */}
                     <div className="space-y-2">
-                      <Progress
+                      <Progress aria-label="Password strength"
                         value={strengthPercentage}
                         className={getStrengthColor()}
                       />

@@ -216,9 +216,9 @@ export const WithSelect: Story = {
     return (
       <div className="w-full max-w-md">
         <Field>
-          <FieldLabel>Department</FieldLabel>
+          <FieldLabel htmlFor="department">Department</FieldLabel>
           <Select>
-            <SelectTrigger>
+            <SelectTrigger id="department">
               <SelectValue placeholder="Choose department" />
             </SelectTrigger>
             <SelectContent>

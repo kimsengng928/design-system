@@ -63,7 +63,7 @@ export const IconOnly: Story = {
   tags: ["!dev"],
   render: function ButtonIcon() {
     return (
-      <Button variant="outline" size="icon">
+      <Button aria-label="Upgrade" variant="outline" size="icon">
         <CircleFadingArrowUpIcon />
       </Button>
     )
@@ -130,7 +130,7 @@ export const RoundIconOnly: Story = {
   render: function ButtonRounded() {
     return (
       <div className="flex flex-col gap-8">
-        <Button variant="outline" size="icon" className="rounded-full">
+        <Button aria-label="Scroll to top" variant="outline" size="icon" className="rounded-full">
           <ArrowUpIcon />
         </Button>
       </div>

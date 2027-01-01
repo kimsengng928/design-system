@@ -18,7 +18,7 @@ export const StatusOptions: Story = {
   tags: ["!dev"],
   render: function NativeSelectDemo() {
     return (
-      <NativeSelect>
+      <NativeSelect aria-label="Status">
         <NativeSelectOption value="">Select status</NativeSelectOption>
         <NativeSelectOption value="todo">Todo</NativeSelectOption>
         <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
@@ -33,7 +33,7 @@ export const WithOptionGroups: Story = {
   tags: ["!dev"],
   render: function NativeSelectGroups() {
     return (
-      <NativeSelect>
+      <NativeSelect aria-label="Department">
         <NativeSelectOption value="">Select department</NativeSelectOption>
         <NativeSelectOptGroup label="Engineering">
           <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
@@ -69,7 +69,7 @@ export const Disabled: Story = {
   tags: ["!dev"],
   render: function NativeSelectDisabled() {
     return (
-      <NativeSelect disabled>
+      <NativeSelect aria-label="Priority" disabled>
         <NativeSelectOption value="">Select priority</NativeSelectOption>
         <NativeSelectOption value="low">Low</NativeSelectOption>
         <NativeSelectOption value="medium">Medium</NativeSelectOption>
@@ -84,7 +84,7 @@ export const Invalid: Story = {
   tags: ["!dev"],
   render: function NativeSelectInvalid() {
     return (
-      <NativeSelect aria-invalid="true">
+      <NativeSelect aria-label="Role" aria-invalid="true">
         <NativeSelectOption value="">Select role</NativeSelectOption>
         <NativeSelectOption value="admin">Admin</NativeSelectOption>
         <NativeSelectOption value="editor">Editor</NativeSelectOption>

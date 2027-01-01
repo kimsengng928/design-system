@@ -1,6 +1,6 @@
 // Stories for this component, with usage code inline so that Storybook's docs and MCP server show it to people and agents.
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { BookOpen, BotIcon, ChartLineIcon, CheckIcon, ChevronRightIcon, ChevronsUpDownIcon, FileIcon, FrameIcon, HomeIcon, LifeBuoy, MapIcon, MoreHorizontalIcon, PieChartIcon, SearchIcon, Send, Settings2Icon, ShoppingBagIcon, ShoppingCartIcon, TerminalSquareIcon, UserIcon } from "lucide-react"
+import { BookOpen, BotIcon, ChartLineIcon, CheckIcon, ChevronRightIcon, ChevronsUpDownIcon, FileIcon, FrameIcon, GalleryVerticalEndIcon, HomeIcon, LifeBuoy, MapIcon, MoreHorizontalIcon, PieChartIcon, SearchIcon, Send, Settings2Icon, ShoppingBagIcon, ShoppingCartIcon, TerminalSquareIcon, UserIcon } from "lucide-react"
 import * as React from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -874,34 +874,7 @@ export const CollapsesToIcons: Story = {
                     >
                       <Button size="icon-sm" asChild className="size-8">
                         <span>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 256 256"
-                          >
-                            <rect width="256" height="256" fill="none"></rect>
-                            <line
-                              x1="208"
-                              y1="128"
-                              x2="128"
-                              y2="208"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="32"
-                            ></line>
-                            <line
-                              x1="192"
-                              y1="40"
-                              x2="40"
-                              y2="192"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="32"
-                            ></line>
-                          </svg>
+                          <GalleryVerticalEndIcon />
                         </span>
                       </Button>
                       <div className="grid flex-1 text-left text-sm leading-tight">

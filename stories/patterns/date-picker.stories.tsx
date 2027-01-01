@@ -84,7 +84,7 @@ export const WithPresets: Story = {
               setDate(addDays(new Date(), parseInt(value)))
             }
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="Preset">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent position="popper">

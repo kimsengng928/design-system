@@ -349,6 +349,7 @@ function BubbleReactionsButtons() {
           <BubbleContent>This is a one line message.</BubbleContent>
           <BubbleReactions align="start">
             <Button
+              aria-label="React with party popper"
               variant="ghost"
               size="icon-xs"
               onClick={() => toast("Confetti!")}

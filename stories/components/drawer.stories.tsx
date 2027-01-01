@@ -103,7 +103,7 @@ export const GoalAdjuster: Story = {
             </DrawerHeader>
             <div className="p-4 pb-0">
               <div className="flex items-center justify-center space-x-2">
-                <Button
+                <Button aria-label="Decrease goal"
                   variant="outline"
                   size="icon"
                   className="h-8 w-8 shrink-0 rounded-full"
@@ -121,7 +121,7 @@ export const GoalAdjuster: Story = {
                     Calories/day
                   </div>
                 </div>
-                <Button
+                <Button aria-label="Increase goal"
                   variant="outline"
                   size="icon"
                   className="h-8 w-8 shrink-0 rounded-full"

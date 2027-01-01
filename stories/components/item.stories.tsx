@@ -373,7 +373,7 @@ export const ItemGroupList: Story = {
                   <ItemDescription>{person.email}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <Button variant="ghost" size="icon" className="rounded-full">
+                  <Button aria-label="Invite" variant="ghost" size="icon" className="rounded-full">
                     <PlusIcon />
                   </Button>
                 </ItemActions>

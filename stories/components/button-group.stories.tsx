@@ -134,7 +134,7 @@ export const SplitButton: Story = {
       <ButtonGroup>
         <Button variant="secondary">Button</Button>
         <ButtonGroupSeparator />
-        <Button size="icon" variant="secondary">
+        <Button aria-label="Add" size="icon" variant="secondary">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -157,7 +157,7 @@ export const Sizes: Story = {
           <Button variant="outline" size="sm">
             Group
           </Button>
-          <Button variant="outline" size="icon-sm">
+          <Button aria-label="Add" variant="outline" size="icon-sm">
             <PlusIcon />
           </Button>
         </ButtonGroup>
@@ -165,7 +165,7 @@ export const Sizes: Story = {
           <Button variant="outline">Default</Button>
           <Button variant="outline">Button</Button>
           <Button variant="outline">Group</Button>
-          <Button variant="outline" size="icon">
+          <Button aria-label="Add" variant="outline" size="icon">
             <PlusIcon />
           </Button>
         </ButtonGroup>
@@ -179,7 +179,7 @@ export const Sizes: Story = {
           <Button variant="outline" size="lg">
             Group
           </Button>
-          <Button variant="outline" size="icon-lg">
+          <Button aria-label="Add" variant="outline" size="icon-lg">
             <PlusIcon />
           </Button>
         </ButtonGroup>
@@ -197,10 +197,10 @@ export const Vertical: Story = {
         aria-label="Media controls"
         className="h-fit"
       >
-        <Button variant="outline" size="icon">
+        <Button aria-label="Increase" variant="outline" size="icon">
           <PlusIcon />
         </Button>
-        <Button variant="outline" size="icon">
+        <Button aria-label="Decrease" variant="outline" size="icon">
           <MinusIcon />
         </Button>
       </ButtonGroup>
@@ -268,7 +268,7 @@ export const WithDropdownMenu: Story = {
         <Button variant="outline">Follow</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="pl-2!">
+            <Button variant="outline" className="pl-2!" aria-label="More options">
               <ChevronDownIcon />
             </Button>
           </DropdownMenuTrigger>
@@ -322,7 +322,7 @@ export const WithSelect: Story = {
       <ButtonGroup>
         <ButtonGroup>
           <Select value={currency} onValueChange={setCurrency}>
-            <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+            <SelectTrigger aria-label="Currency" className="font-mono">{currency}</SelectTrigger>
             <SelectContent className="min-w-24">
               {CURRENCIES.map((currency) => (
                 <SelectItem key={currency.value} value={currency.value}>
@@ -366,7 +366,7 @@ export const WithInputGroup: Story = {
     return (
       <ButtonGroup className="*:data-[slot=button]:rounded-full">
         <ButtonGroup>
-          <Button variant="outline" size="icon">
+          <Button aria-label="Add" variant="outline" size="icon">
             <PlusIcon />
           </Button>
         </ButtonGroup>
@@ -382,6 +382,7 @@ export const WithInputGroup: Story = {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InputGroupButton
+                    aria-label="Voice mode"
                     onClick={() => setVoiceEnabled(!voiceEnabled)}
                     size="icon-xs"
                     data-active={voiceEnabled}

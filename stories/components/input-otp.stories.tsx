@@ -21,7 +21,7 @@ export const SixDigitsWithSeparator: Story = {
   tags: ["!dev"],
   render: function InputOTPDemo() {
     return (
-      <InputOTP maxLength={6}>
+      <InputOTP aria-label="One-time code" maxLength={6}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -45,7 +45,7 @@ export const Controlled: Story = {
 
     return (
       <div className="space-y-2">
-        <InputOTP
+        <InputOTP aria-label="One-time code"
           maxLength={6}
           value={value}
           onChange={(value) => setValue(value)}
@@ -75,7 +75,7 @@ export const DigitsAndLettersPattern: Story = {
   tags: ["!dev"],
   render: function InputOTPPattern() {
     return (
-      <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
+      <InputOTP aria-label="One-time code" maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -93,7 +93,7 @@ export const GroupsWithSeparators: Story = {
   tags: ["!dev"],
   render: function InputOTPWithSeparator() {
     return (
-      <InputOTP maxLength={6}>
+      <InputOTP aria-label="One-time code" maxLength={6}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />

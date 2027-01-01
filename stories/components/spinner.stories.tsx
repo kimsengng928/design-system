@@ -184,7 +184,7 @@ export const InItem: Story = {
             </Button>
           </ItemActions>
           <ItemFooter>
-            <Progress value={75} />
+            <Progress aria-label="Upload progress" value={75} />
           </ItemFooter>
         </Item>
       </div>

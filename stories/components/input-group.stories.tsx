@@ -43,7 +43,7 @@ export const IconTextAndButtonAddons: Story = {
           <InputGroupAddon align="inline-end">
             <Tooltip>
               <TooltipTrigger asChild>
-                <InputGroupButton className="rounded-full" size="icon-xs">
+                <InputGroupButton aria-label="More information" className="rounded-full" size="icon-xs">
                   <InfoIcon />
                 </InputGroupButton>
               </TooltipTrigger>
@@ -54,7 +54,7 @@ export const IconTextAndButtonAddons: Story = {
         <InputGroup>
           <InputGroupTextarea placeholder="Ask, Search or Chat..." />
           <InputGroupAddon align="block-end">
-            <InputGroupButton
+            <InputGroupButton aria-label="Add attachment"
               variant="outline"
               className="rounded-full"
               size="icon-xs"
@@ -76,7 +76,7 @@ export const IconTextAndButtonAddons: Story = {
             </DropdownMenu>
             <InputGroupText className="ml-auto">52% used</InputGroupText>
             <Separator orientation="vertical" className="h-4!" />
-            <InputGroupButton
+            <InputGroupButton aria-label="Send"
               variant="default"
               className="rounded-full"
               size="icon-xs"
@@ -418,10 +418,10 @@ export const WithTextarea: Story = {
               <FileCodeIcon />
               script.js
             </InputGroupText>
-            <InputGroupButton className="ml-auto" size="icon-xs">
+            <InputGroupButton aria-label="Refresh" className="ml-auto" size="icon-xs">
               <RefreshCwIcon />
             </InputGroupButton>
-            <InputGroupButton variant="ghost" size="icon-xs">
+            <InputGroupButton aria-label="Copy" variant="ghost" size="icon-xs">
               <CopyIcon />
             </InputGroupButton>
           </InputGroupAddon>

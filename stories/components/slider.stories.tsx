@@ -20,7 +20,7 @@ export const SingleValue: Story = {
   tags: ["!dev"],
   render: function SliderDemo({ className, ...props }: SliderProps) {
     return (
-      <Slider
+      <Slider aria-label="Volume"
         defaultValue={[50]}
         max={100}
         step={1}
