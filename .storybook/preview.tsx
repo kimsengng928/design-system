@@ -76,11 +76,6 @@ const preview: Preview = {
         </>
       ),
     },
-    options: {
-      storySort: {
-        order: ["Introduction", "Foundations", ["Colors", "Typography", "Spacing", "Radius", "Borders", "Shadows", "Opacity", "Z-index", "Motion", "Breakpoints", "Icons"], "Components", "Patterns"],
-      },
-    },
   },
   decorators: [
     // App-level providers that shadcn expects at the root of an app.

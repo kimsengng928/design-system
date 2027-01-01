@@ -1,7 +1,7 @@
 // hand-written: type tokens, followed by shadcn's typography examples.
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import Demo from "@/stories/examples/typography-demo"
+import Demo from "@/stories/lib/typography-demo"
 import { TokenTable } from "@/stories/lib/token-table"
 
 const meta = {

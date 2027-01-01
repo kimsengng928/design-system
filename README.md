@@ -45,7 +45,7 @@ Storybook shows every component and its variants, plus the colour tokens and rad
 - **Online:** published to GitHub Pages by `.github/workflows/storybook.yml` on every push to `main`.
 - **On your computer:** `npm install`, then `npm run storybook` and open http://localhost:6006.
 
-Most stories are shadcn/ui's own examples, copied into `stories/examples/` by `npm run import-examples -- <path to a shadcn-ui checkout>`. Stories marked "hand-written" (Message, Message Scroller, Direction, Colors, Radius) are kept when you re-import.
+Most stories started as shadcn/ui's own examples. Each story holds its example code inline, so Storybook's docs and MCP server show agents real usage code. Story files are maintained by hand; `npm run import-examples -- <path to a shadcn-ui checkout>` only adds story files for components that have none yet.
 
 ## Use it in an app
 
