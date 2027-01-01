@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "lucide-react"
 
+/** One-time passcode input split into boxes. */
 function InputOTP({
   className,
   containerClassName,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
+  /** Classes for the container around the slots. */
   containerClassName?: string
 }) {
   return (
@@ -25,6 +27,7 @@ function InputOTP({
   )
 }
 
+/** Group of slots shown together. */
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -35,11 +38,13 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** One character box. Needs its `index`. */
 function InputOTPSlot({
   index,
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Which character of the code this slot shows, from 0. */
   index: number
 }) {
   const inputOTPContext = React.useContext(OTPInputContext)
@@ -65,6 +70,7 @@ function InputOTPSlot({
   )
 }
 
+/** Divider between slot groups. */
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="input-otp-separator" role="separator" {...props}>

@@ -15,6 +15,7 @@ import {
 
 import { Button, buttonVariants } from "@/components/ui/button"
 
+/** Date picker grid for choosing a date or range. */
 function Calendar({
   className,
   classNames,
@@ -25,6 +26,7 @@ function Calendar({
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
+  /** Button variant used for the previous and next month buttons. */
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
@@ -179,6 +181,7 @@ function Calendar({
   )
 }
 
+/** The button for one day in the calendar grid. Used by Calendar; rarely needed directly. */
 function CalendarDayButton({
   className,
   day,

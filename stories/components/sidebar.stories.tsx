@@ -20,7 +20,7 @@ const meta = {
     layout: "fullscreen",
     docs: { description: { component: "App sidebar with groups, menus, collapse and mobile behaviour." } },
   },
-} satisfies Meta<typeof Sidebar>
+} satisfies Meta
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -174,7 +174,7 @@ export const Example: Story = {
                       size="lg"
                       className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
                     >
-                      <Item className="p-0" size="xs">
+                      <Item className="p-0" size="sm">
                         <ItemContent>
                           <ItemTitle className="text-sm">Documentation</ItemTitle>
                           <ItemDescription>v{selectedVersion}</ItemDescription>
@@ -404,7 +404,7 @@ export const Floating: Story = {
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
                   <a href="#">
-                    <Item className="p-0" size="xs">
+                    <Item className="p-0" size="sm">
                       <ItemContent>
                         <ItemTitle className="text-sm">Documentation</ItemTitle>
                         <ItemDescription>v1.0.0</ItemDescription>
@@ -448,7 +448,7 @@ export const Floating: Story = {
           </SidebarContent>
           <SidebarFooter>
             <SidebarGroup className="pb-1">
-              <Card size="sm" className="-mx-1">
+              <Card className="-mx-1 gap-4 py-4">
                 <CardHeader>
                   <CardTitle className="text-sm">
                     Subscribe to our newsletter
@@ -803,7 +803,7 @@ export const Icon: Story = {
                   <DropdownMenuContent>
                     <DropdownMenuGroup>
                       <DropdownMenuLabel>
-                        <Item size="xs">
+                        <Item size="sm">
                           <ItemMedia>
                             <Avatar>
                               <AvatarImage

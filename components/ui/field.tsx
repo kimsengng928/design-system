@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
+/** Groups related fields under a FieldLegend. */
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -21,11 +22,13 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   )
 }
 
+/** Title of a FieldSet. */
 function FieldLegend({
   className,
   variant = "legend",
   ...props
-}: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+}: React.ComponentProps<"legend"> & { /** Use `label` to make the legend look like a field label. */
+variant?: "legend" | "label" }) {
   return (
     <legend
       data-slot="field-legend"
@@ -41,6 +44,7 @@ function FieldLegend({
   )
 }
 
+/** Stacks several fields with even spacing. */
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -78,11 +82,15 @@ const fieldVariants = cva(
   }
 )
 
+/** Form field layout: label, control, description and error message. */
 function Field({
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) & {
+  /** Label above the control (`vertical`), beside it (`horizontal`), or switching with screen size (`responsive`). */
+  orientation?: VariantProps<typeof fieldVariants>["orientation"]
+}) {
   return (
     <div
       role="group"
@@ -94,6 +102,7 @@ function Field({
   )
 }
 
+/** Groups a field's label, description and error next to a control in horizontal layouts. */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -107,6 +116,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Label of the field. Connect it to the control with `htmlFor`. */
 function FieldLabel({
   className,
   ...props
@@ -125,6 +135,7 @@ function FieldLabel({
   )
 }
 
+/** Title text for a field when it isn't a label, such as in a choice card. */
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -138,6 +149,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Help text under the control. */
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -153,11 +165,13 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** Divider between groups of fields, with optional text such as "Or". */
 function FieldSeparator({
   children,
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Optional text shown in the middle of the line, such as "Or". */
   children?: React.ReactNode
 }) {
   return (
@@ -183,12 +197,14 @@ function FieldSeparator({
   )
 }
 
+/** Error message for the field. Pass `errors` from your form library, or children. */
 function FieldError({
   className,
   children,
   errors,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Errors from your form library; their messages are listed. */
   errors?: Array<{ message?: string } | undefined>
 }) {
   const content = useMemo(() => {

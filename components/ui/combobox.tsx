@@ -13,12 +13,15 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
+/** Text input with a filterable list of options. */
 const Combobox = ComboboxPrimitive.Root
 
+/** Shows the selected value. */
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
+/** Button that opens the list of options. */
 function ComboboxTrigger({
   className,
   children,
@@ -52,6 +55,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
+/** Text input where people type to filter the options. */
 function ComboboxInput({
   className,
   children,
@@ -60,7 +64,9 @@ function ComboboxInput({
   showClear = false,
   ...props
 }: ComboboxPrimitive.Input.Props & {
+  /** Show the button that opens the list. */
   showTrigger?: boolean
+  /** Show a button that clears the value. */
   showClear?: boolean
 }) {
   return (
@@ -89,6 +95,7 @@ function ComboboxInput({
   )
 }
 
+/** The combobox panel that holds its content. */
 function ComboboxContent({
   className,
   side = "bottom",
@@ -126,6 +133,7 @@ function ComboboxContent({
   )
 }
 
+/** Scrollable list of options. */
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
@@ -139,6 +147,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
+/** One option in the combobox. */
 function ComboboxItem({
   className,
   children,
@@ -166,6 +175,7 @@ function ComboboxItem({
   )
 }
 
+/** Groups related items in the combobox. */
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
@@ -176,6 +186,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   )
 }
 
+/** Non-interactive heading for a group of items in the combobox. */
 function ComboboxLabel({
   className,
   ...props
@@ -192,12 +203,14 @@ function ComboboxLabel({
   )
 }
 
+/** Renders the items of a group from data. */
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return (
     <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
   )
 }
 
+/** Message shown when no option matches the search. */
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
@@ -211,6 +224,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   )
 }
 
+/** Divider line between groups in the combobox. */
 function ComboboxSeparator({
   className,
   ...props
@@ -224,6 +238,7 @@ function ComboboxSeparator({
   )
 }
 
+/** Input area that shows selected values as chips (multiple selection). */
 function ComboboxChips({
   className,
   ...props
@@ -241,12 +256,14 @@ function ComboboxChips({
   )
 }
 
+/** One selected value shown as a chip, with a remove button. */
 function ComboboxChip({
   className,
   children,
   showRemove = true,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
+  /** Show the button that removes this value. */
   showRemove?: boolean
 }) {
   return (
@@ -272,6 +289,7 @@ function ComboboxChip({
   )
 }
 
+/** Text input inside ComboboxChips. */
 function ComboboxChipsInput({
   className,
   children,

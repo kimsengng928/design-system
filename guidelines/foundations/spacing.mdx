@@ -1,9 +1,9 @@
 {/* Usage guidance for spacing, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
-import { Meta, Stories } from "@storybook/addon-docs/blocks"
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
 
 import * as SpacingStories from "../../stories/foundations/spacing.stories"
 
-<Meta of={SpacingStories} />
+<Meta title="Foundations/Spacing" />
 
 # Spacing
 
@@ -20,4 +20,8 @@ Every padding, margin, gap and size comes from the spacing scale in `tokens/prim
 
 - Never use arbitrary values such as `p-[13px]`, `gap-[7px]` or `mt-[1.1rem]`, or inline `style={{ margin: ... }}`. If no step fits, use the nearest one, or ask for a new step.
 
-<Stories title="Tokens" includePrimary />
+## Tokens
+
+### Scale
+
+<Canvas of={SpacingStories.Scale} sourceState="none" />

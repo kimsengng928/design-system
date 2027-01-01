@@ -12,7 +12,8 @@ const meta = {
 } satisfies Meta<typeof Accordion>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 export const Example: Story = {
   name: "Example",

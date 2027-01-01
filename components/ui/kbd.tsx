@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
 
+/** Displays a keyboard key or shortcut. */
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
@@ -15,6 +16,7 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   )
 }
 
+/** Groups keys of a shortcut, such as Ctrl + K. */
 function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <kbd

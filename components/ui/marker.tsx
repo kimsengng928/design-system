@@ -17,15 +17,20 @@ const markerVariants = cva(
   }
 )
 
+/** Inline marker in a message stream, such as a date divider or system note. */
 function Marker({
   className,
   variant = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> &
+}: (React.ComponentProps<"div"> &
   VariantProps<typeof markerVariants> & {
+    /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
     asChild?: boolean
-  }) {
+  }) & {
+  /** Visual style of the marker. */
+  variant?: VariantProps<typeof markerVariants>["variant"]
+}) {
   const Comp = asChild ? Slot.Root : "div"
 
   return (
@@ -38,6 +43,7 @@ function Marker({
   )
 }
 
+/** Icon at the start of a marker. */
 function MarkerIcon({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -52,6 +58,7 @@ function MarkerIcon({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/** Text of the marker. */
 function MarkerContent({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span

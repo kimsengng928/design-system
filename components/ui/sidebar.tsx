@@ -53,6 +53,7 @@ function useSidebar() {
   return context
 }
 
+/** Holds the sidebar's open state. Wrap the app layout in it. */
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -62,8 +63,11 @@ function SidebarProvider({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Whether the sidebar starts open. */
   defaultOpen?: boolean
+  /** Controlled open state. */
   open?: boolean
+  /** Called when the sidebar opens or closes. */
   onOpenChange?: (open: boolean) => void
 }) {
   const isMobile = useIsMobile()
@@ -151,6 +155,7 @@ function SidebarProvider({
   )
 }
 
+/** App sidebar with groups, menus, collapse and mobile behaviour. */
 function Sidebar({
   side = "left",
   variant = "sidebar",
@@ -159,8 +164,11 @@ function Sidebar({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Which side of the screen the sidebar is on. */
   side?: "left" | "right"
+  /** `sidebar` (default), `floating` or `inset`. */
   variant?: "sidebar" | "floating" | "inset"
+  /** How it collapses: `offcanvas` (slides away), `icon` (shows icons only) or `none`. */
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
@@ -253,11 +261,19 @@ function Sidebar({
   )
 }
 
+/** Button that opens and closes the sidebar. */
 function SidebarTrigger({
   className,
   onClick,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: (React.ComponentProps<typeof Button>) & {
+  /** Visual style. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: React.ComponentProps<typeof Button>["asChild"]
+}) {
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -279,6 +295,7 @@ function SidebarTrigger({
   )
 }
 
+/** Thin edge people can click to open or close the sidebar. */
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()
 
@@ -304,6 +321,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   )
 }
 
+/** The main content area next to an `inset` sidebar. */
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
@@ -318,6 +336,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   )
 }
 
+/** Search input styled for the sidebar. */
 function SidebarInput({
   className,
   ...props
@@ -332,6 +351,7 @@ function SidebarInput({
   )
 }
 
+/** Top section of the sidebar, for the title and description. */
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -343,6 +363,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Bottom section of the sidebar, usually for actions. */
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -354,6 +375,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Divider line between groups in the sidebar. */
 function SidebarSeparator({
   className,
   ...props
@@ -368,6 +390,7 @@ function SidebarSeparator({
   )
 }
 
+/** Scrolling middle area of the sidebar, for groups of menus. */
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -382,6 +405,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Groups related items in the sidebar. */
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -393,11 +417,13 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Heading of a sidebar group. */
 function SidebarGroupLabel({
   className,
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> & { asChild?: boolean }) {
+}: React.ComponentProps<"div"> & { /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "div"
 
   return (
@@ -414,11 +440,13 @@ function SidebarGroupLabel({
   )
 }
 
+/** Button in a sidebar group's header, such as add. */
 function SidebarGroupAction({
   className,
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> & { asChild?: boolean }) {
+}: React.ComponentProps<"button"> & { /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "button"
 
   return (
@@ -437,6 +465,7 @@ function SidebarGroupAction({
   )
 }
 
+/** Holds a sidebar group's menu. */
 function SidebarGroupContent({
   className,
   ...props
@@ -451,6 +480,7 @@ function SidebarGroupContent({
   )
 }
 
+/** List of sidebar menu items. */
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -462,6 +492,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
+/** One item in a sidebar menu. */
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -495,6 +526,7 @@ const sidebarMenuButtonVariants = cva(
   }
 )
 
+/** The link or button of a menu item. Set `isActive` on the current page. */
 function SidebarMenuButton({
   asChild = false,
   isActive = false,
@@ -503,11 +535,19 @@ function SidebarMenuButton({
   tooltip,
   className,
   ...props
-}: React.ComponentProps<"button"> & {
+}: (React.ComponentProps<"button"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
+  /** Marks the current page or item. */
   isActive?: boolean
+  /** Tooltip shown when the sidebar is collapsed to icons. */
   tooltip?: string | React.ComponentProps<typeof TooltipContent>
-} & VariantProps<typeof sidebarMenuButtonVariants>) {
+} & VariantProps<typeof sidebarMenuButtonVariants>) & {
+  /** Visual style. */
+  variant?: VariantProps<typeof sidebarMenuButtonVariants>["variant"]
+  /** Size of the component. */
+  size?: VariantProps<typeof sidebarMenuButtonVariants>["size"]
+}) {
   const Comp = asChild ? Slot.Root : "button"
   const { isMobile, state } = useSidebar()
 
@@ -545,13 +585,16 @@ function SidebarMenuButton({
   )
 }
 
+/** Button at the end of a menu item, such as a more menu. */
 function SidebarMenuAction({
   className,
   asChild = false,
   showOnHover = false,
   ...props
 }: React.ComponentProps<"button"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
+  /** Only show the action when the menu item is hovered or active. */
   showOnHover?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "button"
@@ -577,6 +620,7 @@ function SidebarMenuAction({
   )
 }
 
+/** Count or label at the end of a menu item. */
 function SidebarMenuBadge({
   className,
   ...props
@@ -599,11 +643,13 @@ function SidebarMenuBadge({
   )
 }
 
+/** Loading placeholder for a menu item. */
 function SidebarMenuSkeleton({
   className,
   showIcon = false,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Show a placeholder for the icon too. */
   showIcon?: boolean
 }) {
   // Random width between 50 to 90%.
@@ -637,6 +683,7 @@ function SidebarMenuSkeleton({
   )
 }
 
+/** Nested list of items under a menu item. */
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -652,6 +699,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
+/** One nested item. */
 function SidebarMenuSubItem({
   className,
   ...props
@@ -666,6 +714,7 @@ function SidebarMenuSubItem({
   )
 }
 
+/** The link or button of a nested item. */
 function SidebarMenuSubButton({
   asChild = false,
   size = "md",
@@ -673,8 +722,11 @@ function SidebarMenuSubButton({
   className,
   ...props
 }: React.ComponentProps<"a"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
+  /** Size of the component. */
   size?: "sm" | "md"
+  /** Marks the current page or item. */
   isActive?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "a"

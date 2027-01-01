@@ -5,6 +5,8 @@ import Demo from "@/stories/lib/typography-demo"
 import { TokenTable } from "@/stories/lib/token-table"
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Typography",
   parameters: { layout: "padded" },
 } satisfies Meta

@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "@/components/ui/button"
 import { TokenTable } from "@/stories/lib/token-table"
 
-const meta = { title: "Foundations/Motion", tags: ["autodocs"], parameters: { layout: "padded" } } satisfies Meta
+const meta = { title: "Foundations/Motion", tags: ["autodocs", "!manifest"], parameters: { layout: "padded" } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 
+/** Searchable command menu (command palette). */
 function Command({
   className,
   ...props
@@ -29,6 +30,7 @@ function Command({
   )
 }
 
+/** Command menu inside a Dialog, for an app-wide command palette. */
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
@@ -37,9 +39,13 @@ function CommandDialog({
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
+  /** Title for screen readers (visually hidden). */
   title?: string
+  /** Description for screen readers (visually hidden). */
   description?: string
+  /** Classes for the dialog content. */
   className?: string
+  /** Show the close (X) button. */
   showCloseButton?: boolean
 }) {
   return (
@@ -60,6 +66,7 @@ function CommandDialog({
   )
 }
 
+/** Search input at the top of the command menu. */
 function CommandInput({
   className,
   ...props
@@ -82,6 +89,7 @@ function CommandInput({
   )
 }
 
+/** Scrollable list of command groups and items. */
 function CommandList({
   className,
   ...props
@@ -98,6 +106,7 @@ function CommandList({
   )
 }
 
+/** Message shown when no command matches the search. */
 function CommandEmpty({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
@@ -110,6 +119,7 @@ function CommandEmpty({
   )
 }
 
+/** Groups related items in the command. */
 function CommandGroup({
   className,
   ...props
@@ -126,6 +136,7 @@ function CommandGroup({
   )
 }
 
+/** Divider line between groups in the command. */
 function CommandSeparator({
   className,
   ...props
@@ -139,6 +150,7 @@ function CommandSeparator({
   )
 }
 
+/** One item in the command. */
 function CommandItem({
   className,
   ...props
@@ -155,6 +167,7 @@ function CommandItem({
   )
 }
 
+/** Keyboard shortcut text shown at the end of an item. */
 function CommandShortcut({
   className,
   ...props

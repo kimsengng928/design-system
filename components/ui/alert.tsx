@@ -18,11 +18,15 @@ const alertVariants = cva(
   }
 )
 
+/** Inline message that calls attention to information or an error. */
 function Alert({
   className,
   variant,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) & {
+  /** Use `destructive` only for errors. */
+  variant?: VariantProps<typeof alertVariants>["variant"]
+}) {
   return (
     <div
       data-slot="alert"
@@ -33,6 +37,7 @@ function Alert({
   )
 }
 
+/** Short title of the alert. */
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -46,6 +51,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Body text of the alert: what happened and what to do. */
 function AlertDescription({
   className,
   ...props

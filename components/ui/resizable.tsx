@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { GripVerticalIcon } from "lucide-react"
 import * as ResizablePrimitive from "react-resizable-panels"
 
+/** Holds resizable panels and handles. Set the `orientation`. */
 function ResizablePanelGroup({
   className,
   ...props
@@ -20,15 +21,18 @@ function ResizablePanelGroup({
   )
 }
 
+/** One resizable panel. Set `defaultSize` and `minSize` in percent. */
 function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
 }
 
+/** Panels the user can resize by dragging a handle. */
 function ResizableHandle({
   withHandle,
   className,
   ...props
 }: ResizablePrimitive.SeparatorProps & {
+  /** Show a visible grip on the handle. */
   withHandle?: boolean
 }) {
   return (

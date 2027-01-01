@@ -1,9 +1,9 @@
 {/* Usage guidance for icons, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
-import { Meta, Stories } from "@storybook/addon-docs/blocks"
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
 
 import * as IconsStories from "../../stories/foundations/icons.stories"
 
-<Meta of={IconsStories} />
+<Meta title="Foundations/Icons" />
 
 # Icons
 
@@ -29,4 +29,20 @@ The design system uses **[Lucide](https://lucide.dev)** (`lucide-react`), the ic
 - Icon-only buttons need an `aria-label` (and usually a Tooltip) that says what the button does.
 - Use the same icon for the same meaning everywhere (for example, always `TrashIcon` for delete).
 
-<Stories title="Tokens" includePrimary />
+## Tokens
+
+### All Lucide icons
+
+<Canvas of={IconsStories.AllIcons} sourceState="none" />
+
+### Sizes
+
+<Canvas of={IconsStories.Sizes} sourceState="none" />
+
+### Colour with semantic tokens
+
+<Canvas of={IconsStories.Colours} sourceState="none" />
+
+### In components
+
+<Canvas of={IconsStories.InComponents} sourceState="none" />

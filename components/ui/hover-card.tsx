@@ -4,12 +4,14 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
 
+/** Preview card shown on hover over a link. */
 function HoverCard({
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
   return <HoverCardPrimitive.Root data-slot="hover-card" {...props} />
 }
 
+/** The element that opens the hover card. Use `asChild` to render your own Button. */
 function HoverCardTrigger({
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {
@@ -18,6 +20,7 @@ function HoverCardTrigger({
   )
 }
 
+/** The card shown while hovering over the trigger. */
 function HoverCardContent({
   className,
   align = "center",

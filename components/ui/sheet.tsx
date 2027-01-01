@@ -5,16 +5,19 @@ import { cn } from "@/lib/utils"
 import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
+/** Panel that slides in from an edge of the screen. */
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
+/** The element that opens the sheet. Use `asChild` to render your own Button. */
 function SheetTrigger({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
+/** Closes the sheet. Use `asChild` to render your own Button. */
 function SheetClose({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Close>) {
@@ -43,6 +46,7 @@ function SheetOverlay({
   )
 }
 
+/** The sheet panel that holds its content. */
 function SheetContent({
   className,
   children,
@@ -50,7 +54,9 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
+  /** Edge of the screen the sheet slides in from. */
   side?: "top" | "right" | "bottom" | "left"
+  /** Show the close (X) button. */
   showCloseButton?: boolean
 }) {
   return (
@@ -84,6 +90,7 @@ function SheetContent({
   )
 }
 
+/** Top section of the sheet, for the title and description. */
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -94,6 +101,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Bottom section of the sheet, usually for actions. */
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -104,6 +112,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Title of the sheet. */
 function SheetTitle({
   className,
   ...props
@@ -117,6 +126,7 @@ function SheetTitle({
   )
 }
 
+/** Supporting text under the sheet title, in muted text. */
 function SheetDescription({
   className,
   ...props

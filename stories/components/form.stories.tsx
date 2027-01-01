@@ -229,10 +229,11 @@ const meta = {
   parameters: {
     docs: { description: { component: "React Hook Form wrapper that connects labels, controls and validation messages." } },
   },
-} satisfies Meta<typeof Form>
+} satisfies Meta
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 export const RhfArray: Story = {
   name: "Rhf Array",

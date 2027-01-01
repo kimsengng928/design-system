@@ -2,11 +2,13 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 
+/** Styled browser-native select element. */
 function NativeSelect({
   className,
   size = "default",
   ...props
-}: Omit<React.ComponentProps<"select">, "size"> & { size?: "sm" | "default" }) {
+}: Omit<React.ComponentProps<"select">, "size"> & { /** Height of the select. */
+size?: "sm" | "default" }) {
   return (
     <div
       className="group/native-select relative w-fit has-[select:disabled]:opacity-50"
@@ -32,6 +34,7 @@ function NativeSelect({
   )
 }
 
+/** One option (the native option element). */
 function NativeSelectOption({
   className,
   ...props
@@ -45,6 +48,7 @@ function NativeSelectOption({
   )
 }
 
+/** Group of options with a label (the native optgroup element). */
 function NativeSelectOptGroup({
   className,
   ...props

@@ -5,7 +5,7 @@ import { TokenTable } from "@/stories/lib/token-table"
 
 const meta = {
   title: "Foundations/Radius",
-  tags: ["autodocs"],
+  tags: ["autodocs", "!manifest"],
   parameters: {
     layout: "padded",
     docs: {

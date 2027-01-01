@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils"
 
 const meta = {
   title: "Patterns/Date Picker",
+  component: Calendar,
+  subcomponents: { Popover, PopoverTrigger, PopoverContent },
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "Date picker built from Popover, Button and Calendar." } },
@@ -19,7 +21,8 @@ const meta = {
 } satisfies Meta
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 export const Example: Story = {
   name: "Example",

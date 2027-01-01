@@ -8,13 +8,15 @@ import { Label } from "@/components/ui/label"
 
 const meta = {
   title: "Components/Direction",
+  component: DirectionProvider,
   parameters: {
     docs: { description: { component: "Provider that sets left-to-right or right-to-left layout for the components inside it. It has no visual styling of its own." } },
   },
-} satisfies Meta
+} satisfies Meta<typeof DirectionProvider>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 function Form() {
   return (

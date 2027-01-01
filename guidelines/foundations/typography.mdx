@@ -1,9 +1,9 @@
 {/* Usage guidance for typography, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
-import { Meta, Stories } from "@storybook/addon-docs/blocks"
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
 
 import * as TypographyStories from "../../stories/foundations/typography.stories"
 
-<Meta of={TypographyStories} />
+<Meta title="Foundations/Typography" />
 
 # Typography
 
@@ -21,4 +21,28 @@ Font family, size, weight, line height and letter spacing all come from tokens (
 
 - Never use arbitrary sizes or weights such as `text-[15px]` or `font-[550]`, and never set `font-family` inline.
 
-<Stories title="Tokens" includePrimary />
+## Tokens
+
+### Font family
+
+<Canvas of={TypographyStories.Families} sourceState="none" />
+
+### Font size
+
+<Canvas of={TypographyStories.Sizes} sourceState="none" />
+
+### Font weight
+
+<Canvas of={TypographyStories.Weights} sourceState="none" />
+
+### Line height
+
+<Canvas of={TypographyStories.LineHeights} sourceState="none" />
+
+### Letter spacing
+
+<Canvas of={TypographyStories.LetterSpacing} sourceState="none" />
+
+### In use (shadcn example)
+
+<Canvas of={TypographyStories.InUse} sourceState="none" />

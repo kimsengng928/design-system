@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { Menubar as MenubarPrimitive } from "radix-ui"
 
+/** Horizontal application menu bar (File, Edit, View). */
 function Menubar({
   className,
   ...props
@@ -21,24 +22,28 @@ function Menubar({
   )
 }
 
+/** One top-level menu in the menubar: a MenubarTrigger and its MenubarContent. */
 function MenubarMenu({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />
 }
 
+/** Groups related items in the menubar. */
 function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Group>) {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />
 }
 
+/** Renders the menubar at the end of the document body. The content part already uses it, so you rarely need it. */
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Portal>) {
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />
 }
 
+/** Group of radio items in the menubar; only one can be chosen. */
 function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>) {
@@ -47,6 +52,7 @@ function MenubarRadioGroup({
   )
 }
 
+/** The element that opens the menubar. Use `asChild` to render your own Button. */
 function MenubarTrigger({
   className,
   ...props
@@ -63,6 +69,7 @@ function MenubarTrigger({
   )
 }
 
+/** The menubar panel that holds its content. */
 function MenubarContent({
   className,
   align = "start",
@@ -87,13 +94,16 @@ function MenubarContent({
   )
 }
 
+/** One item in the menubar. */
 function MenubarItem({
   className,
   inset,
   variant = "default",
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Item> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
+  /** Use `destructive` for items that delete. */
   variant?: "default" | "destructive"
 }) {
   return (
@@ -110,6 +120,7 @@ function MenubarItem({
   )
 }
 
+/** Menu item with a checkbox that can be turned on and off. */
 function MenubarCheckboxItem({
   className,
   children,
@@ -136,6 +147,7 @@ function MenubarCheckboxItem({
   )
 }
 
+/** Item in a radio group; only one item in the group can be selected. */
 function MenubarRadioItem({
   className,
   children,
@@ -160,11 +172,13 @@ function MenubarRadioItem({
   )
 }
 
+/** Non-interactive heading for a group of items in the menubar. */
 function MenubarLabel({
   className,
   inset,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Label> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -180,6 +194,7 @@ function MenubarLabel({
   )
 }
 
+/** Divider line between groups in the menubar. */
 function MenubarSeparator({
   className,
   ...props
@@ -193,6 +208,7 @@ function MenubarSeparator({
   )
 }
 
+/** Keyboard shortcut text shown at the end of an item. */
 function MenubarShortcut({
   className,
   ...props
@@ -209,18 +225,21 @@ function MenubarShortcut({
   )
 }
 
+/** Wraps a nested submenu: a SubTrigger and its SubContent. */
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Sub>) {
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />
 }
 
+/** Item that opens a nested submenu. */
 function MenubarSubTrigger({
   className,
   inset,
   children,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -239,6 +258,7 @@ function MenubarSubTrigger({
   )
 }
 
+/** Panel of a nested submenu. */
 function MenubarSubContent({
   className,
   ...props

@@ -17,6 +17,7 @@ const ToggleGroupContext = React.createContext<
   spacing: 0,
 })
 
+/** Set of toggle buttons, single or multiple selection. */
 function ToggleGroup({
   className,
   variant,
@@ -24,10 +25,16 @@ function ToggleGroup({
   spacing = 0,
   children,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+}: (React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   VariantProps<typeof toggleVariants> & {
+    /** Space between items, from the spacing scale. 0 joins them together. */
     spacing?: number
-  }) {
+  }) & {
+  /** Visual style. */
+  variant?: VariantProps<typeof toggleVariants>["variant"]
+  /** Size of the component. */
+  size?: VariantProps<typeof toggleVariants>["size"]
+}) {
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
@@ -48,14 +55,20 @@ function ToggleGroup({
   )
 }
 
+/** One toggle in the group. Give icon-only items an aria-label. */
 function ToggleGroupItem({
   className,
   children,
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  VariantProps<typeof toggleVariants>) {
+}: (React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+  VariantProps<typeof toggleVariants>) & {
+  /** Visual style. */
+  variant?: VariantProps<typeof toggleVariants>["variant"]
+  /** Size of the component. */
+  size?: VariantProps<typeof toggleVariants>["size"]
+}) {
   const context = React.useContext(ToggleGroupContext)
 
   return (

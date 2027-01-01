@@ -5,12 +5,14 @@ import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 
+/** Menu that opens on right-click. */
 function ContextMenu({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }
 
+/** The element that opens the context menu. Use `asChild` to render your own Button. */
 function ContextMenuTrigger({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
@@ -19,6 +21,7 @@ function ContextMenuTrigger({
   )
 }
 
+/** Groups related items in the context menu. */
 function ContextMenuGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
@@ -27,6 +30,7 @@ function ContextMenuGroup({
   )
 }
 
+/** Renders the context menu at the end of the document body. The content part already uses it, so you rarely need it. */
 function ContextMenuPortal({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Portal>) {
@@ -35,12 +39,14 @@ function ContextMenuPortal({
   )
 }
 
+/** Wraps a nested submenu: a SubTrigger and its SubContent. */
 function ContextMenuSub({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
 }
 
+/** Group of radio items in the context menu; only one can be chosen. */
 function ContextMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
@@ -52,12 +58,14 @@ function ContextMenuRadioGroup({
   )
 }
 
+/** Item that opens a nested submenu. */
 function ContextMenuSubTrigger({
   className,
   inset,
   children,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -76,6 +84,7 @@ function ContextMenuSubTrigger({
   )
 }
 
+/** Panel of a nested submenu. */
 function ContextMenuSubContent({
   className,
   ...props
@@ -92,6 +101,7 @@ function ContextMenuSubContent({
   )
 }
 
+/** The context menu panel that holds its content. */
 function ContextMenuContent({
   className,
   ...props
@@ -110,13 +120,16 @@ function ContextMenuContent({
   )
 }
 
+/** One item in the context menu. */
 function ContextMenuItem({
   className,
   inset,
   variant = "default",
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
+  /** Use `destructive` for items that delete. */
   variant?: "default" | "destructive"
 }) {
   return (
@@ -133,6 +146,7 @@ function ContextMenuItem({
   )
 }
 
+/** Menu item with a checkbox that can be turned on and off. */
 function ContextMenuCheckboxItem({
   className,
   children,
@@ -159,6 +173,7 @@ function ContextMenuCheckboxItem({
   )
 }
 
+/** Item in a radio group; only one item in the group can be selected. */
 function ContextMenuRadioItem({
   className,
   children,
@@ -183,11 +198,13 @@ function ContextMenuRadioItem({
   )
 }
 
+/** Non-interactive heading for a group of items in the context menu. */
 function ContextMenuLabel({
   className,
   inset,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Label> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -203,6 +220,7 @@ function ContextMenuLabel({
   )
 }
 
+/** Divider line between groups in the context menu. */
 function ContextMenuSeparator({
   className,
   ...props
@@ -216,6 +234,7 @@ function ContextMenuSeparator({
   )
 }
 
+/** Keyboard shortcut text shown at the end of an item. */
 function ContextMenuShortcut({
   className,
   ...props

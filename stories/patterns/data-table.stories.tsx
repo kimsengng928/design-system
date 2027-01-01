@@ -154,6 +154,8 @@ const columns = columnHelper.columns([
 
 const meta = {
   title: "Patterns/Data Table",
+  component: Table,
+  subcomponents: { TableHeader, TableBody, TableRow, TableHead, TableCell },
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",

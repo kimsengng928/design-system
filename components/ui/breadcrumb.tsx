@@ -3,10 +3,12 @@ import { cn } from "@/lib/utils"
 import { ChevronRight, MoreHorizontal } from "lucide-react"
 import { Slot } from "radix-ui"
 
+/** Shows the current page's location in a hierarchy. */
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
 }
 
+/** Ordered list of breadcrumb items. */
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
@@ -20,6 +22,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   )
 }
 
+/** One step in the breadcrumb trail. */
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -30,11 +33,13 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+/** Link to a parent page. Use `asChild` with your router's link. */
 function BreadcrumbLink({
   asChild,
   className,
   ...props
 }: React.ComponentProps<"a"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "a"
@@ -48,6 +53,7 @@ function BreadcrumbLink({
   )
 }
 
+/** The current page. Not a link. */
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -61,6 +67,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/** Divider between breadcrumb items (a chevron by default). */
 function BreadcrumbSeparator({
   children,
   className,
@@ -79,6 +86,7 @@ function BreadcrumbSeparator({
   )
 }
 
+/** Stands in for collapsed items in a long trail. */
 function BreadcrumbEllipsis({
   className,
   ...props

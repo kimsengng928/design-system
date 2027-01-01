@@ -9,6 +9,8 @@ const STEPS = Object.entries(primitive.spacing).filter(([k]) => !k.startsWith("$
   .sort(([a], [b]) => parseFloat(a.replace("-", ".")) - parseFloat(b.replace("-", "."))) as [string, Token][]
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Spacing",
   parameters: { layout: "padded" },
 } satisfies Meta

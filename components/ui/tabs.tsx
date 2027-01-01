@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
+/** Switch between views in the same space. */
 function Tabs({
   className,
   orientation = "horizontal",
@@ -39,12 +40,16 @@ const tabsListVariants = cva(
   }
 )
 
+/** The row of tab buttons. */
 function TabsList({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.List> &
-  VariantProps<typeof tabsListVariants>) {
+}: (React.ComponentProps<typeof TabsPrimitive.List> &
+  VariantProps<typeof tabsListVariants>) & {
+  /** Visual style: `default` (filled) or `line` (underlined). */
+  variant?: VariantProps<typeof tabsListVariants>["variant"]
+}) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
@@ -55,6 +60,7 @@ function TabsList({
   )
 }
 
+/** One tab button. Its `value` matches a TabsContent. */
 function TabsTrigger({
   className,
   ...props
@@ -74,6 +80,7 @@ function TabsTrigger({
   )
 }
 
+/** The view shown when its tab is selected. */
 function TabsContent({
   className,
   ...props

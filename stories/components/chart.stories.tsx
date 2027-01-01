@@ -206,10 +206,11 @@ const meta = {
   parameters: {
     docs: { description: { component: "Wrapper for Recharts charts that applies chart-1 to chart-5 colours, tooltip and legend." } },
   },
-} satisfies Meta<typeof ChartContainer>
+} satisfies Meta
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 export const BarDemo: Story = {
   name: "Bar Demo",

@@ -23,7 +23,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
     "import-examples": "node scripts/import-shadcn-examples.mjs",
-    "lint": "eslint components stories lib hooks"
+    "lint": "eslint components stories lib hooks",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "storybook tools test run"
   },
   "engines": {
     "node": ">=20"

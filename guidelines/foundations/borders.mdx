@@ -1,9 +1,9 @@
 {/* Usage guidance for borders, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
-import { Meta, Stories } from "@storybook/addon-docs/blocks"
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
 
 import * as BordersStories from "../../stories/foundations/borders.stories"
 
-<Meta of={BordersStories} />
+<Meta title="Foundations/Borders" />
 
 # Borders
 
@@ -19,4 +19,20 @@ Border, ring and outline widths come from tokens. The plain `border` class (and 
 
 - Only use widths on the scale (0, 1, 2, 4, 8px). Never use arbitrary or off-scale widths such as `border-[3px]`, `ring-3` or `border-[1.5px]`. Use `ring-focus` for focus rings.
 
-<Stories title="Tokens" includePrimary />
+## Tokens
+
+### Default border and focus ring
+
+<Canvas of={BordersStories.Semantic} sourceState="none" />
+
+### Border width
+
+<Canvas of={BordersStories.Border} sourceState="none" />
+
+### Ring width
+
+<Canvas of={BordersStories.Ring} sourceState="none" />
+
+### Outline width
+
+<Canvas of={BordersStories.Outline} sourceState="none" />

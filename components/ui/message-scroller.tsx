@@ -12,12 +12,14 @@ import { ArrowDownIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
+/** Shares scroll state between the scroller and its button. Wrap the thread in it. */
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
 ) {
   return <MessageScrollerPrimitive.Provider {...props} />
 }
 
+/** Scroll container for a chat thread that keeps the latest message in view. */
 function MessageScroller({
   className,
   ...props
@@ -34,6 +36,7 @@ function MessageScroller({
   )
 }
 
+/** The scrolling area of the thread. */
 function MessageScrollerViewport({
   className,
   ...props
@@ -50,6 +53,7 @@ function MessageScrollerViewport({
   )
 }
 
+/** Holds the list of messages. */
 function MessageScrollerContent({
   className,
   ...props
@@ -63,6 +67,7 @@ function MessageScrollerContent({
   )
 }
 
+/** Wraps one message so the scroller can track it. */
 function MessageScrollerItem({
   className,
   scrollAnchor = false,
@@ -81,6 +86,7 @@ function MessageScrollerItem({
   )
 }
 
+/** Button that jumps to the newest message. Shown when scrolled up. */
 function MessageScrollerButton({
   direction = "end",
   className,

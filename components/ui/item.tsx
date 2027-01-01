@@ -5,6 +5,7 @@ import { Slot } from "radix-ui"
 
 import { Separator } from "@/components/ui/separator"
 
+/** List of items. */
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -16,6 +17,7 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Divider between items in a group. */
 function ItemSeparator({
   className,
   ...props
@@ -51,14 +53,21 @@ const itemVariants = cva(
   }
 )
 
+/** Flexible list row with media, title, description and actions. */
 function Item({
   className,
   variant = "default",
   size = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+}: (React.ComponentProps<"div"> &
+  VariantProps<typeof itemVariants> & { /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: boolean }) & {
+  /** Visual style: `default`, `outline` or `muted`. */
+  variant?: VariantProps<typeof itemVariants>["variant"]
+  /** Padding and spacing of the item. */
+  size?: VariantProps<typeof itemVariants>["size"]
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return (
     <Comp
@@ -88,11 +97,15 @@ const itemMediaVariants = cva(
   }
 )
 
+/** Icon, image or avatar area of the item. */
 function ItemMedia({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) & {
+  /** Use `icon` for a Lucide icon or `image` for a picture. */
+  variant?: VariantProps<typeof itemMediaVariants>["variant"]
+}) {
   return (
     <div
       data-slot="item-media"
@@ -103,6 +116,7 @@ function ItemMedia({
   )
 }
 
+/** Holds the item's title and description. */
 function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -116,6 +130,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Title of the item. */
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -129,6 +144,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Supporting text under the item title, in muted text. */
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -143,6 +159,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** Container for the item's action buttons. */
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -153,6 +170,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Full-width area above the item's main row. */
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -166,6 +184,7 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Full-width area below the item's main row. */
 function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

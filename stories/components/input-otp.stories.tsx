@@ -11,10 +11,11 @@ const meta = {
   parameters: {
     docs: { description: { component: "One-time passcode input split into boxes." } },
   },
-} satisfies Meta<typeof InputOTP>
+} satisfies Meta
 
 export default meta
-type Story = StoryObj<typeof meta>
+// These stories use render functions only, so args are not typed.
+type Story = StoryObj
 
 export const Example: Story = {
   name: "Example",

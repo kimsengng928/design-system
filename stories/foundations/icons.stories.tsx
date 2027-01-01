@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Icons",
   parameters: { layout: "fullscreen" },
 } satisfies Meta

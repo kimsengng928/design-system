@@ -15,9 +15,13 @@ type CarouselOptions = UseCarouselParameters[0]
 type CarouselPlugin = UseCarouselParameters[1]
 
 type CarouselProps = {
+  /** Options passed to Embla Carousel, such as `loop` and `align`. */
   opts?: CarouselOptions
+  /** Embla Carousel plugins, such as Autoplay. */
   plugins?: CarouselPlugin
+  /** Scroll direction of the carousel. */
   orientation?: "horizontal" | "vertical"
+  /** Receives the carousel API, to read or control the current slide. */
   setApi?: (api: CarouselApi) => void
 }
 
@@ -42,6 +46,7 @@ function useCarousel() {
   return context
 }
 
+/** Horizontally scrolling set of slides with previous and next buttons. */
 function Carousel({
   orientation = "horizontal",
   opts,
@@ -132,6 +137,7 @@ function Carousel({
   )
 }
 
+/** Scrolling track that holds the slides. */
 function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   const { carouselRef, orientation } = useCarousel()
 
@@ -153,6 +159,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** One slide of the carousel. */
 function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   const { orientation } = useCarousel()
 
@@ -171,12 +178,20 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Button that moves to the previous slide. */
 function CarouselPrevious({
   className,
   variant = "outline",
   size = "icon",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: (React.ComponentProps<typeof Button>) & {
+  /** Visual style. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: React.ComponentProps<typeof Button>["asChild"]
+}) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -201,12 +216,20 @@ function CarouselPrevious({
   )
 }
 
+/** Button that moves to the next slide. */
 function CarouselNext({
   className,
   variant = "outline",
   size = "icon",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: (React.ComponentProps<typeof Button>) & {
+  /** Visual style. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: React.ComponentProps<typeof Button>["asChild"]
+}) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
