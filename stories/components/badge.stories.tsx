@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const AllVariantsWithIconsAndCounts: Story = {
+  name: "All variants, with icons and counts",
   tags: ["!dev"],
   render: function BadgeDemo() {
     return (
@@ -28,8 +28,7 @@ export const Example: Story = {
         </div>
         <div className="flex w-full flex-wrap gap-2">
           <Badge
-            variant="secondary"
-            className="bg-blue-500 text-white dark:bg-blue-600"
+            variant="default"
           >
             <BadgeCheckIcon />
             Verified
@@ -55,26 +54,23 @@ export const Example: Story = {
   },
 }
 
-export const Destructive: Story = {
-  name: "Destructive",
+export const Secondary: Story = {
   tags: ["!dev"],
-  render: function BadgeDestructive() {
-    return <Badge variant="destructive">Destructive</Badge>
+  render: function BadgeSecondary() {
+    return <Badge variant="secondary">Secondary</Badge>
   },
 }
 
 export const Outline: Story = {
-  name: "Outline",
   tags: ["!dev"],
   render: function BadgeOutline() {
     return <Badge variant="outline">Outline</Badge>
   },
 }
 
-export const Secondary: Story = {
-  name: "Secondary",
+export const Destructive: Story = {
   tags: ["!dev"],
-  render: function BadgeSecondary() {
-    return <Badge variant="secondary">Secondary</Badge>
+  render: function BadgeDestructive() {
+    return <Badge variant="destructive">Destructive</Badge>
   },
 }

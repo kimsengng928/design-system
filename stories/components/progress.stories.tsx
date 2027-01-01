@@ -14,8 +14,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const Determinate: Story = {
   tags: ["!dev"],
   render: function ProgressDemo() {
     const [progress, setProgress] = React.useState(13)
@@ -25,6 +24,6 @@ export const Example: Story = {
       return () => clearTimeout(timer)
     }, [])
 
-    return <Progress value={progress} className="w-[60%]" />
+    return <Progress value={progress} className="w-3/5" />
   },
 }

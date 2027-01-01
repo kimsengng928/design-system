@@ -19,8 +19,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ModifierKeysAndShortcuts: Story = {
   tags: ["!dev"],
   render: function KbdDemo() {
     return (
@@ -41,25 +40,7 @@ export const Example: Story = {
   },
 }
 
-export const ButtonStory: Story = {
-  name: "Button",
-  tags: ["!dev"],
-  render: function KbdButton() {
-    return (
-      <div className="flex flex-wrap items-center gap-4">
-        <Button variant="outline" size="sm" className="pr-2">
-          Accept <Kbd>⏎</Kbd>
-        </Button>
-        <Button variant="outline" size="sm" className="pr-2">
-          Cancel <Kbd>Esc</Kbd>
-        </Button>
-      </div>
-    )
-  },
-}
-
-export const Group: Story = {
-  name: "Group",
+export const KeyCombination: Story = {
   tags: ["!dev"],
   render: function KbdGroupExample() {
     return (
@@ -77,29 +58,23 @@ export const Group: Story = {
   },
 }
 
-export const InputGroupStory: Story = {
-  name: "Input Group",
+export const InButton: Story = {
   tags: ["!dev"],
-  render: function KbdInputGroup() {
+  render: function KbdButton() {
     return (
-      <div className="flex w-full max-w-xs flex-col gap-6">
-        <InputGroup>
-          <InputGroupInput placeholder="Search..." />
-          <InputGroupAddon>
-            <SearchIcon />
-          </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
-            <Kbd>⌘</Kbd>
-            <Kbd>K</Kbd>
-          </InputGroupAddon>
-        </InputGroup>
+      <div className="flex flex-wrap items-center gap-4">
+        <Button variant="outline" size="sm" className="pr-2">
+          Accept <Kbd>⏎</Kbd>
+        </Button>
+        <Button variant="outline" size="sm" className="pr-2">
+          Cancel <Kbd>Esc</Kbd>
+        </Button>
       </div>
     )
   },
 }
 
-export const TooltipStory: Story = {
-  name: "Tooltip",
+export const InTooltip: Story = {
   tags: ["!dev"],
   render: function KbdTooltip() {
     return (
@@ -130,6 +105,26 @@ export const TooltipStory: Story = {
             </TooltipContent>
           </Tooltip>
         </ButtonGroup>
+      </div>
+    )
+  },
+}
+
+export const InInputGroup: Story = {
+  tags: ["!dev"],
+  render: function KbdInputGroup() {
+    return (
+      <div className="flex w-full max-w-xs flex-col gap-6">
+        <InputGroup>
+          <InputGroupInput placeholder="Search..." />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </InputGroupAddon>
+        </InputGroup>
       </div>
     )
   },

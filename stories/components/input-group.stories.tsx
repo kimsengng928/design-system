@@ -22,8 +22,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const IconTextAndButtonAddons: Story = {
+  name: "Icon, text and button addons",
   tags: ["!dev"],
   render: function InputGroupDemo() {
     return (
@@ -68,7 +68,6 @@ export const Example: Story = {
               <DropdownMenuContent
                 side="top"
                 align="start"
-                className="[--radius:0.95rem]"
               >
                 <DropdownMenuItem>Auto</DropdownMenuItem>
                 <DropdownMenuItem>Agent</DropdownMenuItem>
@@ -101,103 +100,7 @@ export const Example: Story = {
   },
 }
 
-export const ButtonGroupStory: Story = {
-  name: "Button Group",
-  tags: ["!dev"],
-  render: function InputGroupButtonGroup() {
-    return (
-      <div className="grid w-full max-w-sm gap-6">
-        <ButtonGroup>
-          <ButtonGroupText asChild>
-            <Label htmlFor="url">https://</Label>
-          </ButtonGroupText>
-          <InputGroup>
-            <InputGroupInput id="url" />
-            <InputGroupAddon align="inline-end">
-              <Link2Icon />
-            </InputGroupAddon>
-          </InputGroup>
-          <ButtonGroupText>.com</ButtonGroupText>
-        </ButtonGroup>
-      </div>
-    )
-  },
-}
-
-export const Custom: Story = {
-  name: "Custom",
-  tags: ["!dev"],
-  render: function InputGroupCustom() {
-    return (
-      <div className="grid w-full max-w-sm gap-6">
-        <InputGroup>
-          <TextareaAutosize
-            data-slot="input-group-control"
-            className="flex field-sizing-content min-h-16 w-full resize-none rounded-md bg-transparent px-3 py-2.5 text-base transition-[color,box-shadow] outline-none md:text-sm"
-            placeholder="Autoresize textarea..."
-          />
-          <InputGroupAddon align="block-end">
-            <InputGroupButton className="ml-auto" size="sm" variant="default">
-              Submit
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-      </div>
-    )
-  },
-}
-
-export const Dropdown: Story = {
-  name: "Dropdown",
-  tags: ["!dev"],
-  render: function InputGroupDropdown() {
-    return (
-      <div className="grid w-full max-w-sm gap-4">
-        <InputGroup>
-          <InputGroupInput placeholder="Enter file name" />
-          <InputGroupAddon align="inline-end">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <InputGroupButton
-                  variant="ghost"
-                  aria-label="More"
-                  size="icon-xs"
-                >
-                  <MoreHorizontal />
-                </InputGroupButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Copy path</DropdownMenuItem>
-                <DropdownMenuItem>Open location</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup className="[--radius:1rem]">
-          <InputGroupInput placeholder="Enter search query" />
-          <InputGroupAddon align="inline-end">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <InputGroupButton variant="ghost" className="pr-1.5! text-xs">
-                  Search In... <ChevronDownIcon className="size-3" />
-                </InputGroupButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="[--radius:0.95rem]">
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-                <DropdownMenuItem>Changelog</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </InputGroupAddon>
-        </InputGroup>
-      </div>
-    )
-  },
-}
-
-export const Icon: Story = {
-  name: "Icon",
+export const WithIcon: Story = {
   tags: ["!dev"],
   render: function InputGroupIcon() {
     return (
@@ -235,89 +138,7 @@ export const Icon: Story = {
   },
 }
 
-export const LabelStory: Story = {
-  name: "Label",
-  tags: ["!dev"],
-  render: function InputGroupLabel() {
-    return (
-      <div className="grid w-full max-w-sm gap-4">
-        <InputGroup>
-          <InputGroupInput id="email" placeholder="shadcn" />
-          <InputGroupAddon>
-            <Label htmlFor="email">@</Label>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput id="email-2" placeholder="shadcn@vercel.com" />
-          <InputGroupAddon align="block-start">
-            <Label htmlFor="email-2" className="text-foreground">
-              Email
-            </Label>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <InputGroupButton
-                  variant="ghost"
-                  aria-label="Help"
-                  className="ml-auto rounded-full"
-                  size="icon-xs"
-                >
-                  <InfoIcon />
-                </InputGroupButton>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>We&apos;ll use this to send you notifications</p>
-              </TooltipContent>
-            </Tooltip>
-          </InputGroupAddon>
-        </InputGroup>
-      </div>
-    )
-  },
-}
-
-export const SpinnerStory: Story = {
-  name: "Spinner",
-  tags: ["!dev"],
-  render: function InputGroupSpinner() {
-    return (
-      <div className="grid w-full max-w-sm gap-4">
-        <InputGroup data-disabled>
-          <InputGroupInput placeholder="Searching..." disabled />
-          <InputGroupAddon align="inline-end">
-            <Spinner />
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup data-disabled>
-          <InputGroupInput placeholder="Processing..." disabled />
-          <InputGroupAddon>
-            <Spinner />
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup data-disabled>
-          <InputGroupInput placeholder="Saving changes..." disabled />
-          <InputGroupAddon align="inline-end">
-            <InputGroupText>Saving...</InputGroupText>
-            <Spinner />
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup data-disabled>
-          <InputGroupInput placeholder="Refreshing data..." disabled />
-          <InputGroupAddon>
-            <LoaderIcon className="animate-spin" />
-          </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
-            <InputGroupText className="text-muted-foreground">
-              Please wait...
-            </InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
-      </div>
-    )
-  },
-}
-
-export const Text: Story = {
-  name: "Text",
+export const WithTextAddon: Story = {
   tags: ["!dev"],
   render: function InputGroupTextExample() {
     return (
@@ -359,35 +180,69 @@ export const Text: Story = {
   },
 }
 
-export const Textarea: Story = {
-  name: "Textarea",
+export const WithButtonGroup: Story = {
   tags: ["!dev"],
-  render: function InputGroupTextareaExample() {
+  render: function InputGroupButtonGroup() {
     return (
-      <div className="grid w-full max-w-md gap-4">
+      <div className="grid w-full max-w-sm gap-6">
+        <ButtonGroup>
+          <ButtonGroupText asChild>
+            <Label htmlFor="url">https://</Label>
+          </ButtonGroupText>
+          <InputGroup>
+            <InputGroupInput id="url" />
+            <InputGroupAddon align="inline-end">
+              <Link2Icon />
+            </InputGroupAddon>
+          </InputGroup>
+          <ButtonGroupText>.com</ButtonGroupText>
+        </ButtonGroup>
+      </div>
+    )
+  },
+}
+
+export const WithDropdownMenu: Story = {
+  tags: ["!dev"],
+  render: function InputGroupDropdown() {
+    return (
+      <div className="grid w-full max-w-sm gap-4">
         <InputGroup>
-          <InputGroupTextarea
-            id="textarea-code-32"
-            placeholder="console.log('Hello, world!');"
-            className="min-h-[200px]"
-          />
-          <InputGroupAddon align="block-end" className="border-t">
-            <InputGroupText>Line 1, Column 1</InputGroupText>
-            <InputGroupButton size="sm" className="ml-auto" variant="default">
-              Run <CornerDownLeftIcon />
-            </InputGroupButton>
+          <InputGroupInput placeholder="Enter file name" />
+          <InputGroupAddon align="inline-end">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <InputGroupButton
+                  variant="ghost"
+                  aria-label="More"
+                  size="icon-xs"
+                >
+                  <MoreHorizontal />
+                </InputGroupButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Copy path</DropdownMenuItem>
+                <DropdownMenuItem>Open location</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </InputGroupAddon>
-          <InputGroupAddon align="block-start" className="border-b">
-            <InputGroupText className="font-mono font-medium">
-              <FileCodeIcon />
-              script.js
-            </InputGroupText>
-            <InputGroupButton className="ml-auto" size="icon-xs">
-              <RefreshCwIcon />
-            </InputGroupButton>
-            <InputGroupButton variant="ghost" size="icon-xs">
-              <CopyIcon />
-            </InputGroupButton>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupInput placeholder="Enter search query" />
+          <InputGroupAddon align="inline-end">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <InputGroupButton variant="ghost" className="pr-1.5! text-xs">
+                  Search In... <ChevronDownIcon className="size-3" />
+                </InputGroupButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>Documentation</DropdownMenuItem>
+                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
+                <DropdownMenuItem>Changelog</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </InputGroupAddon>
         </InputGroup>
       </div>
@@ -395,8 +250,47 @@ export const Textarea: Story = {
   },
 }
 
-export const TooltipStory: Story = {
-  name: "Tooltip",
+export const WithSpinner: Story = {
+  tags: ["!dev"],
+  render: function InputGroupSpinner() {
+    return (
+      <div className="grid w-full max-w-sm gap-4">
+        <InputGroup data-disabled>
+          <InputGroupInput placeholder="Searching..." disabled />
+          <InputGroupAddon align="inline-end">
+            <Spinner />
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup data-disabled>
+          <InputGroupInput placeholder="Processing..." disabled />
+          <InputGroupAddon>
+            <Spinner />
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup data-disabled>
+          <InputGroupInput placeholder="Saving changes..." disabled />
+          <InputGroupAddon align="inline-end">
+            <InputGroupText>Saving...</InputGroupText>
+            <Spinner />
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup data-disabled>
+          <InputGroupInput placeholder="Refreshing data..." disabled />
+          <InputGroupAddon>
+            <LoaderIcon className="animate-spin" />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <InputGroupText className="text-muted-foreground">
+              Please wait...
+            </InputGroupText>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+    )
+  },
+}
+
+export const WithTooltip: Story = {
   tags: ["!dev"],
   render: function InputGroupTooltip() {
     return (
@@ -457,6 +351,103 @@ export const TooltipStory: Story = {
               <p>Click for help with API keys</p>
             </TooltipContent>
           </Tooltip>
+        </InputGroup>
+      </div>
+    )
+  },
+}
+
+export const WithLabel: Story = {
+  tags: ["!dev"],
+  render: function InputGroupLabel() {
+    return (
+      <div className="grid w-full max-w-sm gap-4">
+        <InputGroup>
+          <InputGroupInput id="email" placeholder="shadcn" />
+          <InputGroupAddon>
+            <Label htmlFor="email">@</Label>
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupInput id="email-2" placeholder="shadcn@vercel.com" />
+          <InputGroupAddon align="block-start">
+            <Label htmlFor="email-2" className="text-foreground">
+              Email
+            </Label>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <InputGroupButton
+                  variant="ghost"
+                  aria-label="Help"
+                  className="ml-auto rounded-full"
+                  size="icon-xs"
+                >
+                  <InfoIcon />
+                </InputGroupButton>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>We&apos;ll use this to send you notifications</p>
+              </TooltipContent>
+            </Tooltip>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+    )
+  },
+}
+
+export const WithTextarea: Story = {
+  tags: ["!dev"],
+  render: function InputGroupTextareaExample() {
+    return (
+      <div className="grid w-full max-w-md gap-4">
+        <InputGroup>
+          <InputGroupTextarea
+            id="textarea-code-32"
+            placeholder="console.log('Hello, world!');"
+            className="min-h-48"
+          />
+          <InputGroupAddon align="block-end" className="border-t">
+            <InputGroupText>Line 1, Column 1</InputGroupText>
+            <InputGroupButton size="sm" className="ml-auto" variant="default">
+              Run <CornerDownLeftIcon />
+            </InputGroupButton>
+          </InputGroupAddon>
+          <InputGroupAddon align="block-start" className="border-b">
+            <InputGroupText className="font-mono font-medium">
+              <FileCodeIcon />
+              script.js
+            </InputGroupText>
+            <InputGroupButton className="ml-auto" size="icon-xs">
+              <RefreshCwIcon />
+            </InputGroupButton>
+            <InputGroupButton variant="ghost" size="icon-xs">
+              <CopyIcon />
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+    )
+  },
+}
+
+export const CustomTextareaAutosize: Story = {
+  name: "Custom control (autosize textarea)",
+  tags: ["!dev"],
+  render: function InputGroupCustom() {
+    return (
+      <div className="grid w-full max-w-sm gap-6">
+        <InputGroup>
+          <TextareaAutosize
+            data-slot="input-group-control"
+            className="flex field-sizing-content min-h-16 w-full resize-none rounded-md bg-transparent px-3 py-2.5 text-base transition-[color,box-shadow] outline-none md:text-sm"
+            placeholder="Autoresize textarea..."
+          />
+          <InputGroupAddon align="block-end">
+            <InputGroupButton className="ml-auto" size="sm" variant="default">
+              Submit
+            </InputGroupButton>
+          </InputGroupAddon>
         </InputGroup>
       </div>
     )

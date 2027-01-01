@@ -32,53 +32,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
-  tags: ["!dev"],
-  render: function SpinnerDemo() {
-    return (
-      <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
-        <Item variant="muted">
-          <ItemMedia>
-            <Spinner />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle className="line-clamp-1">Processing payment...</ItemTitle>
-          </ItemContent>
-          <ItemContent className="flex-none justify-end">
-            <span className="text-sm tabular-nums">$100.00</span>
-          </ItemContent>
-        </Item>
-      </div>
-    )
-  },
-}
-
-export const BadgeStory: Story = {
-  name: "Badge",
-  tags: ["!dev"],
-  render: function SpinnerBadge() {
-    return (
-      <div className="flex items-center gap-4 [--radius:1.2rem]">
-        <Badge>
-          <Spinner />
-          Syncing
-        </Badge>
-        <Badge variant="secondary">
-          <Spinner />
-          Updating
-        </Badge>
-        <Badge variant="outline">
-          <Spinner />
-          Processing
-        </Badge>
-      </div>
-    )
-  },
-}
-
 export const Basic: Story = {
-  name: "Basic",
   tags: ["!dev"],
   render: function SpinnerBasic() {
     return (
@@ -89,8 +43,35 @@ export const Basic: Story = {
   },
 }
 
-export const ButtonStory: Story = {
-  name: "Button",
+export const Sizes: Story = {
+  tags: ["!dev"],
+  render: function SpinnerSize() {
+    return (
+      <div className="flex items-center gap-6">
+        <Spinner className="size-3" />
+        <Spinner className="size-4" />
+        <Spinner className="size-6" />
+        <Spinner className="size-8" />
+      </div>
+    )
+  },
+}
+
+export const Colours: Story = {
+  tags: ["!dev"],
+  render: function SpinnerColor() {
+    return (
+      <div className="flex items-center gap-6">
+        <Spinner className="size-6 text-foreground" />
+        <Spinner className="size-6 text-muted-foreground" />
+        <Spinner className="size-6 text-primary" />
+        <Spinner className="size-6 text-destructive" />
+      </div>
+    )
+  },
+}
+
+export const InButton: Story = {
   tags: ["!dev"],
   render: function SpinnerButton() {
     return (
@@ -112,61 +93,29 @@ export const ButtonStory: Story = {
   },
 }
 
-export const Color: Story = {
-  name: "Color",
+export const InBadge: Story = {
   tags: ["!dev"],
-  render: function SpinnerColor() {
-    return (
-      <div className="flex items-center gap-6">
-        <Spinner className="size-6 text-red-500" />
-        <Spinner className="size-6 text-green-500" />
-        <Spinner className="size-6 text-blue-500" />
-        <Spinner className="size-6 text-yellow-500" />
-        <Spinner className="size-6 text-purple-500" />
-      </div>
-    )
-  },
-}
-
-export const Custom: Story = {
-  name: "Custom",
-  tags: ["!dev"],
-  render: function SpinnerCustom() {
+  render: function SpinnerBadge() {
     return (
       <div className="flex items-center gap-4">
-        <Spinner2 />
+        <Badge>
+          <Spinner />
+          Syncing
+        </Badge>
+        <Badge variant="secondary">
+          <Spinner />
+          Updating
+        </Badge>
+        <Badge variant="outline">
+          <Spinner />
+          Processing
+        </Badge>
       </div>
     )
   },
 }
 
-export const EmptyStory: Story = {
-  name: "Empty",
-  tags: ["!dev"],
-  render: function SpinnerEmpty() {
-    return (
-      <Empty className="w-full">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Spinner />
-          </EmptyMedia>
-          <EmptyTitle>Processing your request</EmptyTitle>
-          <EmptyDescription>
-            Please wait while we process your request. Do not refresh the page.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" size="sm">
-            Cancel
-          </Button>
-        </EmptyContent>
-      </Empty>
-    )
-  },
-}
-
-export const InputGroupStory: Story = {
-  name: "Input Group",
+export const InInputGroup: Story = {
   tags: ["!dev"],
   render: function SpinnerInputGroup() {
     return (
@@ -192,12 +141,35 @@ export const InputGroupStory: Story = {
   },
 }
 
-export const ItemStory: Story = {
-  name: "Item",
+export const InEmptyState: Story = {
+  tags: ["!dev"],
+  render: function SpinnerEmpty() {
+    return (
+      <Empty className="w-full">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Spinner />
+          </EmptyMedia>
+          <EmptyTitle>Processing your request</EmptyTitle>
+          <EmptyDescription>
+            Please wait while we process your request. Do not refresh the page.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" size="sm">
+            Cancel
+          </Button>
+        </EmptyContent>
+      </Empty>
+    )
+  },
+}
+
+export const InItem: Story = {
   tags: ["!dev"],
   render: function SpinnerItem() {
     return (
-      <div className="flex w-full max-w-md flex-col gap-4 [--radius:1rem]">
+      <div className="flex w-full max-w-md flex-col gap-4">
         <Item variant="outline">
           <ItemMedia variant="icon">
             <Spinner />
@@ -220,16 +192,33 @@ export const ItemStory: Story = {
   },
 }
 
-export const Size: Story = {
-  name: "Size",
+export const ProcessingPaymentItem: Story = {
   tags: ["!dev"],
-  render: function SpinnerSize() {
+  render: function SpinnerDemo() {
     return (
-      <div className="flex items-center gap-6">
-        <Spinner className="size-3" />
-        <Spinner className="size-4" />
-        <Spinner className="size-6" />
-        <Spinner className="size-8" />
+      <div className="flex w-full max-w-xs flex-col gap-4">
+        <Item variant="muted">
+          <ItemMedia>
+            <Spinner />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle className="line-clamp-1">Processing payment...</ItemTitle>
+          </ItemContent>
+          <ItemContent className="flex-none justify-end">
+            <span className="text-sm tabular-nums">$100.00</span>
+          </ItemContent>
+        </Item>
+      </div>
+    )
+  },
+}
+
+export const CustomIconSpinner: Story = {
+  tags: ["!dev", "!manifest"],
+  render: function SpinnerCustom() {
+    return (
+      <div className="flex items-center gap-4">
+        <Spinner2 />
       </div>
     )
   },

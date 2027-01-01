@@ -161,6 +161,8 @@ function writeStories(file, storyTitle, description, examples, key) {
     title: storyTitle,
     description,
     layout: FULLSCREEN.includes(key) ? "fullscreen" : undefined,
+    // A new component has no MDX docs page yet, so let Storybook generate one until it gets a guideline.
+    tags: ["autodocs"],
     ...(existsSync(ui) && readFileSync(ui, "utf8").includes(main) && { component: main, componentImport: `@/components/ui/${key}` }),
   }
   const header = "// Stories for this component, with usage code inline so that Storybook's docs and MCP server show it to people and agents."

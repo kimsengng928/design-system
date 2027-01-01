@@ -15,37 +15,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const Basic: Story = {
   tags: ["!dev"],
   render: function TextareaDemo() {
     return <Textarea placeholder="Type your message here." />
   },
 }
 
-export const Disabled: Story = {
-  name: "Disabled",
-  tags: ["!dev"],
-  render: function TextareaDisabled() {
-    return <Textarea placeholder="Type your message here." disabled />
-  },
-}
-
-export const WithButton: Story = {
-  name: "With Button",
-  tags: ["!dev"],
-  render: function TextareaWithButton() {
-    return (
-      <div className="grid w-full gap-2">
-        <Textarea placeholder="Type your message here." />
-        <Button>Send message</Button>
-      </div>
-    )
-  },
-}
-
 export const WithLabel: Story = {
-  name: "With Label",
   tags: ["!dev"],
   render: function TextareaWithLabel() {
     return (
@@ -57,8 +34,7 @@ export const WithLabel: Story = {
   },
 }
 
-export const WithText: Story = {
-  name: "With Text",
+export const WithHelperText: Story = {
   tags: ["!dev"],
   render: function TextareaWithText() {
     return (
@@ -70,5 +46,24 @@ export const WithText: Story = {
         </p>
       </div>
     )
+  },
+}
+
+export const WithButton: Story = {
+  tags: ["!dev"],
+  render: function TextareaWithButton() {
+    return (
+      <div className="grid w-full gap-2">
+        <Textarea placeholder="Type your message here." />
+        <Button>Send message</Button>
+      </div>
+    )
+  },
+}
+
+export const Disabled: Story = {
+  tags: ["!dev"],
+  render: function TextareaDisabled() {
+    return <Textarea placeholder="Type your message here." disabled />
   },
 }

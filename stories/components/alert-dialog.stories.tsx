@@ -15,8 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ConfirmIrreversibleAction: Story = {
   tags: ["!dev"],
   render: function AlertDialogDemo() {
     return (

@@ -16,8 +16,8 @@ export default meta
 // These stories use render functions only, so args are not typed.
 type Story = StoryObj
 
-export const Example: Story = {
-  name: "Example",
+export const MultipleOutline: Story = {
+  name: "Multiple, outline",
   tags: ["!dev"],
   render: function ToggleGroupDemo() {
     return (
@@ -36,68 +36,7 @@ export const Example: Story = {
   },
 }
 
-export const Disabled: Story = {
-  name: "Disabled",
-  tags: ["!dev"],
-  render: function ToggleGroupDemo2() {
-    return (
-      <ToggleGroup type="multiple" disabled>
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Bold className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Italic className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
-          <Underline className="h-4 w-4" />
-        </ToggleGroupItem>
-      </ToggleGroup>
-    )
-  },
-}
-
-export const Lg: Story = {
-  name: "Lg",
-  tags: ["!dev"],
-  render: function ToggleGroupDemo3() {
-    return (
-      <ToggleGroup type="multiple" size="lg">
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Bold className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Italic className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
-          <Underline className="h-4 w-4" />
-        </ToggleGroupItem>
-      </ToggleGroup>
-    )
-  },
-}
-
-export const Outline: Story = {
-  name: "Outline",
-  tags: ["!dev"],
-  render: function ToggleGroupDemo4() {
-    return (
-      <ToggleGroup type="multiple" variant="outline">
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
-          <Bold className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
-          <Italic className="h-4 w-4" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
-          <Underline className="h-4 w-4" />
-        </ToggleGroupItem>
-      </ToggleGroup>
-    )
-  },
-}
-
 export const Single: Story = {
-  name: "Single",
   tags: ["!dev"],
   render: function ToggleGroupDemo5() {
     return (
@@ -116,8 +55,26 @@ export const Single: Story = {
   },
 }
 
-export const Sm: Story = {
-  name: "Sm",
+export const Outline: Story = {
+  tags: ["!dev"],
+  render: function ToggleGroupDemo4() {
+    return (
+      <ToggleGroup type="multiple" variant="outline">
+        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+          <Bold className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+          <Italic className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
+          <Underline className="h-4 w-4" />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    )
+  },
+}
+
+export const Small: Story = {
   tags: ["!dev"],
   render: function ToggleGroupDemo6() {
     return (
@@ -136,8 +93,45 @@ export const Sm: Story = {
   },
 }
 
-export const Spacing: Story = {
-  name: "Spacing",
+export const Large: Story = {
+  tags: ["!dev"],
+  render: function ToggleGroupDemo3() {
+    return (
+      <ToggleGroup type="multiple" size="lg">
+        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+          <Bold className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+          <Italic className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
+          <Underline className="h-4 w-4" />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    )
+  },
+}
+
+export const Disabled: Story = {
+  tags: ["!dev"],
+  render: function ToggleGroupDemo2() {
+    return (
+      <ToggleGroup type="multiple" disabled>
+        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+          <Bold className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+          <Italic className="h-4 w-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
+          <Underline className="h-4 w-4" />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    )
+  },
+}
+
+export const WithSpacing: Story = {
   tags: ["!dev"],
   render: function ToggleGroupSpacing() {
     return (
@@ -145,7 +139,7 @@ export const Spacing: Story = {
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
-          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
+          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-primary data-[state=on]:*:[svg]:stroke-primary"
         >
           <StarIcon />
           Star
@@ -153,7 +147,7 @@ export const Spacing: Story = {
         <ToggleGroupItem
           value="heart"
           aria-label="Toggle heart"
-          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
+          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-primary data-[state=on]:*:[svg]:stroke-primary"
         >
           <HeartIcon />
           Heart
@@ -161,7 +155,7 @@ export const Spacing: Story = {
         <ToggleGroupItem
           value="bookmark"
           aria-label="Toggle bookmark"
-          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
+          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-primary data-[state=on]:*:[svg]:stroke-primary"
         >
           <BookmarkIcon />
           Bookmark

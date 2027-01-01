@@ -15,8 +15,8 @@ export default meta
 // These stories use render functions only, so args are not typed.
 type Story = StoryObj
 
-export const Example: Story = {
-  name: "Example",
+export const SingleCollapsible: Story = {
+  name: "Single, collapsible",
   tags: ["!dev"],
   render: function AccordionDemo() {
     return (

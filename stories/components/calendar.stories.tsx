@@ -15,8 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const SingleDateWithMonthDropdown: Story = {
   tags: ["!dev"],
   render: function CalendarDemo() {
     const [date, setDate] = React.useState<Date | undefined>(new Date())

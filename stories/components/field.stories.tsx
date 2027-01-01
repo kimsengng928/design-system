@@ -23,8 +23,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const PaymentFormWithFieldsets: Story = {
   tags: ["!dev"],
   render: function FieldDemo() {
     return (
@@ -158,8 +157,91 @@ export const Example: Story = {
   },
 }
 
-export const CheckboxStory: Story = {
-  name: "Checkbox",
+export const WithInput: Story = {
+  tags: ["!dev"],
+  render: function FieldInput() {
+    return (
+      <div className="w-full max-w-md">
+        <FieldSet>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="username">Username</FieldLabel>
+              <Input id="username" type="text" placeholder="Max Leiter" />
+              <FieldDescription>
+                Choose a unique username for your account.
+              </FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
+              <FieldDescription>
+                Must be at least 8 characters long.
+              </FieldDescription>
+              <Input id="password" type="password" placeholder="••••••••" />
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+      </div>
+    )
+  },
+}
+
+export const WithTextarea: Story = {
+  tags: ["!dev"],
+  render: function FieldTextarea() {
+    return (
+      <div className="w-full max-w-md">
+        <FieldSet>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
+              <Textarea
+                id="feedback"
+                placeholder="Your feedback helps us improve..."
+                rows={4}
+              />
+              <FieldDescription>
+                Share your thoughts about our service.
+              </FieldDescription>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+      </div>
+    )
+  },
+}
+
+export const WithSelect: Story = {
+  tags: ["!dev"],
+  render: function FieldSelect() {
+    return (
+      <div className="w-full max-w-md">
+        <Field>
+          <FieldLabel>Department</FieldLabel>
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Choose department" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="engineering">Engineering</SelectItem>
+              <SelectItem value="design">Design</SelectItem>
+              <SelectItem value="marketing">Marketing</SelectItem>
+              <SelectItem value="sales">Sales</SelectItem>
+              <SelectItem value="support">Customer Support</SelectItem>
+              <SelectItem value="hr">Human Resources</SelectItem>
+              <SelectItem value="finance">Finance</SelectItem>
+              <SelectItem value="operations">Operations</SelectItem>
+            </SelectContent>
+          </Select>
+          <FieldDescription>
+            Select your department or area of work.
+          </FieldDescription>
+        </Field>
+      </div>
+    )
+  },
+}
+
+export const WithCheckbox: Story = {
   tags: ["!dev"],
   render: function FieldCheckbox() {
     return (
@@ -231,8 +313,91 @@ export const CheckboxStory: Story = {
   },
 }
 
+export const WithRadioGroup: Story = {
+  tags: ["!dev"],
+  render: function FieldRadio() {
+    return (
+      <div className="w-full max-w-md">
+        <FieldSet>
+          <FieldLabel>Subscription Plan</FieldLabel>
+          <FieldDescription>
+            Yearly and lifetime plans offer significant savings.
+          </FieldDescription>
+          <RadioGroup defaultValue="monthly">
+            <Field orientation="horizontal">
+              <RadioGroupItem value="monthly" id="plan-monthly" />
+              <FieldLabel htmlFor="plan-monthly" className="font-normal">
+                Monthly ($9.99/month)
+              </FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <RadioGroupItem value="yearly" id="plan-yearly" />
+              <FieldLabel htmlFor="plan-yearly" className="font-normal">
+                Yearly ($99.99/year)
+              </FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <RadioGroupItem value="lifetime" id="plan-lifetime" />
+              <FieldLabel htmlFor="plan-lifetime" className="font-normal">
+                Lifetime ($299.99)
+              </FieldLabel>
+            </Field>
+          </RadioGroup>
+        </FieldSet>
+      </div>
+    )
+  },
+}
+
+export const WithSwitch: Story = {
+  tags: ["!dev"],
+  render: function FieldSwitch() {
+    return (
+      <div className="w-full max-w-md">
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
+            <FieldDescription>
+              Enable multi-factor authentication. If you do not have a two-factor
+              device, you can use a one-time code sent to your email.
+            </FieldDescription>
+          </FieldContent>
+          <Switch id="2fa" />
+        </Field>
+      </div>
+    )
+  },
+}
+
+export const WithSlider: Story = {
+  tags: ["!dev"],
+  render: function FieldSlider() {
+    const [value, setValue] = useState([200, 800])
+    return (
+      <div className="w-full max-w-md">
+        <Field>
+          <FieldTitle>Price Range</FieldTitle>
+          <FieldDescription>
+            Set your budget range ($
+            <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
+            <span className="font-medium tabular-nums">{value[1]}</span>).
+          </FieldDescription>
+          <Slider
+            value={value}
+            onValueChange={setValue}
+            max={1000}
+            min={0}
+            step={10}
+            className="mt-2 w-full"
+            aria-label="Price Range"
+          />
+        </Field>
+      </div>
+    )
+  },
+}
+
 export const ChoiceCard: Story = {
-  name: "Choice Card",
   tags: ["!dev"],
   render: function FieldChoiceCard() {
     return (
@@ -277,7 +442,6 @@ export const ChoiceCard: Story = {
 }
 
 export const Fieldset: Story = {
-  name: "Fieldset",
   tags: ["!dev"],
   render: function FieldFieldset() {
     return (
@@ -309,8 +473,7 @@ export const Fieldset: Story = {
   },
 }
 
-export const Group: Story = {
-  name: "Group",
+export const GroupedFields: Story = {
   tags: ["!dev"],
   render: function FieldGroupExample() {
     return (
@@ -359,74 +522,7 @@ export const Group: Story = {
   },
 }
 
-export const InputStory: Story = {
-  name: "Input",
-  tags: ["!dev"],
-  render: function FieldInput() {
-    return (
-      <div className="w-full max-w-md">
-        <FieldSet>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="username">Username</FieldLabel>
-              <Input id="username" type="text" placeholder="Max Leiter" />
-              <FieldDescription>
-                Choose a unique username for your account.
-              </FieldDescription>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="password">Password</FieldLabel>
-              <FieldDescription>
-                Must be at least 8 characters long.
-              </FieldDescription>
-              <Input id="password" type="password" placeholder="••••••••" />
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-      </div>
-    )
-  },
-}
-
-export const Radio: Story = {
-  name: "Radio",
-  tags: ["!dev"],
-  render: function FieldRadio() {
-    return (
-      <div className="w-full max-w-md">
-        <FieldSet>
-          <FieldLabel>Subscription Plan</FieldLabel>
-          <FieldDescription>
-            Yearly and lifetime plans offer significant savings.
-          </FieldDescription>
-          <RadioGroup defaultValue="monthly">
-            <Field orientation="horizontal">
-              <RadioGroupItem value="monthly" id="plan-monthly" />
-              <FieldLabel htmlFor="plan-monthly" className="font-normal">
-                Monthly ($9.99/month)
-              </FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem value="yearly" id="plan-yearly" />
-              <FieldLabel htmlFor="plan-yearly" className="font-normal">
-                Yearly ($99.99/year)
-              </FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem value="lifetime" id="plan-lifetime" />
-              <FieldLabel htmlFor="plan-lifetime" className="font-normal">
-                Lifetime ($299.99)
-              </FieldLabel>
-            </Field>
-          </RadioGroup>
-        </FieldSet>
-      </div>
-    )
-  },
-}
-
-export const Responsive: Story = {
-  name: "Responsive",
+export const ResponsiveOrientation: Story = {
   tags: ["!dev"],
   render: function FieldResponsive() {
     return (
@@ -459,7 +555,7 @@ export const Responsive: Story = {
                   id="message"
                   placeholder="Hello, world!"
                   required
-                  className="min-h-[100px] resize-none sm:min-w-[300px]"
+                  className="min-h-24 resize-none sm:min-w-72"
                 />
               </Field>
               <FieldSeparator />
@@ -472,114 +568,6 @@ export const Responsive: Story = {
             </FieldGroup>
           </FieldSet>
         </form>
-      </div>
-    )
-  },
-}
-
-export const SelectStory: Story = {
-  name: "Select",
-  tags: ["!dev"],
-  render: function FieldSelect() {
-    return (
-      <div className="w-full max-w-md">
-        <Field>
-          <FieldLabel>Department</FieldLabel>
-          <Select>
-            <SelectTrigger>
-              <SelectValue placeholder="Choose department" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="engineering">Engineering</SelectItem>
-              <SelectItem value="design">Design</SelectItem>
-              <SelectItem value="marketing">Marketing</SelectItem>
-              <SelectItem value="sales">Sales</SelectItem>
-              <SelectItem value="support">Customer Support</SelectItem>
-              <SelectItem value="hr">Human Resources</SelectItem>
-              <SelectItem value="finance">Finance</SelectItem>
-              <SelectItem value="operations">Operations</SelectItem>
-            </SelectContent>
-          </Select>
-          <FieldDescription>
-            Select your department or area of work.
-          </FieldDescription>
-        </Field>
-      </div>
-    )
-  },
-}
-
-export const SliderStory: Story = {
-  name: "Slider",
-  tags: ["!dev"],
-  render: function FieldSlider() {
-    const [value, setValue] = useState([200, 800])
-    return (
-      <div className="w-full max-w-md">
-        <Field>
-          <FieldTitle>Price Range</FieldTitle>
-          <FieldDescription>
-            Set your budget range ($
-            <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
-            <span className="font-medium tabular-nums">{value[1]}</span>).
-          </FieldDescription>
-          <Slider
-            value={value}
-            onValueChange={setValue}
-            max={1000}
-            min={0}
-            step={10}
-            className="mt-2 w-full"
-            aria-label="Price Range"
-          />
-        </Field>
-      </div>
-    )
-  },
-}
-
-export const SwitchStory: Story = {
-  name: "Switch",
-  tags: ["!dev"],
-  render: function FieldSwitch() {
-    return (
-      <div className="w-full max-w-md">
-        <Field orientation="horizontal">
-          <FieldContent>
-            <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
-            <FieldDescription>
-              Enable multi-factor authentication. If you do not have a two-factor
-              device, you can use a one-time code sent to your email.
-            </FieldDescription>
-          </FieldContent>
-          <Switch id="2fa" />
-        </Field>
-      </div>
-    )
-  },
-}
-
-export const TextareaStory: Story = {
-  name: "Textarea",
-  tags: ["!dev"],
-  render: function FieldTextarea() {
-    return (
-      <div className="w-full max-w-md">
-        <FieldSet>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
-              <Textarea
-                id="feedback"
-                placeholder="Your feedback helps us improve..."
-                rows={4}
-              />
-              <FieldDescription>
-                Share your thoughts about our service.
-              </FieldDescription>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
       </div>
     )
   },

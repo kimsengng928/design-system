@@ -17,8 +17,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const OneItemPerSlide: Story = {
   tags: ["!dev"],
   render: function CarouselDemo() {
     return (
@@ -43,8 +42,94 @@ export const Example: Story = {
   },
 }
 
-export const Api: Story = {
-  name: "Api",
+export const SeveralItemsPerSlide: Story = {
+  tags: ["!dev"],
+  render: function CarouselSize() {
+    return (
+      <Carousel
+        opts={{
+          align: "start",
+        }}
+        className="w-full max-w-sm"
+      >
+        <CarouselContent>
+          {Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex aspect-square items-center justify-center p-6">
+                    <span className="text-3xl font-semibold">{index + 1}</span>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    )
+  },
+}
+
+export const CustomSpacing: Story = {
+  tags: ["!dev"],
+  render: function CarouselSpacing() {
+    return (
+      <Carousel className="w-full max-w-sm">
+        <CarouselContent className="-ml-1">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className="pl-1 md:basis-1/2 lg:basis-1/3">
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex aspect-square items-center justify-center p-6">
+                    <span className="text-2xl font-semibold">{index + 1}</span>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    )
+  },
+}
+
+export const Vertical: Story = {
+  tags: ["!dev"],
+  render: function CarouselOrientation() {
+    return (
+      <Carousel
+        opts={{
+          align: "start",
+        }}
+        orientation="vertical"
+        className="w-full max-w-xs"
+      >
+        <CarouselContent className="-mt-1 h-48">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className="pt-1 md:basis-1/2">
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex items-center justify-center p-6">
+                    <span className="text-3xl font-semibold">{index + 1}</span>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    )
+  },
+}
+
+export const WithApiSlideCounter: Story = {
+  name: "With API (slide counter)",
   tags: ["!dev"],
   render: function CarouselDApiDemo() {
     const [api, setApi] = React.useState<CarouselApi>()
@@ -89,40 +174,7 @@ export const Api: Story = {
   },
 }
 
-export const Orientation: Story = {
-  name: "Orientation",
-  tags: ["!dev"],
-  render: function CarouselOrientation() {
-    return (
-      <Carousel
-        opts={{
-          align: "start",
-        }}
-        orientation="vertical"
-        className="w-full max-w-xs"
-      >
-        <CarouselContent className="-mt-1 h-[200px]">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="pt-1 md:basis-1/2">
-              <div className="p-1">
-                <Card>
-                  <CardContent className="flex items-center justify-center p-6">
-                    <span className="text-3xl font-semibold">{index + 1}</span>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    )
-  },
-}
-
-export const Plugin: Story = {
-  name: "Plugin",
+export const AutoplayPlugin: Story = {
   tags: ["!dev"],
   render: function CarouselPlugin() {
     const plugin = React.useRef(
@@ -143,63 +195,6 @@ export const Plugin: Story = {
                 <Card>
                   <CardContent className="flex aspect-square items-center justify-center p-6">
                     <span className="text-4xl font-semibold">{index + 1}</span>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    )
-  },
-}
-
-export const Size: Story = {
-  name: "Size",
-  tags: ["!dev"],
-  render: function CarouselSize() {
-    return (
-      <Carousel
-        opts={{
-          align: "start",
-        }}
-        className="w-full max-w-sm"
-      >
-        <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-              <div className="p-1">
-                <Card>
-                  <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-3xl font-semibold">{index + 1}</span>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    )
-  },
-}
-
-export const Spacing: Story = {
-  name: "Spacing",
-  tags: ["!dev"],
-  render: function CarouselSpacing() {
-    return (
-      <Carousel className="w-full max-w-sm">
-        <CarouselContent className="-ml-1">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="pl-1 md:basis-1/2 lg:basis-1/3">
-              <div className="p-1">
-                <Card>
-                  <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-2xl font-semibold">{index + 1}</span>
                   </CardContent>
                 </Card>
               </div>

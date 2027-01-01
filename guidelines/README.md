@@ -30,7 +30,7 @@ One file per component: what it is, how to import and use it, when to use it and
 | [Dropdown Menu](components/dropdown-menu.mdx) | Menu that opens from a button. |
 | [Empty](components/empty.mdx) | Empty state with icon, title, description and actions. |
 | [Field](components/field.mdx) | Form field layout: label, control, description and error message. |
-| [Form](components/form.mdx) | React Hook Form wrapper that connects labels, controls and validation messages. |
+| [Form](components/form.mdx) | Forms with validation: Field with React Hook Form's Controller and zod. |
 | [Hover Card](components/hover-card.mdx) | Preview card shown on hover over a link. |
 | [Input Group](components/input-group.mdx) | Input with attached icons, text or buttons. |
 | [Input Otp](components/input-otp.mdx) | One-time passcode input split into boxes. |

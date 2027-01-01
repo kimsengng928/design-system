@@ -17,8 +17,7 @@ export default meta
 // These stories use render functions only, so args are not typed.
 type Story = StoryObj
 
-export const Example: Story = {
-  name: "Example",
+export const SixDigitsWithSeparator: Story = {
   tags: ["!dev"],
   render: function InputOTPDemo() {
     return (
@@ -40,7 +39,6 @@ export const Example: Story = {
 }
 
 export const Controlled: Story = {
-  name: "Controlled",
   tags: ["!dev"],
   render: function InputOTPControlled() {
     const [value, setValue] = React.useState("")
@@ -73,8 +71,7 @@ export const Controlled: Story = {
   },
 }
 
-export const Pattern: Story = {
-  name: "Pattern",
+export const DigitsAndLettersPattern: Story = {
   tags: ["!dev"],
   render: function InputOTPPattern() {
     return (
@@ -92,8 +89,7 @@ export const Pattern: Story = {
   },
 }
 
-export const Separator: Story = {
-  name: "Separator",
+export const GroupsWithSeparators: Story = {
   tags: ["!dev"],
   render: function InputOTPWithSeparator() {
     return (

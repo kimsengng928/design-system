@@ -14,8 +14,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const States: Story = {
   tags: ["!dev"],
   render: function CheckboxDemo() {
     return (
@@ -37,11 +36,10 @@ export const Example: Story = {
           <Checkbox id="toggle" disabled />
           <Label htmlFor="toggle">Enable notifications</Label>
         </div>
-        <Label className="flex items-start gap-3 rounded-lg border p-3 hover:bg-accent/50 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950">
+        <Label className="flex items-start gap-3 rounded-lg border p-3 hover:bg-accent/50 has-[[aria-checked=true]]:border-primary has-[[aria-checked=true]]:bg-accent">
           <Checkbox
             id="toggle-2"
             defaultChecked
-            className="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:data-[state=checked]:border-blue-700 dark:data-[state=checked]:bg-blue-700"
           />
           <div className="grid gap-1.5 font-normal">
             <p className="text-sm leading-none font-medium">
@@ -57,26 +55,7 @@ export const Example: Story = {
   },
 }
 
-export const Disabled: Story = {
-  name: "Disabled",
-  tags: ["!dev"],
-  render: function CheckboxDisabled() {
-    return (
-      <div className="flex items-center space-x-2">
-        <Checkbox id="terms2" disabled />
-        <label
-          htmlFor="terms2"
-          className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-        >
-          Accept terms and conditions
-        </label>
-      </div>
-    )
-  },
-}
-
-export const WithText: Story = {
-  name: "With Text",
+export const WithDescription: Story = {
   tags: ["!dev"],
   render: function CheckboxWithText() {
     return (
@@ -93,6 +72,23 @@ export const WithText: Story = {
             You agree to our Terms of Service and Privacy Policy.
           </p>
         </div>
+      </div>
+    )
+  },
+}
+
+export const DisabledWithLabel: Story = {
+  tags: ["!dev"],
+  render: function CheckboxDisabled() {
+    return (
+      <div className="flex items-center space-x-2">
+        <Checkbox id="terms2" disabled />
+        <label
+          htmlFor="terms2"
+          className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        >
+          Accept terms and conditions
+        </label>
       </div>
     )
   },

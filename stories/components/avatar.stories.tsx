@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ImageFallbackAndGroup: Story = {
+  name: "Image, fallback and group",
   tags: ["!dev"],
   render: function AvatarDemo() {
     return (

@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithPreviousNextAndEllipsis: Story = {
+  name: "With previous, next and ellipsis",
   tags: ["!dev"],
   render: function PaginationDemo() {
     return (

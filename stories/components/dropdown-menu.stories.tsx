@@ -28,8 +28,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const AccountMenuWithSubmenu: Story = {
   tags: ["!dev"],
   render: function DropdownMenuDemo() {
     return (
@@ -91,8 +90,7 @@ export const Example: Story = {
   },
 }
 
-export const Checkboxes: Story = {
-  name: "Checkboxes",
+export const WithCheckboxItems: Story = {
   tags: ["!dev"],
   render: function DropdownMenuCheckboxes() {
     const [showStatusBar, setShowStatusBar] = React.useState<Checked>(true)
@@ -132,8 +130,31 @@ export const Checkboxes: Story = {
   },
 }
 
-export const DialogStory: Story = {
-  name: "Dialog",
+export const WithRadioItems: Story = {
+  tags: ["!dev"],
+  render: function DropdownMenuRadioGroupDemo() {
+    const [position, setPosition] = React.useState("bottom")
+
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Open</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
+            <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="right">Right</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  },
+}
+
+export const OpensDialog: Story = {
   tags: ["!dev"],
   render: function DropdownMenuDialog() {
     const [showNewDialog, setShowNewDialog] = useState(false)
@@ -161,7 +182,7 @@ export const DialogStory: Story = {
           </DropdownMenuContent>
         </DropdownMenu>
         <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Create New File</DialogTitle>
               <DialogDescription>
@@ -184,7 +205,7 @@ export const DialogStory: Story = {
           </DialogContent>
         </Dialog>
         <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Share File</DialogTitle>
               <DialogDescription>
@@ -220,31 +241,6 @@ export const DialogStory: Story = {
           </DialogContent>
         </Dialog>
       </>
-    )
-  },
-}
-
-export const RadioGroup: Story = {
-  name: "Radio Group",
-  tags: ["!dev"],
-  render: function DropdownMenuRadioGroupDemo() {
-    const [position, setPosition] = React.useState("bottom")
-
-    return (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline">Open</Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56">
-          <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-            <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="right">Right</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
     )
   },
 }

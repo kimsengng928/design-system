@@ -65,7 +65,7 @@ function stripExport(text) {
 /**
  * @param {object} file
  * @param {string} file.header  comment placed at the top of the file
- * @param {object} file.meta    { title?, component?, componentImport?, subcomponents?, layout?, description? }
+ * @param {object} file.meta    { title?, component?, componentImport?, subcomponents?, tags?, layout?, description? }
  * @param {{code: string, exportName: string, story: string, name: string, extra?: string}[]} file.examples
  */
 export function buildStoryFile({ header, meta, examples }) {
@@ -183,7 +183,7 @@ export function buildStoryFile({ header, meta, examples }) {
   if (meta.title) out.push(`  title: ${JSON.stringify(meta.title)},`)
   if (meta.component) out.push(`  component: ${meta.component},`)
   if (meta.subcomponents?.length) out.push(`  subcomponents: { ${meta.subcomponents.join(", ")} },`)
-  out.push(`  tags: ["autodocs"],`)
+  if (meta.tags?.length) out.push(`  tags: ${JSON.stringify(meta.tags)},`)
   const params = []
   if (meta.layout) params.push(`layout: ${JSON.stringify(meta.layout)}`)
   if (meta.description) params.push(`docs: { description: { component: ${JSON.stringify(meta.description)} } }`)

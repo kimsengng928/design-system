@@ -7,47 +7,53 @@ import * as FormStories from "../../stories/components/form.stories"
 
 # Form
 
-React Hook Form wrapper that connects labels, controls and validation messages.
+Forms with validation, built from [Field](?path=/docs/components-field--docs) and React Hook Form's `Controller`, with a zod schema. This is how shadcn/ui builds forms now, and it is what the examples below show.
 
 ```tsx
-import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+import { Controller, useForm } from "react-hook-form"
+import * as z from "zod"
 import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 ```
 
 ## Usage
 
 ```tsx
-const schema = z.object({ username: z.string().min(2, "Username must be at least 2 characters.") })
+const formSchema = z.object({
+  title: z.string().min(5, "Bug title must be at least 5 characters."),
+})
 
-function ProfileForm() {
-  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { username: "" } })
+function BugReportForm() {
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { title: "" },
+  })
+
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(console.log)} className="space-y-6">
-        <FormField
+    <form onSubmit={form.handleSubmit(console.log)}>
+      <FieldGroup>
+        <Controller
+          name="title"
           control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Username</FormLabel>
-              <FormControl>
-                <Input placeholder="shadcn" {...field} />
-              </FormControl>
-              <FormDescription>This is your public display name.</FormDescription>
-              <FormMessage />
-            </FormItem>
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Bug title</FieldLabel>
+              <Input {...field} id={field.name} aria-invalid={fieldState.invalid} autoComplete="off" />
+              <FieldDescription>Provide a concise title for your bug report.</FieldDescription>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
           )}
         />
         <Button type="submit">Submit</Button>
-      </form>
-    </Form>
+      </FieldGroup>
+    </form>
   )
 }
 ```
+
+The `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription` and `FormMessage` components in `components/ui/form.tsx` are shadcn/ui's older form API. They still work, but use `Controller` with `Field` for new forms.
 
 ## When to use
 
@@ -65,17 +71,21 @@ function ProfileForm() {
 
 ## Do
 
-- Use it with React Hook Form and a zod schema for validation
-- Use FormField with FormItem, FormLabel, FormControl and FormMessage
+- Use React Hook Form's `Controller` with `Field`, `FieldLabel`, `FieldDescription` and `FieldError`
+- Validate with a zod schema through `zodResolver`
+- Set `data-invalid` on Field and `aria-invalid` on the control from `fieldState.invalid`
 
 ## Don't
 
 - Don't use it for simple forms with no validation: Field on its own is enough
-- Don't show validation messages outside FormMessage
+- Don't start new forms with the older FormField API
+- Don't write your own error text; use FieldError
 
 ## Options
 
-- FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage
+- `Controller` for each field, with `Field` (`orientation` vertical, horizontal or responsive)
+- `FieldSet` and `FieldLegend` to group fields; `FieldGroup` to stack them
+- `useFieldArray` for lists of fields (see the array example)
 
 ## Accessibility and content
 

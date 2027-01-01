@@ -25,7 +25,6 @@ export default meta
 type Story = StoryObj
 
 export const Example: Story = {
-  name: "Example",
   tags: ["!dev"],
   render: function DatePickerDemo() {
     const [date, setDate] = React.useState<Date>()
@@ -36,7 +35,7 @@ export const Example: Story = {
           <Button
             variant={"outline"}
             className={cn(
-              "w-[240px] justify-start text-left font-normal",
+              "w-60 justify-start text-left font-normal",
               !date && "text-muted-foreground"
             )}
           >
@@ -58,7 +57,6 @@ export const Example: Story = {
 }
 
 export const WithPresets: Story = {
-  name: "With Presets",
   tags: ["!dev"],
   render: function DatePickerWithPresets() {
     const [date, setDate] = React.useState<Date>()
@@ -69,7 +67,7 @@ export const WithPresets: Story = {
           <Button
             variant={"outline"}
             className={cn(
-              "w-[240px] justify-start text-left font-normal",
+              "w-60 justify-start text-left font-normal",
               !date && "text-muted-foreground"
             )}
           >
@@ -106,7 +104,6 @@ export const WithPresets: Story = {
 }
 
 export const WithRange: Story = {
-  name: "With Range",
   tags: ["!dev"],
   render: function DatePickerWithRange({
     className,
@@ -124,7 +121,7 @@ export const WithRange: Story = {
               id="date"
               variant={"outline"}
               className={cn(
-                "w-[300px] justify-start text-left font-normal",
+                "w-72 justify-start text-left font-normal",
                 !date && "text-muted-foreground"
               )}
             >

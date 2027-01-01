@@ -14,13 +14,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithShortcutsCheckboxesAndSubmenu: Story = {
+  name: "With shortcuts, checkboxes and submenu",
   tags: ["!dev"],
   render: function ContextMenuDemo() {
     return (
       <ContextMenu>
-        <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+        <ContextMenuTrigger className="flex h-36 w-72 items-center justify-center rounded-md border border-dashed text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent className="w-52">

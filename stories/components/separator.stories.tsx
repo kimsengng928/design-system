@@ -13,8 +13,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const HorizontalAndVertical: Story = {
   tags: ["!dev"],
   render: function SeparatorDemo() {
     return (

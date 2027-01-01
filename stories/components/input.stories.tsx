@@ -15,24 +15,33 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const Email: Story = {
   tags: ["!dev"],
   render: function InputDemo() {
     return <Input type="email" placeholder="Email" />
   },
 }
 
+export const WithLabel: Story = {
+  tags: ["!dev"],
+  render: function InputWithLabel() {
+    return (
+      <div className="grid w-full max-w-sm items-center gap-3">
+        <Label htmlFor="email">Email</Label>
+        <Input type="email" id="email" placeholder="Email" />
+      </div>
+    )
+  },
+}
+
 export const Disabled: Story = {
-  name: "Disabled",
   tags: ["!dev"],
   render: function InputDisabled() {
     return <Input disabled type="email" placeholder="Email" />
   },
 }
 
-export const File: Story = {
-  name: "File",
+export const FileUpload: Story = {
   tags: ["!dev"],
   render: function InputFile() {
     return (
@@ -45,7 +54,6 @@ export const File: Story = {
 }
 
 export const WithButton: Story = {
-  name: "With Button",
   tags: ["!dev"],
   render: function InputWithButton() {
     return (
@@ -59,21 +67,7 @@ export const WithButton: Story = {
   },
 }
 
-export const WithLabel: Story = {
-  name: "With Label",
-  tags: ["!dev"],
-  render: function InputWithLabel() {
-    return (
-      <div className="grid w-full max-w-sm items-center gap-3">
-        <Label htmlFor="email">Email</Label>
-        <Input type="email" id="email" placeholder="Email" />
-      </div>
-    )
-  },
-}
-
-export const WithText: Story = {
-  name: "With Text",
+export const WithHelperText: Story = {
   tags: ["!dev"],
   render: function InputWithText() {
     return (

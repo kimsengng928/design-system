@@ -14,50 +14,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithText: Story = {
   tags: ["!dev"],
-  render: function ToggleDemo() {
+  render: function ToggleWithText() {
     return (
-      <Toggle
-        aria-label="Toggle bookmark"
-        size="sm"
-        variant="outline"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
-      >
-        <BookmarkIcon />
-        Bookmark
-      </Toggle>
-    )
-  },
-}
-
-export const Disabled: Story = {
-  name: "Disabled",
-  tags: ["!dev"],
-  render: function ToggleDisabled() {
-    return (
-      <Toggle aria-label="Toggle italic" disabled>
-        <Underline className="h-4 w-4" />
-      </Toggle>
-    )
-  },
-}
-
-export const Lg: Story = {
-  name: "Lg",
-  tags: ["!dev"],
-  render: function ToggleLg() {
-    return (
-      <Toggle size="lg" aria-label="Toggle italic">
+      <Toggle aria-label="Toggle italic">
         <Italic />
+        Italic
       </Toggle>
     )
   },
 }
 
 export const Outline: Story = {
-  name: "Outline",
   tags: ["!dev"],
   render: function ToggleOutline() {
     return (
@@ -68,8 +37,7 @@ export const Outline: Story = {
   },
 }
 
-export const Sm: Story = {
-  name: "Sm",
+export const Small: Story = {
   tags: ["!dev"],
   render: function ToggleSm() {
     return (
@@ -80,14 +48,40 @@ export const Sm: Story = {
   },
 }
 
-export const WithText: Story = {
-  name: "With Text",
+export const Large: Story = {
   tags: ["!dev"],
-  render: function ToggleWithText() {
+  render: function ToggleLg() {
     return (
-      <Toggle aria-label="Toggle italic">
+      <Toggle size="lg" aria-label="Toggle italic">
         <Italic />
-        Italic
+      </Toggle>
+    )
+  },
+}
+
+export const Disabled: Story = {
+  tags: ["!dev"],
+  render: function ToggleDisabled() {
+    return (
+      <Toggle aria-label="Toggle italic" disabled>
+        <Underline className="h-4 w-4" />
+      </Toggle>
+    )
+  },
+}
+
+export const BookmarkOutline: Story = {
+  tags: ["!dev"],
+  render: function ToggleDemo() {
+    return (
+      <Toggle
+        aria-label="Toggle bookmark"
+        size="sm"
+        variant="outline"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-primary data-[state=on]:*:[svg]:stroke-primary"
+      >
+        <BookmarkIcon />
+        Bookmark
       </Toggle>
     )
   },

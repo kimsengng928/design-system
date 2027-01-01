@@ -14,8 +14,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const StatusOptions: Story = {
   tags: ["!dev"],
   render: function NativeSelectDemo() {
     return (
@@ -30,24 +29,7 @@ export const Example: Story = {
   },
 }
 
-export const Disabled: Story = {
-  name: "Disabled",
-  tags: ["!dev"],
-  render: function NativeSelectDisabled() {
-    return (
-      <NativeSelect disabled>
-        <NativeSelectOption value="">Select priority</NativeSelectOption>
-        <NativeSelectOption value="low">Low</NativeSelectOption>
-        <NativeSelectOption value="medium">Medium</NativeSelectOption>
-        <NativeSelectOption value="high">High</NativeSelectOption>
-        <NativeSelectOption value="critical">Critical</NativeSelectOption>
-      </NativeSelect>
-    )
-  },
-}
-
-export const Groups: Story = {
-  name: "Groups",
+export const WithOptionGroups: Story = {
   tags: ["!dev"],
   render: function NativeSelectGroups() {
     return (
@@ -83,8 +65,22 @@ export const Groups: Story = {
   },
 }
 
+export const Disabled: Story = {
+  tags: ["!dev"],
+  render: function NativeSelectDisabled() {
+    return (
+      <NativeSelect disabled>
+        <NativeSelectOption value="">Select priority</NativeSelectOption>
+        <NativeSelectOption value="low">Low</NativeSelectOption>
+        <NativeSelectOption value="medium">Medium</NativeSelectOption>
+        <NativeSelectOption value="high">High</NativeSelectOption>
+        <NativeSelectOption value="critical">Critical</NativeSelectOption>
+      </NativeSelect>
+    )
+  },
+}
+
 export const Invalid: Story = {
-  name: "Invalid",
   tags: ["!dev"],
   render: function NativeSelectInvalid() {
     return (

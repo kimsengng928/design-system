@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const FileEditViewMenus: Story = {
+  name: "File, Edit and View menus",
   tags: ["!dev"],
   render: function MenubarDemo() {
     return (

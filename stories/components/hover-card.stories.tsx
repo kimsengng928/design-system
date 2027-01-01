@@ -17,8 +17,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ProfilePreview: Story = {
   tags: ["!dev"],
   render: function HoverCardDemo() {
     return (

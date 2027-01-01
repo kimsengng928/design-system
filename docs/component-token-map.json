@@ -461,7 +461,9 @@
           "focus ring"
         ]
       },
-      "radius": [],
+      "radius": [
+        "sm"
+      ],
       "hardcoded": [],
       "builtOn": []
     },
@@ -743,7 +745,7 @@
       ]
     },
     "form": {
-      "description": "React Hook Form wrapper that connects labels, controls and validation messages.",
+      "description": "Forms with validation: Field with React Hook Form's Controller and zod.",
       "tokens": {
         "destructive": [
           "text"
@@ -798,7 +800,8 @@
       },
       "radius": [
         "md",
-        "none"
+        "none",
+        "sm"
       ],
       "hardcoded": [],
       "builtOn": [
@@ -1281,7 +1284,7 @@
         ],
         "sidebar-accent": [
           "background",
-          "css variable"
+          "focus ring"
         ],
         "sidebar-accent-foreground": [
           "text"
@@ -1289,7 +1292,7 @@
         "sidebar-border": [
           "background",
           "border",
-          "css variable"
+          "focus ring"
         ],
         "sidebar-foreground": [
           "text"

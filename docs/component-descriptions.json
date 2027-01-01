@@ -25,7 +25,7 @@
   "dropdown-menu": "Menu that opens from a button.",
   "empty": "Empty state with icon, title, description and actions.",
   "field": "Form field layout: label, control, description and error message.",
-  "form": "React Hook Form wrapper that connects labels, controls and validation messages.",
+  "form": "Forms with validation: Field with React Hook Form's Controller and zod.",
   "hover-card": "Preview card shown on hover over a link.",
   "input-group": "Input with attached icons, text or buttons.",
   "input-otp": "One-time passcode input split into boxes.",

@@ -16,8 +16,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const SingleValue: Story = {
   tags: ["!dev"],
   render: function SliderDemo({ className, ...props }: SliderProps) {
     return (
@@ -25,7 +24,7 @@ export const Example: Story = {
         defaultValue={[50]}
         max={100}
         step={1}
-        className={cn("w-[60%]", className)}
+        className={cn("w-3/5", className)}
         {...props}
       />
     )

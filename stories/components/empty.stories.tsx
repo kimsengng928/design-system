@@ -19,8 +19,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const NoProjectsWithActions: Story = {
   tags: ["!dev"],
   render: function EmptyDemo() {
     return (
@@ -56,109 +55,7 @@ export const Example: Story = {
   },
 }
 
-export const AvatarStory: Story = {
-  name: "Avatar",
-  tags: ["!dev"],
-  render: function EmptyAvatar() {
-    return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia variant="default">
-            <Avatar className="size-12">
-              <AvatarImage
-                src="https://github.com/shadcn.png"
-                className="grayscale"
-              />
-              <AvatarFallback>LR</AvatarFallback>
-            </Avatar>
-          </EmptyMedia>
-          <EmptyTitle>User Offline</EmptyTitle>
-          <EmptyDescription>
-            This user is currently offline. You can leave a message to notify them
-            or try again later.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button size="sm">Leave Message</Button>
-        </EmptyContent>
-      </Empty>
-    )
-  },
-}
-
-export const AvatarGroup: Story = {
-  name: "Avatar Group",
-  tags: ["!dev"],
-  render: function EmptyAvatarGroup() {
-    return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia>
-            <div className="flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale">
-              <Avatar>
-                <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
-              <Avatar>
-                <AvatarImage
-                  src="https://github.com/maxleiter.png"
-                  alt="@maxleiter"
-                />
-                <AvatarFallback>LR</AvatarFallback>
-              </Avatar>
-              <Avatar>
-                <AvatarImage
-                  src="https://github.com/evilrabbit.png"
-                  alt="@evilrabbit"
-                />
-                <AvatarFallback>ER</AvatarFallback>
-              </Avatar>
-            </div>
-          </EmptyMedia>
-          <EmptyTitle>No Team Members</EmptyTitle>
-          <EmptyDescription>
-            Invite your team to collaborate on this project.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button size="sm">
-            <PlusIcon />
-            Invite Members
-          </Button>
-        </EmptyContent>
-      </Empty>
-    )
-  },
-}
-
-export const Background: Story = {
-  name: "Background",
-  tags: ["!dev"],
-  render: function EmptyMuted() {
-    return (
-      <Empty className="h-full bg-gradient-to-b from-muted/50 from-30% to-background">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <BellIcon />
-          </EmptyMedia>
-          <EmptyTitle>No Notifications</EmptyTitle>
-          <EmptyDescription>
-            You&apos;re all caught up. New notifications will appear here.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" size="sm">
-            <RefreshCcwIcon />
-            Refresh
-          </Button>
-        </EmptyContent>
-      </Empty>
-    )
-  },
-}
-
-export const Icon: Story = {
-  name: "Icon",
+export const WithIcon: Story = {
   tags: ["!dev"],
   render: function EmptyIcon() {
     return (
@@ -215,8 +112,129 @@ export const Icon: Story = {
   },
 }
 
-export const InputGroupStory: Story = {
-  name: "Input Group",
+export const Outline: Story = {
+  tags: ["!dev"],
+  render: function EmptyOutline() {
+    return (
+      <Empty className="border border-dashed">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <CloudIcon />
+          </EmptyMedia>
+          <EmptyTitle>Cloud Storage Empty</EmptyTitle>
+          <EmptyDescription>
+            Upload files to your cloud storage to access them anywhere.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" size="sm">
+            Upload Files
+          </Button>
+        </EmptyContent>
+      </Empty>
+    )
+  },
+}
+
+export const MutedBackground: Story = {
+  tags: ["!dev"],
+  render: function EmptyMuted() {
+    return (
+      <Empty className="h-full bg-gradient-to-b from-muted/50 from-30% to-background">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <BellIcon />
+          </EmptyMedia>
+          <EmptyTitle>No Notifications</EmptyTitle>
+          <EmptyDescription>
+            You&apos;re all caught up. New notifications will appear here.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" size="sm">
+            <RefreshCcwIcon />
+            Refresh
+          </Button>
+        </EmptyContent>
+      </Empty>
+    )
+  },
+}
+
+export const WithAvatar: Story = {
+  tags: ["!dev"],
+  render: function EmptyAvatar() {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="default">
+            <Avatar className="size-12">
+              <AvatarImage
+                src="https://github.com/shadcn.png"
+                className="grayscale"
+              />
+              <AvatarFallback>LR</AvatarFallback>
+            </Avatar>
+          </EmptyMedia>
+          <EmptyTitle>User Offline</EmptyTitle>
+          <EmptyDescription>
+            This user is currently offline. You can leave a message to notify them
+            or try again later.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button size="sm">Leave Message</Button>
+        </EmptyContent>
+      </Empty>
+    )
+  },
+}
+
+export const WithAvatarGroup: Story = {
+  tags: ["!dev"],
+  render: function EmptyAvatarGroup() {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia>
+            <div className="flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale">
+              <Avatar>
+                <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarImage
+                  src="https://github.com/maxleiter.png"
+                  alt="@maxleiter"
+                />
+                <AvatarFallback>LR</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarImage
+                  src="https://github.com/evilrabbit.png"
+                  alt="@evilrabbit"
+                />
+                <AvatarFallback>ER</AvatarFallback>
+              </Avatar>
+            </div>
+          </EmptyMedia>
+          <EmptyTitle>No Team Members</EmptyTitle>
+          <EmptyDescription>
+            Invite your team to collaborate on this project.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button size="sm">
+            <PlusIcon />
+            Invite Members
+          </Button>
+        </EmptyContent>
+      </Empty>
+    )
+  },
+}
+
+export const WithSearchInput: Story = {
   tags: ["!dev"],
   render: function EmptyInputGroup() {
     return (
@@ -241,31 +259,6 @@ export const InputGroupStory: Story = {
           <EmptyDescription>
             Need help? <a href="#">Contact support</a>
           </EmptyDescription>
-        </EmptyContent>
-      </Empty>
-    )
-  },
-}
-
-export const Outline: Story = {
-  name: "Outline",
-  tags: ["!dev"],
-  render: function EmptyOutline() {
-    return (
-      <Empty className="border border-dashed">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <CloudIcon />
-          </EmptyMedia>
-          <EmptyTitle>Cloud Storage Empty</EmptyTitle>
-          <EmptyDescription>
-            Upload files to your cloud storage to access them anywhere.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" size="sm">
-            Upload Files
-          </Button>
         </EmptyContent>
       </Empty>
     )

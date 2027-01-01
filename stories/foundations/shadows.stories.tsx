@@ -11,7 +11,6 @@ const box = "h-10 w-24 rounded-md bg-card"
 
 export const Shadow: Story = {
   tags: ["!dev"],
-  name: "Shadow",
   render: () => <TokenTable group="shadow" cls={(k) => `shadow-${k}`} preview={(k) => <div className={`${box} shadow-${k}`} />} />,
 }
 export const Inset: Story = {

@@ -17,8 +17,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ShowMoreList: Story = {
   tags: ["!dev"],
   render: function CollapsibleDemo() {
     const [isOpen, setIsOpen] = React.useState(false)
@@ -27,7 +26,7 @@ export const Example: Story = {
       <Collapsible
         open={isOpen}
         onOpenChange={setIsOpen}
-        className="flex w-[350px] flex-col gap-2"
+        className="flex w-80 flex-col gap-2"
       >
         <div className="flex items-center justify-between gap-4 px-4">
           <h4 className="text-sm font-semibold">

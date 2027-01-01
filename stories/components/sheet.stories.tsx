@@ -21,8 +21,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const EditProfileForm: Story = {
   tags: ["!dev"],
   render: function SheetDemo() {
     return (
@@ -59,8 +58,7 @@ export const Example: Story = {
   },
 }
 
-export const Side: Story = {
-  name: "Side",
+export const AllSides: Story = {
   tags: ["!dev"],
   render: function SheetSide2() {
     return (

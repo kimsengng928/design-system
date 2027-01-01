@@ -19,8 +19,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const AccountAndPasswordForms: Story = {
   tags: ["!dev"],
   render: function TabsDemo() {
     return (

@@ -22,7 +22,6 @@ type Story = StoryObj<typeof meta>
 
 export const Scale: Story = {
   tags: ["!dev"],
-  name: "Scale",
   render: () => (
     <TokenTable group="radius" cls={(k) => `rounded-${k}`} preview={(k) => <div className={`h-12 w-20 border bg-muted rounded-${k}`} />} />
   ),

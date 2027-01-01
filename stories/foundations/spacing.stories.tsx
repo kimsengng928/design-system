@@ -20,7 +20,6 @@ type Story = StoryObj<typeof meta>
 
 export const Scale: Story = {
   tags: ["!dev"],
-  name: "Scale",
   render: () => (
     <div className="grid gap-1">
       <div className="grid grid-cols-[4rem_7rem_5rem_1fr] gap-4 px-2 pb-2 text-xs font-medium text-muted-foreground">

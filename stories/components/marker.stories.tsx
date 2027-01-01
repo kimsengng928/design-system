@@ -243,8 +243,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const ExampleStory: Story = {
-  name: "Example",
+export const AllVariants: Story = {
   tags: ["!dev"],
   render: function MarkerExamples() {
     return (

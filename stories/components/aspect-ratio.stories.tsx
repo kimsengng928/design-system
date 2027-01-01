@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const Image16By9: Story = {
+  name: "Image 16:9",
   tags: ["!dev"],
   render: function AspectRatioDemo() {
     return (
@@ -24,7 +24,7 @@ export const Example: Story = {
           src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80"
           alt="Photo by Drew Beamer"
           fill
-          className="h-full w-full rounded-lg object-cover dark:brightness-[0.2] dark:grayscale"
+          className="h-full w-full rounded-lg object-cover dark:brightness-50 dark:grayscale"
         />
       </AspectRatio>
     )

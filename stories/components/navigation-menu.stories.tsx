@@ -76,8 +76,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const SiteNavigationWithPanels: Story = {
   tags: ["!dev"],
   render: function NavigationMenuDemo() {
     const isMobile = useIsMobile()
@@ -88,7 +87,7 @@ export const Example: Story = {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Home</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+              <ul className="grid gap-2 md:w-sm lg:w-lg lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-3">
                   <NavigationMenuLink asChild>
                     <a
@@ -119,7 +118,7 @@ export const Example: Story = {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Components</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid gap-2 sm:w-[400px] md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+              <ul className="grid gap-2 sm:w-sm md:w-lg md:grid-cols-2 lg:w-xl">
                 {components.map((component) => (
                   <ListItem
                     key={component.title}
@@ -140,7 +139,7 @@ export const Example: Story = {
           <NavigationMenuItem className="hidden md:block">
             <NavigationMenuTrigger>List</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-[300px] gap-4">
+              <ul className="grid w-72 gap-4">
                 <li>
                   <NavigationMenuLink asChild>
                     <Link href="#">
@@ -173,7 +172,7 @@ export const Example: Story = {
           <NavigationMenuItem className="hidden md:block">
             <NavigationMenuTrigger>Simple</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-[200px] gap-4">
+              <ul className="grid w-48 gap-4">
                 <li>
                   <NavigationMenuLink asChild>
                     <Link href="#">Components</Link>
@@ -191,7 +190,7 @@ export const Example: Story = {
           <NavigationMenuItem className="hidden md:block">
             <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-[200px] gap-4">
+              <ul className="grid w-48 gap-4">
                 <li>
                   <NavigationMenuLink asChild>
                     <Link href="#" className="flex-row items-center gap-2">

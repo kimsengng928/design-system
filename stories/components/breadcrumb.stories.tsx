@@ -31,8 +31,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithCollapsedDropdown: Story = {
   tags: ["!dev"],
   render: function BreadcrumbDemo() {
     return (
@@ -73,8 +72,34 @@ export const Example: Story = {
   },
 }
 
-export const Dropdown: Story = {
-  name: "Dropdown",
+export const WithRouterLink: Story = {
+  tags: ["!dev"],
+  render: function BreadcrumbWithCustomSeparator() {
+    return (
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/">Home</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/components">Components</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    )
+  },
+}
+
+export const WithDropdownMenu: Story = {
   tags: ["!dev"],
   render: function BreadcrumbWithDropdown() {
     return (
@@ -113,8 +138,7 @@ export const Dropdown: Story = {
   },
 }
 
-export const Ellipsis: Story = {
-  name: "Ellipsis",
+export const CollapsedWithEllipsis: Story = {
   tags: ["!dev"],
   render: function BreadcrumbCollapsed() {
     return (
@@ -145,10 +169,9 @@ export const Ellipsis: Story = {
   },
 }
 
-export const LinkStory: Story = {
-  name: "Link",
+export const CustomSeparator: Story = {
   tags: ["!dev"],
-  render: function BreadcrumbWithCustomSeparator() {
+  render: function BreadcrumbWithCustomSeparator2() {
     return (
       <Breadcrumb>
         <BreadcrumbList>
@@ -157,13 +180,17 @@ export const LinkStory: Story = {
               <Link href="/">Home</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
+          <BreadcrumbSeparator>
+            <SlashIcon />
+          </BreadcrumbSeparator>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href="/components">Components</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
+          <BreadcrumbSeparator>
+            <SlashIcon />
+          </BreadcrumbSeparator>
           <BreadcrumbItem>
             <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
           </BreadcrumbItem>
@@ -173,8 +200,8 @@ export const LinkStory: Story = {
   },
 }
 
-export const Responsive: Story = {
-  name: "Responsive",
+export const ResponsiveDrawerOnMobile: Story = {
+  name: "Responsive (drawer on mobile)",
   tags: ["!dev"],
   render: function BreadcrumbResponsive() {
     const [open, setOpen] = React.useState(false)
@@ -264,38 +291,6 @@ export const Responsive: Story = {
               )}
             </BreadcrumbItem>
           ))}
-        </BreadcrumbList>
-      </Breadcrumb>
-    )
-  },
-}
-
-export const Separator: Story = {
-  name: "Separator",
-  tags: ["!dev"],
-  render: function BreadcrumbWithCustomSeparator2() {
-    return (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator>
-            <SlashIcon />
-          </BreadcrumbSeparator>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/components">Components</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator>
-            <SlashIcon />
-          </BreadcrumbSeparator>
-          <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-          </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     )

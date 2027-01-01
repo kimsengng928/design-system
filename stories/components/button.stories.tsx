@@ -16,43 +16,28 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
-  tags: ["!dev"],
-  render: function ButtonDemo() {
-    return (
-      <div className="flex flex-wrap items-center gap-2 md:flex-row">
-        <Button variant="outline">Button</Button>
-        <Button variant="outline" size="icon" aria-label="Submit">
-          <ArrowUpIcon />
-        </Button>
-      </div>
-    )
-  },
-}
-
-export const AsChild: Story = {
-  name: "As Child",
-  tags: ["!dev"],
-  render: function ButtonAsChild() {
-    return (
-      <Button asChild>
-        <Link href="/login">Login</Link>
-      </Button>
-    )
-  },
-}
-
 export const Default: Story = {
-  name: "Default",
   tags: ["!dev"],
   render: function ButtonDefault() {
     return <Button>Button</Button>
   },
 }
 
+export const Secondary: Story = {
+  tags: ["!dev"],
+  render: function ButtonSecondary() {
+    return <Button variant="secondary">Secondary</Button>
+  },
+}
+
+export const Outline: Story = {
+  tags: ["!dev"],
+  render: function ButtonOutline() {
+    return <Button variant="outline">Outline</Button>
+  },
+}
+
 export const Destructive: Story = {
-  name: "Destructive",
   tags: ["!dev"],
   render: function ButtonDestructive() {
     return <Button variant="destructive">Destructive</Button>
@@ -60,15 +45,21 @@ export const Destructive: Story = {
 }
 
 export const Ghost: Story = {
-  name: "Ghost",
   tags: ["!dev"],
   render: function ButtonGhost() {
     return <Button variant="ghost">Ghost</Button>
   },
 }
 
-export const Icon: Story = {
-  name: "Icon",
+export const LinkVariant: Story = {
+  name: "Link variant",
+  tags: ["!dev"],
+  render: function ButtonLink() {
+    return <Button variant="link">Link</Button>
+  },
+}
+
+export const IconOnly: Story = {
   tags: ["!dev"],
   render: function ButtonIcon() {
     return (
@@ -79,16 +70,18 @@ export const Icon: Story = {
   },
 }
 
-export const LinkStory: Story = {
-  name: "Link",
+export const WithIcon: Story = {
   tags: ["!dev"],
-  render: function ButtonLink() {
-    return <Button variant="link">Link</Button>
+  render: function ButtonWithIcon() {
+    return (
+      <Button variant="outline" size="sm">
+        <GitBranchIcon /> New Branch
+      </Button>
+    )
   },
 }
 
-export const Loading: Story = {
-  name: "Loading",
+export const LoadingWithSpinner: Story = {
   tags: ["!dev"],
   render: function ButtonLoading() {
     return (
@@ -100,38 +93,7 @@ export const Loading: Story = {
   },
 }
 
-export const Outline: Story = {
-  name: "Outline",
-  tags: ["!dev"],
-  render: function ButtonOutline() {
-    return <Button variant="outline">Outline</Button>
-  },
-}
-
-export const Rounded: Story = {
-  name: "Rounded",
-  tags: ["!dev"],
-  render: function ButtonRounded() {
-    return (
-      <div className="flex flex-col gap-8">
-        <Button variant="outline" size="icon" className="rounded-full">
-          <ArrowUpIcon />
-        </Button>
-      </div>
-    )
-  },
-}
-
-export const Secondary: Story = {
-  name: "Secondary",
-  tags: ["!dev"],
-  render: function ButtonSecondary() {
-    return <Button variant="secondary">Secondary</Button>
-  },
-}
-
-export const Size: Story = {
-  name: "Size",
+export const Sizes: Story = {
   tags: ["!dev"],
   render: function ButtonSize() {
     return (
@@ -163,14 +125,41 @@ export const Size: Story = {
   },
 }
 
-export const WithIcon: Story = {
-  name: "With Icon",
+export const RoundIconOnly: Story = {
   tags: ["!dev"],
-  render: function ButtonWithIcon() {
+  render: function ButtonRounded() {
     return (
-      <Button variant="outline" size="sm">
-        <GitBranchIcon /> New Branch
+      <div className="flex flex-col gap-8">
+        <Button variant="outline" size="icon" className="rounded-full">
+          <ArrowUpIcon />
+        </Button>
+      </div>
+    )
+  },
+}
+
+export const AsChildLink: Story = {
+  name: "As child (link)",
+  tags: ["!dev"],
+  render: function ButtonAsChild() {
+    return (
+      <Button asChild>
+        <Link href="/login">Login</Link>
       </Button>
+    )
+  },
+}
+
+export const OutlineTextAndIcon: Story = {
+  tags: ["!dev"],
+  render: function ButtonDemo() {
+    return (
+      <div className="flex flex-wrap items-center gap-2 md:flex-row">
+        <Button variant="outline">Button</Button>
+        <Button variant="outline" size="icon" aria-label="Submit">
+          <ArrowUpIcon />
+        </Button>
+      </div>
     )
   },
 }

@@ -64,7 +64,6 @@ export const AllIcons: Story = { tags: ["!dev"], name: "All Lucide icons", rende
 
 export const Sizes: Story = {
   tags: ["!dev"],
-  name: "Sizes",
   render: () => {
     const Icon = icons.Bell
     return (

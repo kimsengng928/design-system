@@ -15,8 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithUndoAction: Story = {
   tags: ["!dev"],
   render: function SonnerDemo() {
     return (
@@ -39,7 +38,6 @@ export const Example: Story = {
 }
 
 export const Types: Story = {
-  name: "Types",
   tags: ["!dev"],
   render: function SonnerTypes() {
     return (

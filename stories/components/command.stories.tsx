@@ -16,12 +16,11 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const InlineWithGroups: Story = {
   tags: ["!dev"],
   render: function CommandDemo() {
     return (
-      <Command className="rounded-lg border shadow-md md:min-w-[450px]">
+      <Command className="rounded-lg border shadow-md md:min-w-md">
         <CommandInput placeholder="Type a command or search..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
@@ -63,8 +62,7 @@ export const Example: Story = {
   },
 }
 
-export const Dialog: Story = {
-  name: "Dialog",
+export const CommandPaletteDialog: Story = {
   tags: ["!dev"],
   render: function CommandDialogDemo() {
     const [open, setOpen] = React.useState(false)
@@ -85,7 +83,7 @@ export const Dialog: Story = {
       <>
         <p className="text-sm text-muted-foreground">
           Press{" "}
-          <kbd className="pointer-events-none inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100 select-none">
+          <kbd className="pointer-events-none inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground opacity-100 select-none">
             <span className="text-xs">⌘</span>J
           </kbd>
         </p>

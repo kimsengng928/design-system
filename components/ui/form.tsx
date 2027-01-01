@@ -16,7 +16,7 @@ import {
 
 import { Label } from "@/components/ui/label"
 
-/** React Hook Form wrapper that connects labels, controls and validation messages. */
+/** shadcn/ui's older form API: the React Hook Form provider. For new forms, use Field with React Hook Form's Controller (see the Form docs page). */
 const Form = FormProvider
 
 type FormFieldContextValue<

@@ -15,8 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const OnButton: Story = {
   tags: ["!dev"],
   render: function TooltipDemo() {
     return (

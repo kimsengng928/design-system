@@ -23,11 +23,9 @@ function Demo({ cls }: { cls: string }) {
 
 export const Duration: Story = {
   tags: ["!dev"],
-  name: "Duration",
   render: () => <TokenTable group="transition-duration" cls={(k) => `duration-${k}`} preview={(k) => <Demo cls={`duration-${k}`} />} />,
 }
 export const Easing: Story = {
   tags: ["!dev"],
-  name: "Easing",
   render: () => <TokenTable group="ease" cls={(k) => `ease-${k}`} preview={(k) => <Demo cls={`duration-700 ease-${k}`} />} />,
 }

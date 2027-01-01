@@ -215,7 +215,7 @@ const mdx = [
   "",
   "- **Primitive tokens** hold raw values: colour ramps (`neutral-500`) and Tailwind's default scales (spacing, radius, type, shadows and more).",
   "- **Semantic tokens** give colours a role (`primary`, `muted-foreground`, `destructive`). Each one points to a primitive, and dark mode points it to a different one. Components only use semantic colours.",
-  "- Dark mode is the `.dark` class on `html`. The same classes work in both modes, so never write `dark:` colour overrides.",
+  "- Dark mode is the `.dark` class on `html`. The same classes work in both modes, so app code doesn't need `dark:` colour overrides.",
   "",
   "## Colour: use semantic tokens only",
   "",

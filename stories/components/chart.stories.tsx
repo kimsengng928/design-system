@@ -17,11 +17,11 @@ const chartData = [
 const chartConfig = {
   desktop: {
     label: "Desktop",
-    color: "#2563eb",
+    color: "var(--chart-1)",
   },
   mobile: {
     label: "Mobile",
-    color: "#60a5fa",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -37,11 +37,11 @@ const chartData2 = [
 const chartConfig2 = {
   desktop: {
     label: "Desktop",
-    color: "#2563eb",
+    color: "var(--chart-1)",
   },
   mobile: {
     label: "Mobile",
-    color: "#60a5fa",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -57,11 +57,11 @@ const chartData3 = [
 const chartConfig3 = {
   desktop: {
     label: "Desktop",
-    color: "#2563eb",
+    color: "var(--chart-1)",
   },
   mobile: {
     label: "Mobile",
-    color: "#60a5fa",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -77,11 +77,11 @@ const chartData4 = [
 const chartConfig4 = {
   desktop: {
     label: "Desktop",
-    color: "#2563eb",
+    color: "var(--chart-1)",
   },
   mobile: {
     label: "Mobile",
-    color: "#60a5fa",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -97,11 +97,11 @@ const chartData5 = [
 const chartConfig5 = {
   desktop: {
     label: "Desktop",
-    color: "#2563eb",
+    color: "var(--chart-1)",
   },
   mobile: {
     label: "Mobile",
-    color: "#60a5fa",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -138,7 +138,7 @@ function TooltipDemo({
   return (
     <div
       className={cn(
-        "grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl transition-all ease-in-out hover:-translate-y-0.5",
+        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl transition-all ease-in-out hover:-translate-y-0.5",
         className
       )}
     >
@@ -212,66 +212,11 @@ export default meta
 // These stories use render functions only, so args are not typed.
 type Story = StoryObj
 
-export const BarDemo: Story = {
-  name: "Bar Demo",
-  tags: ["!dev"],
-  render: function Component() {
-    return (
-      <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-        <BarChart accessibilityLayer data={chartData}>
-          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
-        </BarChart>
-      </ChartContainer>
-    )
-  },
-}
-
-export const BarDemoAxis: Story = {
-  name: "Bar Demo Axis",
-  tags: ["!dev"],
-  render: function Component2() {
-    return (
-      <ChartContainer config={chartConfig2} className="min-h-[200px] w-full">
-        <BarChart accessibilityLayer data={chartData2}>
-          <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="month"
-            tickLine={false}
-            tickMargin={10}
-            axisLine={false}
-            tickFormatter={(value) => value.slice(0, 3)}
-          />
-          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
-        </BarChart>
-      </ChartContainer>
-    )
-  },
-}
-
-export const BarDemoGrid: Story = {
-  name: "Bar Demo Grid",
-  tags: ["!dev"],
-  render: function Component3() {
-    return (
-      <ChartContainer config={chartConfig3} className="min-h-[200px] w-full">
-        <BarChart accessibilityLayer data={chartData3}>
-          <CartesianGrid vertical={false} />
-          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
-        </BarChart>
-      </ChartContainer>
-    )
-  },
-}
-
-export const BarDemoLegend: Story = {
-  name: "Bar Demo Legend",
+export const BarWithLegend: Story = {
   tags: ["!dev"],
   render: function Component4() {
     return (
-      <ChartContainer config={chartConfig4} className="min-h-[200px] w-full">
+      <ChartContainer config={chartConfig4} className="min-h-48 w-full">
         <BarChart accessibilityLayer data={chartData4}>
           <CartesianGrid vertical={false} />
           <XAxis
@@ -291,12 +236,11 @@ export const BarDemoLegend: Story = {
   },
 }
 
-export const BarDemoTooltip: Story = {
-  name: "Bar Demo Tooltip",
+export const BarWithTooltip: Story = {
   tags: ["!dev"],
   render: function Component5() {
     return (
-      <ChartContainer config={chartConfig5} className="min-h-[200px] w-full">
+      <ChartContainer config={chartConfig5} className="min-h-48 w-full">
         <BarChart accessibilityLayer data={chartData5}>
           <CartesianGrid vertical={false} />
           <XAxis
@@ -315,14 +259,65 @@ export const BarDemoTooltip: Story = {
   },
 }
 
-export const TooltipDemoStory: Story = {
-  name: "Tooltip Demo",
+export const BarWithGrid: Story = {
   tags: ["!dev"],
+  render: function Component3() {
+    return (
+      <ChartContainer config={chartConfig3} className="min-h-48 w-full">
+        <BarChart accessibilityLayer data={chartData3}>
+          <CartesianGrid vertical={false} />
+          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        </BarChart>
+      </ChartContainer>
+    )
+  },
+}
+
+export const BarWithXAxis: Story = {
+  name: "Bar with x-axis",
+  tags: ["!dev"],
+  render: function Component2() {
+    return (
+      <ChartContainer config={chartConfig2} className="min-h-48 w-full">
+        <BarChart accessibilityLayer data={chartData2}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            tickMargin={10}
+            axisLine={false}
+            tickFormatter={(value) => value.slice(0, 3)}
+          />
+          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        </BarChart>
+      </ChartContainer>
+    )
+  },
+}
+
+export const BarBasic: Story = {
+  tags: ["!dev"],
+  render: function Component() {
+    return (
+      <ChartContainer config={chartConfig} className="min-h-48 w-full">
+        <BarChart accessibilityLayer data={chartData}>
+          <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+          <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        </BarChart>
+      </ChartContainer>
+    )
+  },
+}
+
+export const TooltipStylesIllustration: Story = {
+  tags: ["!dev", "!manifest"],
   render: function Component6() {
     return (
-      <div className="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
+      <div className="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-36 [&>div]:w-56 [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
         <div>
-          <div className="absolute top-[45px] left-[-35px] z-10 text-sm font-medium">
+          <div className="absolute top-11 -left-9 z-10 text-sm font-medium">
             Label
           </div>
           <svg
@@ -331,7 +326,7 @@ export const TooltipDemoStory: Story = {
             width="50"
             height="12"
             fill="none"
-            className="absolute top-[50px] left-[5px] z-10"
+            className="absolute top-12 left-1 z-10"
           >
             <g clipPath="url(#a)">
               <path
@@ -351,11 +346,11 @@ export const TooltipDemoStory: Story = {
               { name: "Desktop", value: 186, fill: "var(--chart-1)" },
               { name: "Mobile", value: 80, fill: "var(--chart-2)" },
             ]}
-            className="w-[8rem]"
+            className="w-32"
           />
         </div>
         <div className="items-end">
-          <div className="absolute top-[0px] left-[122px] z-10 text-sm font-medium">
+          <div className="absolute top-0 left-32 z-10 text-sm font-medium">
             Name
           </div>
           <svg
@@ -364,7 +359,7 @@ export const TooltipDemoStory: Story = {
             height="42"
             fill="none"
             viewBox="0 0 122 148"
-            className="absolute top-[10px] left-[85px] z-10 -scale-x-100"
+            className="absolute top-2.5 left-20 z-10 -scale-x-100"
           >
             <g clipPath="url(#ab)">
               <path
@@ -386,19 +381,19 @@ export const TooltipDemoStory: Story = {
               { name: "Firefox", value: 1000, fill: "var(--chart-4)" },
             ]}
             indicator="dashed"
-            className="w-[8rem]"
+            className="w-32"
           />
         </div>
         <div className="hidden! md:flex!">
           <TooltipDemo
             label="Page Views"
             payload={[{ name: "Desktop", value: 12486, fill: "var(--chart-3)" }]}
-            className="w-[9rem]"
+            className="w-36"
             indicator="line"
           />
         </div>
         <div className="items-start! justify-start!">
-          <div className="absolute top-[60px] left-[50px] z-10 text-sm font-medium">
+          <div className="absolute top-14 left-12 z-10 text-sm font-medium">
             Indicator
           </div>
           <TooltipDemo
@@ -406,7 +401,7 @@ export const TooltipDemoStory: Story = {
             hideLabel
             payload={[{ name: "Chrome", value: 1286, fill: "var(--chart-1)" }]}
             indicator="dot"
-            className="w-[8rem]"
+            className="w-32"
           />
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -414,7 +409,7 @@ export const TooltipDemoStory: Story = {
             height="34"
             fill="none"
             viewBox="0 0 75 175"
-            className="absolute top-[38px] left-[30px] z-10 rotate-[-40deg]"
+            className="absolute top-9 left-7 z-10 rotate-[-40deg]"
           >
             <g clipPath="url(#abc)">
               <path

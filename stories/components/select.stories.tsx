@@ -15,13 +15,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const GroupedOptions: Story = {
   tags: ["!dev"],
   render: function SelectDemo() {
     return (
       <Select>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-44">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
@@ -39,13 +38,12 @@ export const Example: Story = {
   },
 }
 
-export const Scrollable: Story = {
-  name: "Scrollable",
+export const LongScrollableList: Story = {
   tags: ["!dev"],
   render: function SelectScrollable() {
     return (
       <Select>
-        <SelectTrigger className="w-[280px]">
+        <SelectTrigger className="w-72">
           <SelectValue placeholder="Select a timezone" />
         </SelectTrigger>
         <SelectContent>

@@ -17,8 +17,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const EditProfileForm: Story = {
   tags: ["!dev"],
   render: function DialogDemo() {
     return (
@@ -27,7 +26,7 @@ export const Example: Story = {
           <DialogTrigger asChild>
             <Button variant="outline">Open Dialog</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Edit profile</DialogTitle>
               <DialogDescription>
@@ -58,8 +57,7 @@ export const Example: Story = {
   },
 }
 
-export const CloseButton: Story = {
-  name: "Close Button",
+export const WithFooterCloseButton: Story = {
   tags: ["!dev"],
   render: function DialogCloseButton() {
     return (

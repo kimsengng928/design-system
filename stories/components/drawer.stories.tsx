@@ -81,8 +81,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const GoalAdjuster: Story = {
   tags: ["!dev"],
   render: function DrawerDemo() {
     const [goal, setGoal] = React.useState(350)
@@ -118,7 +117,7 @@ export const Example: Story = {
                   <div className="text-7xl font-bold tracking-tighter">
                     {goal}
                   </div>
-                  <div className="text-[0.70rem] text-muted-foreground uppercase">
+                  <div className="text-xs text-muted-foreground uppercase">
                     Calories/day
                   </div>
                 </div>
@@ -133,7 +132,7 @@ export const Example: Story = {
                   <span className="sr-only">Increase</span>
                 </Button>
               </div>
-              <div className="mt-3 h-[120px]">
+              <div className="mt-3 h-28">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data}>
                     <Bar
@@ -162,8 +161,8 @@ export const Example: Story = {
   },
 }
 
-export const DialogStory: Story = {
-  name: "Dialog",
+export const ResponsiveDialogOnDesktop: Story = {
+  name: "Responsive (dialog on desktop)",
   tags: ["!dev"],
   render: function DrawerDialogDemo() {
     const [open, setOpen] = React.useState(false)
@@ -175,7 +174,7 @@ export const DialogStory: Story = {
           <DialogTrigger asChild>
             <Button variant="outline">Edit Profile</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Edit profile</DialogTitle>
               <DialogDescription>

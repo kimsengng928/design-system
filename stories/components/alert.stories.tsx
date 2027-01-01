@@ -15,8 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const WithIconTitleAndDescription: Story = {
   tags: ["!dev"],
   render: function AlertDemo() {
     return (
@@ -51,8 +50,8 @@ export const Example: Story = {
   },
 }
 
-export const Destructive: Story = {
-  name: "Destructive",
+export const DestructiveError: Story = {
+  name: "Destructive (error)",
   tags: ["!dev"],
   render: function AlertDestructive() {
     return (

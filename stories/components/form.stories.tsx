@@ -227,7 +227,7 @@ const meta = {
   component: Form,
   subcomponents: { FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField },
   parameters: {
-    docs: { description: { component: "React Hook Form wrapper that connects labels, controls and validation messages." } },
+    docs: { description: { component: "Forms with validation: Field with React Hook Form's Controller and zod." } },
   },
 } satisfies Meta
 
@@ -235,26 +235,21 @@ export default meta
 // These stories use render functions only, so args are not typed.
 type Story = StoryObj
 
-export const RhfArray: Story = {
-  name: "Rhf Array",
+export const BugReport: Story = {
   tags: ["!dev"],
-  render: function FormRhfArray() {
-    const form = useForm<z.infer<typeof formSchema>>({
-      resolver: zodResolver(formSchema),
+  render: function BugReportForm() {
+    const form = useForm<z.infer<typeof formSchema4>>({
+      resolver: zodResolver(formSchema4),
       defaultValues: {
-        emails: [{ address: "" }, { address: "" }],
+        title: "",
+        description: "",
       },
     })
 
-    const { fields, append, remove } = useFieldArray({
-      control: form.control,
-      name: "emails",
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema>) {
+    function onSubmit(data: z.infer<typeof formSchema4>) {
       toast("You submitted the following values:", {
         description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
         ),
@@ -270,82 +265,160 @@ export const RhfArray: Story = {
 
     return (
       <Card className="w-full sm:max-w-md">
-        <CardHeader className="border-b">
-          <CardTitle>Contact Emails</CardTitle>
-          <CardDescription>Manage your contact email addresses.</CardDescription>
+        <CardHeader>
+          <CardTitle>Bug Report</CardTitle>
+          <CardDescription>
+            Help us improve by reporting bugs you encounter.
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <form id="form-rhf-array" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldSet className="gap-4">
-              <FieldLegend variant="label">Email Addresses</FieldLegend>
-              <FieldDescription>
-                Add up to 5 email addresses where we can contact you.
-              </FieldDescription>
-              <FieldGroup className="gap-4">
-                {fields.map((field, index) => (
-                  <Controller
-                    key={field.id}
-                    name={`emails.${index}.address`}
-                    control={form.control}
-                    render={({ field: controllerField, fieldState }) => (
-                      <Field
-                        orientation="horizontal"
-                        data-invalid={fieldState.invalid}
-                      >
-                        <FieldContent>
-                          <InputGroup>
-                            <InputGroupInput
-                              {...controllerField}
-                              id={`form-rhf-array-email-${index}`}
-                              aria-invalid={fieldState.invalid}
-                              placeholder="name@example.com"
-                              type="email"
-                              autoComplete="email"
-                            />
-                            {fields.length > 1 && (
-                              <InputGroupAddon align="inline-end">
-                                <InputGroupButton
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  onClick={() => remove(index)}
-                                  aria-label={`Remove email ${index + 1}`}
-                                >
-                                  <XIcon />
-                                </InputGroupButton>
-                              </InputGroupAddon>
-                            )}
-                          </InputGroup>
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]} />
-                          )}
-                        </FieldContent>
-                      </Field>
+          <form id="form-rhf-demo" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="title"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="form-rhf-demo-title">
+                      Bug Title
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="form-rhf-demo-title"
+                      aria-invalid={fieldState.invalid}
+                      placeholder="Login button not working on mobile"
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
                     )}
-                  />
-                ))}
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => append({ address: "" })}
-                  disabled={fields.length >= 5}
-                >
-                  Add Email Address
-                </Button>
-              </FieldGroup>
-              {form.formState.errors.emails?.root && (
-                <FieldError errors={[form.formState.errors.emails.root]} />
-              )}
-            </FieldSet>
+                  </Field>
+                )}
+              />
+              <Controller
+                name="description"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="form-rhf-demo-description">
+                      Description
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupTextarea
+                        {...field}
+                        id="form-rhf-demo-description"
+                        placeholder="I'm having an issue with the login button on mobile."
+                        rows={6}
+                        className="min-h-24 resize-none"
+                        aria-invalid={fieldState.invalid}
+                      />
+                      <InputGroupAddon align="block-end">
+                        <InputGroupText className="tabular-nums">
+                          {field.value.length}/100 characters
+                        </InputGroupText>
+                      </InputGroupAddon>
+                    </InputGroup>
+                    <FieldDescription>
+                      Include steps to reproduce, expected behavior, and what
+                      actually happened.
+                    </FieldDescription>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
           </form>
         </CardContent>
-        <CardFooter className="border-t">
+        <CardFooter>
           <Field orientation="horizontal">
             <Button type="button" variant="outline" onClick={() => form.reset()}>
               Reset
             </Button>
-            <Button type="submit" form="form-rhf-array">
+            <Button type="submit" form="form-rhf-demo">
+              Submit
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const WithInput: Story = {
+  tags: ["!dev"],
+  render: function FormRhfInput() {
+    const form = useForm<z.infer<typeof formSchema5>>({
+      resolver: zodResolver(formSchema5),
+      defaultValues: {
+        username: "",
+      },
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema5>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader>
+          <CardTitle>Profile Settings</CardTitle>
+          <CardDescription>
+            Update your profile information below.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-input" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="username"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="form-rhf-input-username">
+                      Username
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="form-rhf-input-username"
+                      aria-invalid={fieldState.invalid}
+                      placeholder="shadcn"
+                      autoComplete="username"
+                    />
+                    <FieldDescription>
+                      This is your public display name. Must be between 3 and 10
+                      characters. Must only contain letters, numbers, and
+                      underscores.
+                    </FieldDescription>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-input">
               Save
             </Button>
           </Field>
@@ -355,8 +428,188 @@ export const RhfArray: Story = {
   },
 }
 
-export const RhfCheckbox: Story = {
-  name: "Rhf Checkbox",
+export const WithTextarea: Story = {
+  tags: ["!dev"],
+  render: function FormRhfTextarea() {
+    const form = useForm<z.infer<typeof formSchema10>>({
+      resolver: zodResolver(formSchema10),
+      defaultValues: {
+        about: "",
+      },
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema10>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader>
+          <CardTitle>Personalization</CardTitle>
+          <CardDescription>
+            Customize your experience by telling us more about yourself.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-textarea" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="about"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="form-rhf-textarea-about">
+                      More about you
+                    </FieldLabel>
+                    <Textarea
+                      {...field}
+                      id="form-rhf-textarea-about"
+                      aria-invalid={fieldState.invalid}
+                      placeholder="I'm a software engineer..."
+                      className="min-h-28"
+                    />
+                    <FieldDescription>
+                      Tell us more about yourself. This will be used to help us
+                      personalize your experience.
+                    </FieldDescription>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-textarea">
+              Save
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const WithSelect: Story = {
+  tags: ["!dev"],
+  render: function FormRhfSelect() {
+    const form = useForm<z.infer<typeof formSchema8>>({
+      resolver: zodResolver(formSchema8),
+      defaultValues: {
+        language: "",
+      },
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema8>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-lg">
+        <CardHeader>
+          <CardTitle>Language Preferences</CardTitle>
+          <CardDescription>
+            Select your preferred spoken language.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-select" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="language"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field
+                    orientation="responsive"
+                    data-invalid={fieldState.invalid}
+                  >
+                    <FieldContent>
+                      <FieldLabel htmlFor="form-rhf-select-language">
+                        Spoken Language
+                      </FieldLabel>
+                      <FieldDescription>
+                        For best results, select the language you speak.
+                      </FieldDescription>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </FieldContent>
+                    <Select
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <SelectTrigger
+                        id="form-rhf-select-language"
+                        aria-invalid={fieldState.invalid}
+                        className="min-w-28"
+                      >
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent position="item-aligned">
+                        <SelectItem value="auto">Auto</SelectItem>
+                        <SelectSeparator />
+                        {spokenLanguages.map((language) => (
+                          <SelectItem key={language.value} value={language.value}>
+                            {language.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-select">
+              Save
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const WithCheckboxes: Story = {
   tags: ["!dev"],
   render: function FormRhfCheckbox() {
     const form = useForm<z.infer<typeof formSchema2>>({
@@ -370,7 +623,7 @@ export const RhfCheckbox: Story = {
     function onSubmit(data: z.infer<typeof formSchema2>) {
       toast("You submitted the following values:", {
         description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
         ),
@@ -494,8 +747,463 @@ export const RhfCheckbox: Story = {
   },
 }
 
-export const RhfComplex: Story = {
-  name: "Rhf Complex",
+export const WithRadioGroup: Story = {
+  tags: ["!dev"],
+  render: function FormRhfRadioGroup() {
+    const form = useForm<z.infer<typeof formSchema7>>({
+      resolver: zodResolver(formSchema7),
+      defaultValues: {
+        plan: "",
+      },
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema7>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader>
+          <CardTitle>Subscription Plan</CardTitle>
+          <CardDescription>
+            See pricing and features for each plan.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-radiogroup" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="plan"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <FieldSet data-invalid={fieldState.invalid}>
+                    <FieldLegend>Plan</FieldLegend>
+                    <FieldDescription>
+                      You can upgrade or downgrade your plan at any time.
+                    </FieldDescription>
+                    <RadioGroup
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      aria-invalid={fieldState.invalid}
+                    >
+                      {plans.map((plan) => (
+                        <FieldLabel
+                          key={plan.id}
+                          htmlFor={`form-rhf-radiogroup-${plan.id}`}
+                        >
+                          <Field
+                            orientation="horizontal"
+                            data-invalid={fieldState.invalid}
+                          >
+                            <FieldContent>
+                              <FieldTitle>{plan.title}</FieldTitle>
+                              <FieldDescription>
+                                {plan.description}
+                              </FieldDescription>
+                            </FieldContent>
+                            <RadioGroupItem
+                              value={plan.id}
+                              id={`form-rhf-radiogroup-${plan.id}`}
+                              aria-invalid={fieldState.invalid}
+                            />
+                          </Field>
+                        </FieldLabel>
+                      ))}
+                    </RadioGroup>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </FieldSet>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-radiogroup">
+              Save
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const WithSwitch: Story = {
+  tags: ["!dev"],
+  render: function FormRhfSwitch() {
+    const form = useForm<z.infer<typeof formSchema9>>({
+      resolver: zodResolver(formSchema9),
+      defaultValues: {
+        twoFactor: false,
+      },
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema9>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader>
+          <CardTitle>Security Settings</CardTitle>
+          <CardDescription>
+            Manage your account security preferences.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-switch" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="twoFactor"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field
+                    orientation="horizontal"
+                    data-invalid={fieldState.invalid}
+                  >
+                    <FieldContent>
+                      <FieldLabel htmlFor="form-rhf-switch-twoFactor">
+                        Multi-factor authentication
+                      </FieldLabel>
+                      <FieldDescription>
+                        Enable multi-factor authentication to secure your account.
+                      </FieldDescription>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </FieldContent>
+                    <Switch
+                      id="form-rhf-switch-twoFactor"
+                      name={field.name}
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      aria-invalid={fieldState.invalid}
+                    />
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-switch">
+              Save
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const PasswordWithStrengthMeter: Story = {
+  tags: ["!dev"],
+  render: function FormRhfPassword() {
+    const form = useForm<z.infer<typeof formSchema6>>({
+      resolver: zodResolver(formSchema6),
+      defaultValues: {
+        password: "",
+      },
+    })
+
+    const password = useWatch({
+      control: form.control,
+      name: "password",
+    })
+
+    // Calculate password strength.
+    const metRequirements = passwordRequirements.filter((req) =>
+      req.test(password || "")
+    )
+    const strengthPercentage =
+      (metRequirements.length / passwordRequirements.length) * 100
+
+    // Determine strength level and color.
+    const getStrengthColor = () => {
+      if (strengthPercentage === 0) return "bg-muted"
+      if (strengthPercentage <= 40) return "bg-destructive"
+      if (strengthPercentage <= 80) return "bg-muted-foreground"
+      return "bg-primary"
+    }
+
+    const allRequirementsMet =
+      metRequirements.length === passwordRequirements.length
+
+    function onSubmit(data: z.infer<typeof formSchema6>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader className="border-b">
+          <CardTitle>Create Password</CardTitle>
+          <CardDescription>
+            Choose a strong password to secure your account.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-password" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="password"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="form-rhf-password-input">
+                      Password
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupInput
+                        {...field}
+                        id="form-rhf-password-input"
+                        type="password"
+                        placeholder="Enter your password"
+                        aria-invalid={fieldState.invalid}
+                        autoComplete="new-password"
+                      />
+                      <InputGroupAddon align="inline-end">
+                        <CheckIcon
+                          className={
+                            allRequirementsMet
+                              ? "text-foreground"
+                              : "text-muted-foreground"
+                          }
+                        />
+                      </InputGroupAddon>
+                    </InputGroup>
+
+                    {/* Password strength meter. */}
+                    <div className="space-y-2">
+                      <Progress
+                        value={strengthPercentage}
+                        className={getStrengthColor()}
+                      />
+
+                      {/* Requirements list. */}
+                      <div className="space-y-1.5">
+                        {passwordRequirements.map((requirement) => {
+                          const isMet = requirement.test(password || "")
+                          return (
+                            <div
+                              key={requirement.id}
+                              className="flex items-center gap-2 text-sm"
+                            >
+                              <CheckIcon
+                                className={
+                                  isMet
+                                    ? "size-4 text-foreground"
+                                    : "size-4 text-muted-foreground"
+                                }
+                              />
+                              <span
+                                className={
+                                  isMet
+                                    ? "text-foreground"
+                                    : "text-muted-foreground"
+                                }
+                              >
+                                {requirement.label}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </form>
+        </CardContent>
+        <CardFooter className="border-t">
+          <Field>
+            <Button type="submit" form="form-rhf-password">
+              Create Password
+            </Button>
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const ArrayOfFields: Story = {
+  tags: ["!dev"],
+  render: function FormRhfArray() {
+    const form = useForm<z.infer<typeof formSchema>>({
+      resolver: zodResolver(formSchema),
+      defaultValues: {
+        emails: [{ address: "" }, { address: "" }],
+      },
+    })
+
+    const { fields, append, remove } = useFieldArray({
+      control: form.control,
+      name: "emails",
+    })
+
+    function onSubmit(data: z.infer<typeof formSchema>) {
+      toast("You submitted the following values:", {
+        description: (
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+          </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+          content: "flex flex-col gap-2",
+        },
+        style: {
+          "--border-radius": "var(--radius-xl)",
+        } as React.CSSProperties,
+      })
+    }
+
+    return (
+      <Card className="w-full sm:max-w-md">
+        <CardHeader className="border-b">
+          <CardTitle>Contact Emails</CardTitle>
+          <CardDescription>Manage your contact email addresses.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-rhf-array" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldSet className="gap-4">
+              <FieldLegend variant="label">Email Addresses</FieldLegend>
+              <FieldDescription>
+                Add up to 5 email addresses where we can contact you.
+              </FieldDescription>
+              <FieldGroup className="gap-4">
+                {fields.map((field, index) => (
+                  <Controller
+                    key={field.id}
+                    name={`emails.${index}.address`}
+                    control={form.control}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Field
+                        orientation="horizontal"
+                        data-invalid={fieldState.invalid}
+                      >
+                        <FieldContent>
+                          <InputGroup>
+                            <InputGroupInput
+                              {...controllerField}
+                              id={`form-rhf-array-email-${index}`}
+                              aria-invalid={fieldState.invalid}
+                              placeholder="name@example.com"
+                              type="email"
+                              autoComplete="email"
+                            />
+                            {fields.length > 1 && (
+                              <InputGroupAddon align="inline-end">
+                                <InputGroupButton
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon-xs"
+                                  onClick={() => remove(index)}
+                                  aria-label={`Remove email ${index + 1}`}
+                                >
+                                  <XIcon />
+                                </InputGroupButton>
+                              </InputGroupAddon>
+                            )}
+                          </InputGroup>
+                          {fieldState.invalid && (
+                            <FieldError errors={[fieldState.error]} />
+                          )}
+                        </FieldContent>
+                      </Field>
+                    )}
+                  />
+                ))}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => append({ address: "" })}
+                  disabled={fields.length >= 5}
+                >
+                  Add Email Address
+                </Button>
+              </FieldGroup>
+              {form.formState.errors.emails?.root && (
+                <FieldError errors={[form.formState.errors.emails.root]} />
+              )}
+            </FieldSet>
+          </form>
+        </CardContent>
+        <CardFooter className="border-t">
+          <Field orientation="horizontal">
+            <Button type="button" variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" form="form-rhf-array">
+              Save
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  },
+}
+
+export const ComplexForm: Story = {
   tags: ["!dev"],
   render: function FormRhfComplex() {
     const form = useForm<z.infer<typeof formSchema3>>({
@@ -511,7 +1219,7 @@ export const RhfComplex: Story = {
     function onSubmit(data: z.infer<typeof formSchema3>) {
       toast("You submitted the following values:", {
         description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+          <pre className="mt-2 w-80 overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
         ),
@@ -710,724 +1418,6 @@ export const RhfComplex: Story = {
             </Button>
             <Button type="button" variant="outline" onClick={() => form.reset()}>
               Reset
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfDemo: Story = {
-  name: "Rhf Demo",
-  tags: ["!dev"],
-  render: function BugReportForm() {
-    const form = useForm<z.infer<typeof formSchema4>>({
-      resolver: zodResolver(formSchema4),
-      defaultValues: {
-        title: "",
-        description: "",
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema4>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader>
-          <CardTitle>Bug Report</CardTitle>
-          <CardDescription>
-            Help us improve by reporting bugs you encounter.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-demo" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="title"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-demo-title">
-                      Bug Title
-                    </FieldLabel>
-                    <Input
-                      {...field}
-                      id="form-rhf-demo-title"
-                      aria-invalid={fieldState.invalid}
-                      placeholder="Login button not working on mobile"
-                      autoComplete="off"
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-              <Controller
-                name="description"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-demo-description">
-                      Description
-                    </FieldLabel>
-                    <InputGroup>
-                      <InputGroupTextarea
-                        {...field}
-                        id="form-rhf-demo-description"
-                        placeholder="I'm having an issue with the login button on mobile."
-                        rows={6}
-                        className="min-h-24 resize-none"
-                        aria-invalid={fieldState.invalid}
-                      />
-                      <InputGroupAddon align="block-end">
-                        <InputGroupText className="tabular-nums">
-                          {field.value.length}/100 characters
-                        </InputGroupText>
-                      </InputGroupAddon>
-                    </InputGroup>
-                    <FieldDescription>
-                      Include steps to reproduce, expected behavior, and what
-                      actually happened.
-                    </FieldDescription>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-demo">
-              Submit
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfInput: Story = {
-  name: "Rhf Input",
-  tags: ["!dev"],
-  render: function FormRhfInput() {
-    const form = useForm<z.infer<typeof formSchema5>>({
-      resolver: zodResolver(formSchema5),
-      defaultValues: {
-        username: "",
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema5>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader>
-          <CardTitle>Profile Settings</CardTitle>
-          <CardDescription>
-            Update your profile information below.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-input" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="username"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-input-username">
-                      Username
-                    </FieldLabel>
-                    <Input
-                      {...field}
-                      id="form-rhf-input-username"
-                      aria-invalid={fieldState.invalid}
-                      placeholder="shadcn"
-                      autoComplete="username"
-                    />
-                    <FieldDescription>
-                      This is your public display name. Must be between 3 and 10
-                      characters. Must only contain letters, numbers, and
-                      underscores.
-                    </FieldDescription>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-input">
-              Save
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfPassword: Story = {
-  name: "Rhf Password",
-  tags: ["!dev"],
-  render: function FormRhfPassword() {
-    const form = useForm<z.infer<typeof formSchema6>>({
-      resolver: zodResolver(formSchema6),
-      defaultValues: {
-        password: "",
-      },
-    })
-
-    const password = useWatch({
-      control: form.control,
-      name: "password",
-    })
-
-    // Calculate password strength.
-    const metRequirements = passwordRequirements.filter((req) =>
-      req.test(password || "")
-    )
-    const strengthPercentage =
-      (metRequirements.length / passwordRequirements.length) * 100
-
-    // Determine strength level and color.
-    const getStrengthColor = () => {
-      if (strengthPercentage === 0) return "bg-neutral-200"
-      if (strengthPercentage <= 40) return "bg-red-500"
-      if (strengthPercentage <= 80) return "bg-yellow-500"
-      return "bg-green-500"
-    }
-
-    const allRequirementsMet =
-      metRequirements.length === passwordRequirements.length
-
-    function onSubmit(data: z.infer<typeof formSchema6>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader className="border-b">
-          <CardTitle>Create Password</CardTitle>
-          <CardDescription>
-            Choose a strong password to secure your account.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-password" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="password"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-password-input">
-                      Password
-                    </FieldLabel>
-                    <InputGroup>
-                      <InputGroupInput
-                        {...field}
-                        id="form-rhf-password-input"
-                        type="password"
-                        placeholder="Enter your password"
-                        aria-invalid={fieldState.invalid}
-                        autoComplete="new-password"
-                      />
-                      <InputGroupAddon align="inline-end">
-                        <CheckIcon
-                          className={
-                            allRequirementsMet
-                              ? "text-green-500"
-                              : "text-muted-foreground"
-                          }
-                        />
-                      </InputGroupAddon>
-                    </InputGroup>
-
-                    {/* Password strength meter. */}
-                    <div className="space-y-2">
-                      <Progress
-                        value={strengthPercentage}
-                        className={getStrengthColor()}
-                      />
-
-                      {/* Requirements list. */}
-                      <div className="space-y-1.5">
-                        {passwordRequirements.map((requirement) => {
-                          const isMet = requirement.test(password || "")
-                          return (
-                            <div
-                              key={requirement.id}
-                              className="flex items-center gap-2 text-sm"
-                            >
-                              <CheckIcon
-                                className={
-                                  isMet
-                                    ? "size-4 text-green-500"
-                                    : "size-4 text-muted-foreground"
-                                }
-                              />
-                              <span
-                                className={
-                                  isMet
-                                    ? "text-foreground"
-                                    : "text-muted-foreground"
-                                }
-                              >
-                                {requirement.label}
-                              </span>
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter className="border-t">
-          <Field>
-            <Button type="submit" form="form-rhf-password">
-              Create Password
-            </Button>
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfRadiogroup: Story = {
-  name: "Rhf Radiogroup",
-  tags: ["!dev"],
-  render: function FormRhfRadioGroup() {
-    const form = useForm<z.infer<typeof formSchema7>>({
-      resolver: zodResolver(formSchema7),
-      defaultValues: {
-        plan: "",
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema7>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader>
-          <CardTitle>Subscription Plan</CardTitle>
-          <CardDescription>
-            See pricing and features for each plan.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-radiogroup" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="plan"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <FieldSet data-invalid={fieldState.invalid}>
-                    <FieldLegend>Plan</FieldLegend>
-                    <FieldDescription>
-                      You can upgrade or downgrade your plan at any time.
-                    </FieldDescription>
-                    <RadioGroup
-                      name={field.name}
-                      value={field.value}
-                      onValueChange={field.onChange}
-                      aria-invalid={fieldState.invalid}
-                    >
-                      {plans.map((plan) => (
-                        <FieldLabel
-                          key={plan.id}
-                          htmlFor={`form-rhf-radiogroup-${plan.id}`}
-                        >
-                          <Field
-                            orientation="horizontal"
-                            data-invalid={fieldState.invalid}
-                          >
-                            <FieldContent>
-                              <FieldTitle>{plan.title}</FieldTitle>
-                              <FieldDescription>
-                                {plan.description}
-                              </FieldDescription>
-                            </FieldContent>
-                            <RadioGroupItem
-                              value={plan.id}
-                              id={`form-rhf-radiogroup-${plan.id}`}
-                              aria-invalid={fieldState.invalid}
-                            />
-                          </Field>
-                        </FieldLabel>
-                      ))}
-                    </RadioGroup>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </FieldSet>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-radiogroup">
-              Save
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfSelect: Story = {
-  name: "Rhf Select",
-  tags: ["!dev"],
-  render: function FormRhfSelect() {
-    const form = useForm<z.infer<typeof formSchema8>>({
-      resolver: zodResolver(formSchema8),
-      defaultValues: {
-        language: "",
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema8>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-lg">
-        <CardHeader>
-          <CardTitle>Language Preferences</CardTitle>
-          <CardDescription>
-            Select your preferred spoken language.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-select" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="language"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field
-                    orientation="responsive"
-                    data-invalid={fieldState.invalid}
-                  >
-                    <FieldContent>
-                      <FieldLabel htmlFor="form-rhf-select-language">
-                        Spoken Language
-                      </FieldLabel>
-                      <FieldDescription>
-                        For best results, select the language you speak.
-                      </FieldDescription>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </FieldContent>
-                    <Select
-                      name={field.name}
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    >
-                      <SelectTrigger
-                        id="form-rhf-select-language"
-                        aria-invalid={fieldState.invalid}
-                        className="min-w-[120px]"
-                      >
-                        <SelectValue placeholder="Select" />
-                      </SelectTrigger>
-                      <SelectContent position="item-aligned">
-                        <SelectItem value="auto">Auto</SelectItem>
-                        <SelectSeparator />
-                        {spokenLanguages.map((language) => (
-                          <SelectItem key={language.value} value={language.value}>
-                            {language.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-select">
-              Save
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfSwitch: Story = {
-  name: "Rhf Switch",
-  tags: ["!dev"],
-  render: function FormRhfSwitch() {
-    const form = useForm<z.infer<typeof formSchema9>>({
-      resolver: zodResolver(formSchema9),
-      defaultValues: {
-        twoFactor: false,
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema9>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader>
-          <CardTitle>Security Settings</CardTitle>
-          <CardDescription>
-            Manage your account security preferences.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-switch" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="twoFactor"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field
-                    orientation="horizontal"
-                    data-invalid={fieldState.invalid}
-                  >
-                    <FieldContent>
-                      <FieldLabel htmlFor="form-rhf-switch-twoFactor">
-                        Multi-factor authentication
-                      </FieldLabel>
-                      <FieldDescription>
-                        Enable multi-factor authentication to secure your account.
-                      </FieldDescription>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </FieldContent>
-                    <Switch
-                      id="form-rhf-switch-twoFactor"
-                      name={field.name}
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                      aria-invalid={fieldState.invalid}
-                    />
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-switch">
-              Save
-            </Button>
-          </Field>
-        </CardFooter>
-      </Card>
-    )
-  },
-}
-
-export const RhfTextarea: Story = {
-  name: "Rhf Textarea",
-  tags: ["!dev"],
-  render: function FormRhfTextarea() {
-    const form = useForm<z.infer<typeof formSchema10>>({
-      resolver: zodResolver(formSchema10),
-      defaultValues: {
-        about: "",
-      },
-    })
-
-    function onSubmit(data: z.infer<typeof formSchema10>) {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "var(--radius-xl)",
-        } as React.CSSProperties,
-      })
-    }
-
-    return (
-      <Card className="w-full sm:max-w-md">
-        <CardHeader>
-          <CardTitle>Personalization</CardTitle>
-          <CardDescription>
-            Customize your experience by telling us more about yourself.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form id="form-rhf-textarea" onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Controller
-                name="about"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-textarea-about">
-                      More about you
-                    </FieldLabel>
-                    <Textarea
-                      {...field}
-                      id="form-rhf-textarea-about"
-                      aria-invalid={fieldState.invalid}
-                      placeholder="I'm a software engineer..."
-                      className="min-h-[120px]"
-                    />
-                    <FieldDescription>
-                      Tell us more about yourself. This will be used to help us
-                      personalize your experience.
-                    </FieldDescription>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Field orientation="horizontal">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
-              Reset
-            </Button>
-            <Button type="submit" form="form-rhf-textarea">
-              Save
             </Button>
           </Field>
         </CardFooter>

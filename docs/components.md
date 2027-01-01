@@ -36,7 +36,7 @@ How a component inherits tokens: when a component is **built on** another (for e
 | [dropdown-menu](#dropdown-menu) | Menu that opens from a button. | `accent` `accent-foreground` `border` `destructive` `muted-foreground` `popover` `popover-foreground` |  |
 | [empty](#empty) | Empty state with icon, title, description and actions. | `foreground` `muted` `muted-foreground` `primary` |  |
 | [field](#field) | Form field layout: label, control, description and error message. | `background` `destructive` `muted-foreground` `primary` | label, separator |
-| [form](#form) | React Hook Form wrapper that connects labels, controls and validation messages. | `destructive` `muted-foreground` | label |
+| [form](#form) | Forms with validation: Field with React Hook Form's Controller and zod. | `destructive` `muted-foreground` | label |
 | [hover-card](#hover-card) | Preview card shown on hover over a link. | `border` `popover` `popover-foreground` |  |
 | [input-group](#input-group) | Input with attached icons, text or buttons. | `destructive` `input` `muted-foreground` `ring` | button, input, textarea |
 | [input-otp](#input-otp) | One-time passcode input split into boxes. | `destructive` `foreground` `input` `ring` |  |
@@ -357,6 +357,8 @@ Toggle a single option on or off.
 | `primary-foreground` | text |
 | `ring` | border, focus ring |
 
+Corner radius: `rounded-sm`
+
 ### collapsible
 
 Show or hide a single section of content.
@@ -503,7 +505,7 @@ Built on: label, separator
 
 ### form
 
-React Hook Form wrapper that connects labels, controls and validation messages.
+Forms with validation: Field with React Hook Form's Controller and zod.
 
 | Semantic token | Used for |
 |---|---|
@@ -535,7 +537,7 @@ Input with attached icons, text or buttons.
 | `muted-foreground` | text |
 | `ring` | border, focus ring |
 
-Corner radius: `rounded-md`, `rounded-none`
+Corner radius: `rounded-md`, `rounded-none`, `rounded-sm`
 
 Built on: button, input, textarea
 
@@ -798,9 +800,9 @@ App sidebar with groups, menus, collapse and mobile behaviour.
 |---|---|
 | `background` | background |
 | `sidebar` | background |
-| `sidebar-accent` | background, css variable |
+| `sidebar-accent` | background, focus ring |
 | `sidebar-accent-foreground` | text |
-| `sidebar-border` | background, border, css variable |
+| `sidebar-border` | background, border, focus ring |
 | `sidebar-foreground` | text |
 | `sidebar-ring` | focus ring |
 

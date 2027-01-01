@@ -15,17 +15,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const NestedPanels: Story = {
   tags: ["!dev"],
   render: function ResizableDemo() {
     return (
       <ResizablePanelGroup
         orientation="horizontal"
-        className="max-w-md rounded-lg border md:min-w-[450px]"
+        className="max-w-md rounded-lg border md:min-w-md"
       >
         <ResizablePanel defaultSize="50%">
-          <div className="flex h-[200px] items-center justify-center p-6">
+          <div className="flex h-48 items-center justify-center p-6">
             <span className="font-semibold">One</span>
           </div>
         </ResizablePanel>
@@ -50,17 +49,16 @@ export const Example: Story = {
   },
 }
 
-export const DemoWithHandle: Story = {
-  name: "Demo With Handle",
+export const NestedPanelsWithHandle: Story = {
   tags: ["!dev"],
   render: function ResizableDemo2() {
     return (
       <ResizablePanelGroup
         orientation="horizontal"
-        className="max-w-md rounded-lg border md:min-w-[450px]"
+        className="max-w-md rounded-lg border md:min-w-md"
       >
         <ResizablePanel defaultSize="50%">
-          <div className="flex h-[200px] items-center justify-center p-6">
+          <div className="flex h-48 items-center justify-center p-6">
             <span className="font-semibold">One</span>
           </div>
         </ResizablePanel>
@@ -85,21 +83,20 @@ export const DemoWithHandle: Story = {
   },
 }
 
-export const Handle: Story = {
-  name: "Handle",
+export const Vertical: Story = {
   tags: ["!dev"],
-  render: function ResizableHandleDemo() {
+  render: function ResizableDemo3() {
     return (
       <ResizablePanelGroup
-        orientation="horizontal"
-        className="min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]"
+        orientation="vertical"
+        className="min-h-48 max-w-md rounded-lg border md:min-w-md"
       >
         <ResizablePanel defaultSize="25%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Sidebar</span>
+            <span className="font-semibold">Header</span>
           </div>
         </ResizablePanel>
-        <ResizableHandle withHandle />
+        <ResizableHandle />
         <ResizablePanel defaultSize="75%">
           <div className="flex h-full items-center justify-center p-6">
             <span className="font-semibold">Content</span>
@@ -110,21 +107,20 @@ export const Handle: Story = {
   },
 }
 
-export const Vertical: Story = {
-  name: "Vertical",
+export const WithHandle: Story = {
   tags: ["!dev"],
-  render: function ResizableDemo3() {
+  render: function ResizableHandleDemo() {
     return (
       <ResizablePanelGroup
-        orientation="vertical"
-        className="min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]"
+        orientation="horizontal"
+        className="min-h-48 max-w-md rounded-lg border md:min-w-md"
       >
         <ResizablePanel defaultSize="25%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Header</span>
+            <span className="font-semibold">Sidebar</span>
           </div>
         </ResizablePanel>
-        <ResizableHandle />
+        <ResizableHandle withHandle />
         <ResizablePanel defaultSize="75%">
           <div className="flex h-full items-center justify-center p-6">
             <span className="font-semibold">Content</span>

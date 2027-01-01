@@ -39,7 +39,8 @@ const ABOUT = JSON.parse(readFileSync(join(root, "docs", "component-descriptions
 const result = {};
 for (const file of readdirSync(src).filter((f) => f.endsWith(".tsx") && !f.startsWith("_")).sort()) {
   const name = basename(file, ".tsx");
-  const text = readFileSync(join(src, file), "utf8");
+  // Leave out comments (JSDoc mentions token names that the code does not use).
+  const text = readFileSync(join(src, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const used = {};
   const add = (t, role) => (used[t] ??= new Set()).add(role);
   for (const m of text.matchAll(util)) add(m[2], m[1].startsWith("border") ? "border" : ROLE[m[1]] ?? m[1]);

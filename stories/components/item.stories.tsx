@@ -101,8 +101,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const OutlineWithActions: Story = {
   tags: ["!dev"],
   render: function ItemDemo() {
     return (
@@ -138,8 +137,118 @@ export const Example: Story = {
   },
 }
 
-export const AvatarStory: Story = {
-  name: "Avatar",
+export const Variants: Story = {
+  tags: ["!dev"],
+  render: function ItemVariant() {
+    return (
+      <div className="flex flex-col gap-6">
+        <Item>
+          <ItemContent>
+            <ItemTitle>Default Variant</ItemTitle>
+            <ItemDescription>
+              Standard styling with subtle background and borders.
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              Open
+            </Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemContent>
+            <ItemTitle>Outline Variant</ItemTitle>
+            <ItemDescription>
+              Outlined style with clear borders and transparent background.
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              Open
+            </Button>
+          </ItemActions>
+        </Item>
+        <Item variant="muted">
+          <ItemContent>
+            <ItemTitle>Muted Variant</ItemTitle>
+            <ItemDescription>
+              Subdued appearance with muted colors for secondary content.
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              Open
+            </Button>
+          </ItemActions>
+        </Item>
+      </div>
+    )
+  },
+}
+
+export const Sizes: Story = {
+  tags: ["!dev"],
+  render: function ItemSizeDemo() {
+    return (
+      <div className="flex w-full max-w-md flex-col gap-6">
+        <Item variant="outline">
+          <ItemContent>
+            <ItemTitle>Basic Item</ItemTitle>
+            <ItemDescription>
+              A simple item with title and description.
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              Action
+            </Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline" size="sm" asChild>
+          <a href="#">
+            <ItemMedia>
+              <BadgeCheckIcon className="size-5" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Your profile has been verified.</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <ChevronRightIcon className="size-4" />
+            </ItemActions>
+          </a>
+        </Item>
+      </div>
+    )
+  },
+}
+
+export const WithIcon: Story = {
+  tags: ["!dev"],
+  render: function ItemIcon() {
+    return (
+      <div className="flex w-full max-w-lg flex-col gap-6">
+        <Item variant="outline">
+          <ItemMedia variant="icon">
+            <ShieldAlertIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Security Alert</ItemTitle>
+            <ItemDescription>
+              New login detected from unknown device.
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button size="sm" variant="outline">
+              Review
+            </Button>
+          </ItemActions>
+        </Item>
+      </div>
+    )
+  },
+}
+
+export const WithAvatar: Story = {
   tags: ["!dev"],
   render: function ItemAvatar() {
     return (
@@ -206,136 +315,7 @@ export const AvatarStory: Story = {
   },
 }
 
-export const Dropdown: Story = {
-  name: "Dropdown",
-  tags: ["!dev"],
-  render: function ItemDropdown() {
-    return (
-      <div className="flex min-h-64 w-full max-w-md flex-col items-center gap-6">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="w-fit">
-              Select <ChevronDownIcon />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-72 [--radius:0.65rem]" align="end">
-            {people.map((person) => (
-              <DropdownMenuItem key={person.username} className="p-0">
-                <Item size="sm" className="w-full p-2">
-                  <ItemMedia>
-                    <Avatar className="size-8">
-                      <AvatarImage src={person.avatar} className="grayscale" />
-                      <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
-                    <ItemTitle>{person.username}</ItemTitle>
-                    <ItemDescription>{person.email}</ItemDescription>
-                  </ItemContent>
-                </Item>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    )
-  },
-}
-
-export const Group: Story = {
-  name: "Group",
-  tags: ["!dev"],
-  render: function ItemGroupExample() {
-    return (
-      <div className="flex w-full max-w-md flex-col gap-6">
-        <ItemGroup>
-          {people2.map((person, index) => (
-            <React.Fragment key={person.username}>
-              <Item>
-                <ItemMedia>
-                  <Avatar>
-                    <AvatarImage src={person.avatar} className="grayscale" />
-                    <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                </ItemMedia>
-                <ItemContent className="gap-1">
-                  <ItemTitle>{person.username}</ItemTitle>
-                  <ItemDescription>{person.email}</ItemDescription>
-                </ItemContent>
-                <ItemActions>
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <PlusIcon />
-                  </Button>
-                </ItemActions>
-              </Item>
-              {index !== people2.length - 1 && <ItemSeparator />}
-            </React.Fragment>
-          ))}
-        </ItemGroup>
-      </div>
-    )
-  },
-}
-
-export const Header: Story = {
-  name: "Header",
-  tags: ["!dev"],
-  render: function ItemHeaderDemo() {
-    return (
-      <div className="flex w-full max-w-xl flex-col gap-6">
-        <ItemGroup className="grid grid-cols-3 gap-4">
-          {models.map((model) => (
-            <Item key={model.name} variant="outline">
-              <ItemHeader>
-                <Image
-                  src={model.image}
-                  alt={model.name}
-                  width={128}
-                  height={128}
-                  className="aspect-square w-full rounded-sm object-cover"
-                />
-              </ItemHeader>
-              <ItemContent>
-                <ItemTitle>{model.name}</ItemTitle>
-                <ItemDescription>{model.description}</ItemDescription>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
-      </div>
-    )
-  },
-}
-
-export const Icon: Story = {
-  name: "Icon",
-  tags: ["!dev"],
-  render: function ItemIcon() {
-    return (
-      <div className="flex w-full max-w-lg flex-col gap-6">
-        <Item variant="outline">
-          <ItemMedia variant="icon">
-            <ShieldAlertIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Security Alert</ItemTitle>
-            <ItemDescription>
-              New login detected from unknown device.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button size="sm" variant="outline">
-              Review
-            </Button>
-          </ItemActions>
-        </Item>
-      </div>
-    )
-  },
-}
-
-export const ImageStory: Story = {
-  name: "Image",
+export const WithImage: Story = {
   tags: ["!dev"],
   render: function ItemImage() {
     return (
@@ -372,8 +352,71 @@ export const ImageStory: Story = {
   },
 }
 
-export const Link: Story = {
-  name: "Link",
+export const ItemGroupList: Story = {
+  name: "Item group (list)",
+  tags: ["!dev"],
+  render: function ItemGroupExample() {
+    return (
+      <div className="flex w-full max-w-md flex-col gap-6">
+        <ItemGroup>
+          {people2.map((person, index) => (
+            <React.Fragment key={person.username}>
+              <Item>
+                <ItemMedia>
+                  <Avatar>
+                    <AvatarImage src={person.avatar} className="grayscale" />
+                    <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                </ItemMedia>
+                <ItemContent className="gap-1">
+                  <ItemTitle>{person.username}</ItemTitle>
+                  <ItemDescription>{person.email}</ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <Button variant="ghost" size="icon" className="rounded-full">
+                    <PlusIcon />
+                  </Button>
+                </ItemActions>
+              </Item>
+              {index !== people2.length - 1 && <ItemSeparator />}
+            </React.Fragment>
+          ))}
+        </ItemGroup>
+      </div>
+    )
+  },
+}
+
+export const WithHeader: Story = {
+  tags: ["!dev"],
+  render: function ItemHeaderDemo() {
+    return (
+      <div className="flex w-full max-w-xl flex-col gap-6">
+        <ItemGroup className="grid grid-cols-3 gap-4">
+          {models.map((model) => (
+            <Item key={model.name} variant="outline">
+              <ItemHeader>
+                <Image
+                  src={model.image}
+                  alt={model.name}
+                  width={128}
+                  height={128}
+                  className="aspect-square w-full rounded-sm object-cover"
+                />
+              </ItemHeader>
+              <ItemContent>
+                <ItemTitle>{model.name}</ItemTitle>
+                <ItemDescription>{model.description}</ItemDescription>
+              </ItemContent>
+            </Item>
+          ))}
+        </ItemGroup>
+      </div>
+    )
+  },
+}
+
+export const AsLink: Story = {
   tags: ["!dev"],
   render: function ItemLink() {
     return (
@@ -409,88 +452,36 @@ export const Link: Story = {
   },
 }
 
-export const Size: Story = {
-  name: "Size",
+export const InDropdownMenu: Story = {
   tags: ["!dev"],
-  render: function ItemSizeDemo() {
+  render: function ItemDropdown() {
     return (
-      <div className="flex w-full max-w-md flex-col gap-6">
-        <Item variant="outline">
-          <ItemContent>
-            <ItemTitle>Basic Item</ItemTitle>
-            <ItemDescription>
-              A simple item with title and description.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button variant="outline" size="sm">
-              Action
+      <div className="flex min-h-64 w-full max-w-md flex-col items-center gap-6">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" className="w-fit">
+              Select <ChevronDownIcon />
             </Button>
-          </ItemActions>
-        </Item>
-        <Item variant="outline" size="sm" asChild>
-          <a href="#">
-            <ItemMedia>
-              <BadgeCheckIcon className="size-5" />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Your profile has been verified.</ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <ChevronRightIcon className="size-4" />
-            </ItemActions>
-          </a>
-        </Item>
-      </div>
-    )
-  },
-}
-
-export const Variant: Story = {
-  name: "Variant",
-  tags: ["!dev"],
-  render: function ItemVariant() {
-    return (
-      <div className="flex flex-col gap-6">
-        <Item>
-          <ItemContent>
-            <ItemTitle>Default Variant</ItemTitle>
-            <ItemDescription>
-              Standard styling with subtle background and borders.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button variant="outline" size="sm">
-              Open
-            </Button>
-          </ItemActions>
-        </Item>
-        <Item variant="outline">
-          <ItemContent>
-            <ItemTitle>Outline Variant</ItemTitle>
-            <ItemDescription>
-              Outlined style with clear borders and transparent background.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button variant="outline" size="sm">
-              Open
-            </Button>
-          </ItemActions>
-        </Item>
-        <Item variant="muted">
-          <ItemContent>
-            <ItemTitle>Muted Variant</ItemTitle>
-            <ItemDescription>
-              Subdued appearance with muted colors for secondary content.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button variant="outline" size="sm">
-              Open
-            </Button>
-          </ItemActions>
-        </Item>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-72" align="end">
+            {people.map((person) => (
+              <DropdownMenuItem key={person.username} className="p-0">
+                <Item size="sm" className="w-full p-2">
+                  <ItemMedia>
+                    <Avatar className="size-8">
+                      <AvatarImage src={person.avatar} className="grayscale" />
+                      <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </ItemMedia>
+                  <ItemContent className="gap-0.5">
+                    <ItemTitle>{person.username}</ItemTitle>
+                    <ItemDescription>{person.email}</ItemDescription>
+                  </ItemContent>
+                </Item>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     )
   },

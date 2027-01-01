@@ -40,8 +40,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const ToolbarWithMenu: Story = {
   tags: ["!dev"],
   render: function ButtonGroupDemo() {
     const [label, setLabel] = React.useState("personal")
@@ -128,266 +127,22 @@ export const Example: Story = {
   },
 }
 
-export const Dropdown: Story = {
-  name: "Dropdown",
+export const SplitButton: Story = {
   tags: ["!dev"],
-  render: function ButtonGroupDropdown() {
+  render: function ButtonGroupSplit() {
     return (
       <ButtonGroup>
-        <Button variant="outline">Follow</Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="pl-2!">
-              <ChevronDownIcon />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="[--radius:1rem]">
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <VolumeOffIcon />
-                Mute Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CheckIcon />
-                Mark as Read
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <AlertTriangleIcon />
-                Report Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <UserRoundXIcon />
-                Block User
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <ShareIcon />
-                Share Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CopyIcon />
-                Copy Conversation
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem variant="destructive">
-                <TrashIcon />
-                Delete Conversation
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const InputStory: Story = {
-  name: "Input",
-  tags: ["!dev"],
-  render: function ButtonGroupInput() {
-    return (
-      <ButtonGroup>
-        <Input placeholder="Search..." />
-        <Button variant="outline" aria-label="Search">
-          <SearchIcon />
-        </Button>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const InputGroupStory: Story = {
-  name: "Input Group",
-  tags: ["!dev"],
-  render: function ButtonGroupInputGroup() {
-    const [voiceEnabled, setVoiceEnabled] = React.useState(false)
-
-    return (
-      <ButtonGroup className="[--radius:9999rem]">
-        <ButtonGroup>
-          <Button variant="outline" size="icon">
-            <PlusIcon />
-          </Button>
-        </ButtonGroup>
-        <ButtonGroup>
-          <InputGroup>
-            <InputGroupInput
-              placeholder={
-                voiceEnabled ? "Record and send audio..." : "Send a message..."
-              }
-              disabled={voiceEnabled}
-            />
-            <InputGroupAddon align="inline-end">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <InputGroupButton
-                    onClick={() => setVoiceEnabled(!voiceEnabled)}
-                    size="icon-xs"
-                    data-active={voiceEnabled}
-                    className="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
-                    aria-pressed={voiceEnabled}
-                  >
-                    <AudioLinesIcon />
-                  </InputGroupButton>
-                </TooltipTrigger>
-                <TooltipContent>Voice Mode</TooltipContent>
-              </Tooltip>
-            </InputGroupAddon>
-          </InputGroup>
-        </ButtonGroup>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const Nested: Story = {
-  name: "Nested",
-  tags: ["!dev"],
-  render: function ButtonGroupNested() {
-    return (
-      <ButtonGroup>
-        <ButtonGroup>
-          <Button variant="outline" size="sm">
-            1
-          </Button>
-          <Button variant="outline" size="sm">
-            2
-          </Button>
-          <Button variant="outline" size="sm">
-            3
-          </Button>
-          <Button variant="outline" size="sm">
-            4
-          </Button>
-          <Button variant="outline" size="sm">
-            5
-          </Button>
-        </ButtonGroup>
-        <ButtonGroup>
-          <Button variant="outline" size="icon-sm" aria-label="Previous">
-            <ArrowLeftIcon />
-          </Button>
-          <Button variant="outline" size="icon-sm" aria-label="Next">
-            <ArrowRightIcon />
-          </Button>
-        </ButtonGroup>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const Orientation: Story = {
-  name: "Orientation",
-  tags: ["!dev"],
-  render: function ButtonGroupOrientation() {
-    return (
-      <ButtonGroup
-        orientation="vertical"
-        aria-label="Media controls"
-        className="h-fit"
-      >
-        <Button variant="outline" size="icon">
+        <Button variant="secondary">Button</Button>
+        <ButtonGroupSeparator />
+        <Button size="icon" variant="secondary">
           <PlusIcon />
         </Button>
-        <Button variant="outline" size="icon">
-          <MinusIcon />
-        </Button>
       </ButtonGroup>
     )
   },
 }
 
-export const PopoverStory: Story = {
-  name: "Popover",
-  tags: ["!dev"],
-  render: function ButtonGroupPopover() {
-    return (
-      <ButtonGroup>
-        <Button variant="outline">
-          <BotIcon /> Copilot
-        </Button>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="Open Popover">
-              <ChevronDownIcon />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="rounded-xl p-0 text-sm">
-            <div className="px-4 py-3">
-              <div className="text-sm font-medium">Agent Tasks</div>
-            </div>
-            <Separator />
-            <div className="p-4 text-sm *:[p:not(:last-child)]:mb-2">
-              <Textarea
-                placeholder="Describe your task in natural language."
-                className="mb-4 resize-none"
-              />
-              <p className="font-medium">Start a new task with Copilot</p>
-              <p className="text-muted-foreground">
-                Describe your task in natural language. Copilot will work in the
-                background and open a pull request for your review.
-              </p>
-            </div>
-          </PopoverContent>
-        </Popover>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const SelectStory: Story = {
-  name: "Select",
-  tags: ["!dev"],
-  render: function ButtonGroupSelect() {
-    const [currency, setCurrency] = React.useState("$")
-
-    return (
-      <ButtonGroup>
-        <ButtonGroup>
-          <Select value={currency} onValueChange={setCurrency}>
-            <SelectTrigger className="font-mono">{currency}</SelectTrigger>
-            <SelectContent className="min-w-24">
-              {CURRENCIES.map((currency) => (
-                <SelectItem key={currency.value} value={currency.value}>
-                  {currency.value}{" "}
-                  <span className="text-muted-foreground">{currency.label}</span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Input placeholder="10.00" pattern="[0-9]*" />
-        </ButtonGroup>
-        <ButtonGroup>
-          <Button aria-label="Send" size="icon" variant="outline">
-            <ArrowRightIcon />
-          </Button>
-        </ButtonGroup>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const SeparatorStory: Story = {
-  name: "Separator",
-  tags: ["!dev"],
-  render: function ButtonGroupSeparatorDemo() {
-    return (
-      <ButtonGroup>
-        <Button variant="secondary" size="sm">
-          Copy
-        </Button>
-        <ButtonGroupSeparator />
-        <Button variant="secondary" size="sm">
-          Paste
-        </Button>
-      </ButtonGroup>
-    )
-  },
-}
-
-export const Size: Story = {
-  name: "Size",
+export const Sizes: Story = {
   tags: ["!dev"],
   render: function ButtonGroupSize() {
     return (
@@ -433,17 +188,251 @@ export const Size: Story = {
   },
 }
 
-export const Split: Story = {
-  name: "Split",
+export const Vertical: Story = {
   tags: ["!dev"],
-  render: function ButtonGroupSplit() {
+  render: function ButtonGroupOrientation() {
     return (
-      <ButtonGroup>
-        <Button variant="secondary">Button</Button>
-        <ButtonGroupSeparator />
-        <Button size="icon" variant="secondary">
+      <ButtonGroup
+        orientation="vertical"
+        aria-label="Media controls"
+        className="h-fit"
+      >
+        <Button variant="outline" size="icon">
           <PlusIcon />
         </Button>
+        <Button variant="outline" size="icon">
+          <MinusIcon />
+        </Button>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const Nested: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupNested() {
+    return (
+      <ButtonGroup>
+        <ButtonGroup>
+          <Button variant="outline" size="sm">
+            1
+          </Button>
+          <Button variant="outline" size="sm">
+            2
+          </Button>
+          <Button variant="outline" size="sm">
+            3
+          </Button>
+          <Button variant="outline" size="sm">
+            4
+          </Button>
+          <Button variant="outline" size="sm">
+            5
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button variant="outline" size="icon-sm" aria-label="Previous">
+            <ArrowLeftIcon />
+          </Button>
+          <Button variant="outline" size="icon-sm" aria-label="Next">
+            <ArrowRightIcon />
+          </Button>
+        </ButtonGroup>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithSeparator: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupSeparatorDemo() {
+    return (
+      <ButtonGroup>
+        <Button variant="secondary" size="sm">
+          Copy
+        </Button>
+        <ButtonGroupSeparator />
+        <Button variant="secondary" size="sm">
+          Paste
+        </Button>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithDropdownMenu: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupDropdown() {
+    return (
+      <ButtonGroup>
+        <Button variant="outline">Follow</Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="pl-2!">
+              <ChevronDownIcon />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <VolumeOffIcon />
+                Mute Conversation
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CheckIcon />
+                Mark as Read
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <AlertTriangleIcon />
+                Report Conversation
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <UserRoundXIcon />
+                Block User
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <ShareIcon />
+                Share Conversation
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CopyIcon />
+                Copy Conversation
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem variant="destructive">
+                <TrashIcon />
+                Delete Conversation
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithSelect: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupSelect() {
+    const [currency, setCurrency] = React.useState("$")
+
+    return (
+      <ButtonGroup>
+        <ButtonGroup>
+          <Select value={currency} onValueChange={setCurrency}>
+            <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+            <SelectContent className="min-w-24">
+              {CURRENCIES.map((currency) => (
+                <SelectItem key={currency.value} value={currency.value}>
+                  {currency.value}{" "}
+                  <span className="text-muted-foreground">{currency.label}</span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Input placeholder="10.00" pattern="[0-9]*" />
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button aria-label="Send" size="icon" variant="outline">
+            <ArrowRightIcon />
+          </Button>
+        </ButtonGroup>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithInput: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupInput() {
+    return (
+      <ButtonGroup>
+        <Input placeholder="Search..." />
+        <Button variant="outline" aria-label="Search">
+          <SearchIcon />
+        </Button>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithInputGroup: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupInputGroup() {
+    const [voiceEnabled, setVoiceEnabled] = React.useState(false)
+
+    return (
+      <ButtonGroup className="*:data-[slot=button]:rounded-full">
+        <ButtonGroup>
+          <Button variant="outline" size="icon">
+            <PlusIcon />
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <InputGroup>
+            <InputGroupInput
+              placeholder={
+                voiceEnabled ? "Record and send audio..." : "Send a message..."
+              }
+              disabled={voiceEnabled}
+            />
+            <InputGroupAddon align="inline-end">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <InputGroupButton
+                    onClick={() => setVoiceEnabled(!voiceEnabled)}
+                    size="icon-xs"
+                    data-active={voiceEnabled}
+                    className="data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+                    aria-pressed={voiceEnabled}
+                  >
+                    <AudioLinesIcon />
+                  </InputGroupButton>
+                </TooltipTrigger>
+                <TooltipContent>Voice Mode</TooltipContent>
+              </Tooltip>
+            </InputGroupAddon>
+          </InputGroup>
+        </ButtonGroup>
+      </ButtonGroup>
+    )
+  },
+}
+
+export const WithPopover: Story = {
+  tags: ["!dev"],
+  render: function ButtonGroupPopover() {
+    return (
+      <ButtonGroup>
+        <Button variant="outline">
+          <BotIcon /> Copilot
+        </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="outline" size="icon" aria-label="Open Popover">
+              <ChevronDownIcon />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="rounded-xl p-0 text-sm">
+            <div className="px-4 py-3">
+              <div className="text-sm font-medium">Agent Tasks</div>
+            </div>
+            <Separator />
+            <div className="p-4 text-sm *:[p:not(:last-child)]:mb-2">
+              <Textarea
+                placeholder="Describe your task in natural language."
+                className="mb-4 resize-none"
+              />
+              <p className="font-medium">Start a new task with Copilot</p>
+              <p className="text-muted-foreground">
+                Describe your task in natural language. Copilot will work in the
+                background and open a pull request for your review.
+              </p>
+            </div>
+          </PopoverContent>
+        </Popover>
       </ButtonGroup>
     )
   },

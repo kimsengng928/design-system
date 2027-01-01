@@ -19,8 +19,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Example: Story = {
-  name: "Example",
+export const LoginForm: Story = {
   tags: ["!dev"],
   render: function CardDemo() {
     return (
@@ -74,12 +73,11 @@ export const Example: Story = {
   },
 }
 
-export const WithForm: Story = {
-  name: "With Form",
+export const CreateProjectForm: Story = {
   tags: ["!dev"],
   render: function CardWithForm() {
     return (
-      <Card className="w-[350px]">
+      <Card className="w-80">
         <CardHeader>
           <CardTitle>Create project</CardTitle>
           <CardDescription>Deploy your new project in one-click.</CardDescription>
