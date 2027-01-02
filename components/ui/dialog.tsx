@@ -7,30 +7,35 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
 
+/** Modal window over the page. */
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
+/** The element that opens the dialog. Use `asChild` to render your own Button. */
 function DialogTrigger({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
+/** Renders the dialog at the end of the document body. The content part already uses it, so you rarely need it. */
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
+/** Closes the dialog. Use `asChild` to render your own Button. */
 function DialogClose({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/** Dimmed backdrop behind the dialog, using the overlay token. The content part already uses it, so you rarely need it. */
 function DialogOverlay({
   className,
   ...props
@@ -47,12 +52,14 @@ function DialogOverlay({
   )
 }
 
+/** The dialog panel that holds its content. */
 function DialogContent({
   className,
   children,
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** Show the close (X) button. */
   showCloseButton?: boolean
 }) {
   return (
@@ -70,7 +77,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-focus focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <XIcon />
             <span className="sr-only">Close</span>
@@ -81,6 +88,7 @@ function DialogContent({
   )
 }
 
+/** Top section of the dialog, for the title and description. */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -91,12 +99,14 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Bottom section of the dialog, usually for actions. */
 function DialogFooter({
   className,
   showCloseButton = false,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Add a Close button to the footer. */
   showCloseButton?: boolean
 }) {
   return (
@@ -118,6 +128,7 @@ function DialogFooter({
   )
 }
 
+/** Title of the dialog. */
 function DialogTitle({
   className,
   ...props
@@ -131,6 +142,7 @@ function DialogTitle({
   )
 }
 
+/** Supporting text under the dialog title, in muted text. */
 function DialogDescription({
   className,
   ...props

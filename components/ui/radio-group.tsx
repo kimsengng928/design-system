@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { CircleIcon } from "lucide-react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
+/** Choose one option from a set. */
 function RadioGroup({
   className,
   ...props
@@ -18,6 +19,7 @@ function RadioGroup({
   )
 }
 
+/** One option. Pair it with a Label. */
 function RadioGroupItem({
   className,
   ...props

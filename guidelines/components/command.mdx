@@ -1,0 +1,88 @@
+{/* Usage guidance for the Command component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as CommandStories from "../../stories/components/command.stories"
+
+<Meta of={CommandStories} />
+
+# Command
+
+Searchable command menu (command palette).
+
+```tsx
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command"
+```
+
+## Usage
+
+```tsx
+<Command className="max-w-sm rounded-lg border">
+  <CommandInput placeholder="Type a command or search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem>Calendar</CommandItem>
+      <CommandItem>Search Emoji</CommandItem>
+      <CommandItem>Calculator</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem>Profile</CommandItem>
+      <CommandItem>Billing</CommandItem>
+      <CommandItem>Settings</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## When to use
+
+- A searchable list of actions or destinations: a command palette (⌘K) or a searchable menu
+
+## When not to use
+
+- Picking a value for a form field: use [Combobox](?path=/docs/components-combobox--docs)
+- Short menus: use [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+
+## Related
+
+- [Combobox](?path=/docs/components-combobox--docs)
+- [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+- [Dialog](?path=/docs/components-dialog--docs)
+
+## Do
+
+- Use CommandDialog for an app-wide command palette with a keyboard shortcut
+- Group items with CommandGroup and show shortcuts with CommandShortcut
+
+## Don't
+
+- Don't use it to pick a form value: use Combobox
+- Don't use it for short menus: use Dropdown Menu
+
+## Options
+
+- CommandDialog opens it as a modal
+- Group items with CommandGroup and show shortcuts with CommandShortcut
+- CommandEmpty for no results
+
+## Accessibility and content
+
+- Show the keyboard shortcut that opens it
+- Keep item labels short and verb-led
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

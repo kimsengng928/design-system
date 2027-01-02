@@ -1,0 +1,69 @@
+{/* Usage guidance for the Button component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ButtonStories from "../../stories/components/button.stories"
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Triggers an action. Variants: default, destructive, outline, secondary, ghost, link.
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+## Usage
+
+```tsx
+<Button variant="outline">Button</Button>
+```
+
+## When to use
+
+- Triggering an action: submit, save, open a dialog, start a flow
+
+## When not to use
+
+- Navigating to another page: use a link (or [Button](?path=/docs/components-button--docs) asChild with an `<a>`)
+- Switching a setting on or off: use [Switch](?path=/docs/components-switch--docs) or [Toggle](?path=/docs/components-toggle--docs)
+
+## Related
+
+- [Button Group](?path=/docs/components-button-group--docs)
+- [Toggle](?path=/docs/components-toggle--docs)
+- [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+
+## Do
+
+- Use one `variant="default"` button per area for the main action
+- Start labels with a verb ("Save changes")
+- Give icon-only buttons (`size="icon"`) an aria-label
+
+## Don't
+
+- Don't use Button to navigate between pages unless it uses `asChild` with a link
+- Don't create new variants or colours; use the six that exist
+- Don't use a plain `<button>` element
+
+## Options
+
+- `variant="default"` for the main action (one per area)
+- `"secondary"` for other actions
+- `"outline"` for low-emphasis actions next to the main one
+- `"ghost"` for toolbar and icon buttons
+- `"destructive"` for delete or irreversible actions
+- `"link"` for inline text actions
+- `size="xs"`, `"sm"`, `"default"`, `"lg"`, or `"icon"`, `"icon-xs"`, `"icon-sm"`, `"icon-lg"` for icon-only buttons
+
+## Accessibility and content
+
+- Start labels with a verb ("Save changes")
+- Icon-only buttons need an aria-label
+- Use disabled sparingly; explain why an action isn't available
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

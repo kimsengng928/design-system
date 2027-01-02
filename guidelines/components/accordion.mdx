@@ -1,0 +1,76 @@
+{/* Usage guidance for the Accordion component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AccordionStories from "../../stories/components/accordion.stories"
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+Stacked headings that expand to show or hide content.
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+```
+
+## Usage
+
+```tsx
+<Accordion type="single" collapsible defaultValue="item-1">
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Is it accessible?</AccordionTrigger>
+    <AccordionContent>
+      Yes. It adheres to the WAI-ARIA design pattern.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## When to use
+
+- FAQs, settings groups or long pages where people only need one or two sections at a time
+- Progressive disclosure of secondary detail under clear headings
+
+## When not to use
+
+- Content most people need to read: show it openly instead
+- Switching between views of the same data: use [Tabs](?path=/docs/components-tabs--docs)
+- A single show/hide section: use [Collapsible](?path=/docs/components-collapsible--docs)
+
+## Related
+
+- [Collapsible](?path=/docs/components-collapsible--docs)
+- [Tabs](?path=/docs/components-tabs--docs)
+
+## Do
+
+- Write headings that say what is inside, so people can scan them
+- Use `type="single" collapsible` for FAQs where one answer is open at a time
+
+## Don't
+
+- Don't hide content most people need behind a closed item
+- Don't nest an Accordion inside another Accordion
+
+## Options
+
+- `type="single"` opens one item at a time; add collapsible to allow closing it
+- `type="multiple"` lets several items stay open
+- defaultValue sets which items start open
+
+## Accessibility and content
+
+- Write headings as short, scannable labels
+- Triggers are buttons, so they work with keyboard (Enter/Space) and screen readers out of the box
+- Don't put interactive controls inside the trigger
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
+/** Input with attached icons, text or buttons. */
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -57,11 +58,15 @@ const inputGroupAddonVariants = cva(
   }
 )
 
+/** Icon, text or button attached to the start or end of the input. */
 function InputGroupAddon({
   className,
   align = "inline-start",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) & {
+  /** Where the addon sits: at the start or end of the line, or above or below the control. */
+  align?: VariantProps<typeof inputGroupAddonVariants>["align"]
+}) {
   return (
     <div
       role="group"
@@ -97,14 +102,22 @@ const inputGroupButtonVariants = cva(
   }
 )
 
+/** Small button inside an input group, such as copy or clear. */
 function InputGroupButton({
   className,
   type = "button",
   variant = "ghost",
   size = "xs",
   ...props
-}: Omit<React.ComponentProps<typeof Button>, "size"> &
-  VariantProps<typeof inputGroupButtonVariants>) {
+}: (Omit<React.ComponentProps<typeof Button>, "size"> &
+  VariantProps<typeof inputGroupButtonVariants>) & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: React.ComponentProps<typeof Button>["asChild"]
+  /** Visual style. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the button inside the input group. */
+  size?: VariantProps<typeof inputGroupButtonVariants>["size"]
+}) {
   return (
     <Button
       type={type}
@@ -116,6 +129,7 @@ function InputGroupButton({
   )
 }
 
+/** Text inside an input group, such as a unit or prefix. */
 function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -128,6 +142,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/** The text input of an input group. Use it instead of Input inside InputGroup. */
 function InputGroupInput({
   className,
   ...props
@@ -144,6 +159,7 @@ function InputGroupInput({
   )
 }
 
+/** The textarea of an input group. Use it instead of Textarea inside InputGroup. */
 function InputGroupTextarea({
   className,
   ...props

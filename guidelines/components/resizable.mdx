@@ -1,0 +1,67 @@
+{/* Usage guidance for the Resizable component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ResizableStories from "../../stories/components/resizable.stories"
+
+<Meta of={ResizableStories} />
+
+# Resizable
+
+Panels the user can resize by dragging a handle.
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+```
+
+## Usage
+
+```tsx
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel>One</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel>Two</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## When to use
+
+- Panels the user can resize: editors, split views, dashboards
+
+## When not to use
+
+- Fixed layouts that don't need resizing
+
+## Related
+
+- [Sidebar](?path=/docs/components-sidebar--docs)
+- [Scroll Area](?path=/docs/components-scroll-area--docs)
+
+## Do
+
+- Use it for layouts where people need to choose the width of panels, such as editors
+- Give panels a sensible `minSize`
+
+## Don't
+
+- Don't use it for fixed layouts
+- Don't use it for page navigation: use Sidebar
+
+## Options
+
+- ResizablePanelGroup `orientation="horizontal"` or `"vertical"`
+- withHandle shows a visible grip
+- minSize / defaultSize per panel
+
+## Accessibility and content
+
+- Handles can be moved with the keyboard
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

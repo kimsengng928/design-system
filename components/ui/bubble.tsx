@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
+/** Groups consecutive bubbles from the same sender. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -40,15 +41,20 @@ const bubbleVariants = cva(
   }
 )
 
+/** Chat message bubble, with grouping and reactions. */
 function Bubble({
   variant = "default",
   align = "start",
   className,
   ...props
-}: React.ComponentProps<"div"> &
+}: (React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
+    /** Which side the bubble sits on: the sender's or the other person's. */
     align?: "start" | "end"
-  }) {
+  }) & {
+  /** Visual style of the bubble. */
+  variant?: VariantProps<typeof bubbleVariants>["variant"]
+}) {
   return (
     <div
       data-slot="bubble"
@@ -60,11 +66,13 @@ function Bubble({
   )
 }
 
+/** The text or content inside a chat bubble. */
 function BubbleContent({
   asChild = false,
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "div"
@@ -73,7 +81,7 @@ function BubbleContent({
     <Comp
       data-slot="bubble-content"
       className={cn(
-        "w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-2 [button,a]:focus-visible:ring-ring/50",
+        "w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-focus [button,a]:focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -101,13 +109,16 @@ const bubbleReactionsVariants = cva(
   }
 )
 
+/** Emoji reactions attached to a bubble. */
 function BubbleReactions({
   side = "bottom",
   align = "end",
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Which side of the bubble the reactions line up with. */
   align?: "start" | "end"
+  /** Whether the reactions sit above or below the bubble. */
   side?: "top" | "bottom"
 }) {
   return (

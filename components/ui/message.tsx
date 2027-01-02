@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
+/** Groups consecutive messages from the same sender. */
 function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -11,6 +12,7 @@ function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Chat message layout with avatar, header, content and footer. */
 function Message({
   className,
   align = "start",
@@ -29,6 +31,7 @@ function Message({
   )
 }
 
+/** Avatar of the message's sender. */
 function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -42,6 +45,7 @@ function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Body of the message, usually a Bubble. */
 function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -55,6 +59,7 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Area above the message, such as the sender's name. */
 function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -68,6 +73,7 @@ function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Area under the message, such as time or status. */
 function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

@@ -12,7 +12,7 @@ const ref = (v: string) => v.replace(/^\{color\.|\}$/g, "")
 
 const meta = {
   title: "Foundations/Colors",
-  tags: ["autodocs"],
+  tags: ["autodocs", "!manifest"],
   parameters: {
     layout: "padded",
     docs: {
@@ -50,7 +50,7 @@ export const Semantic: Story = {
             <p className="text-xs text-muted-foreground">{t.$description}</p>
           </div>
           <code className="text-xs">{ref(t.$value)}</code>
-          <code className="text-xs">{ref((dark.color as Record<string, Token>)[name].$value)}</code>
+          <code className="text-xs">{ref((dark.color as unknown as Record<string, Token>)[name].$value)}</code>
         </div>
       ))}
     </div>

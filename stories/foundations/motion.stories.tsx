@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "@/components/ui/button"
 import { TokenTable } from "@/stories/lib/token-table"
 
-const meta = { title: "Foundations/Motion", tags: ["autodocs"], parameters: { layout: "padded" } } satisfies Meta
+const meta = { title: "Foundations/Motion", tags: ["autodocs", "!manifest"], parameters: { layout: "padded" } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 
@@ -23,11 +23,9 @@ function Demo({ cls }: { cls: string }) {
 
 export const Duration: Story = {
   tags: ["!dev"],
-  name: "Duration",
   render: () => <TokenTable group="transition-duration" cls={(k) => `duration-${k}`} preview={(k) => <Demo cls={`duration-${k}`} />} />,
 }
 export const Easing: Story = {
   tags: ["!dev"],
-  name: "Easing",
   render: () => <TokenTable group="ease" cls={(k) => `ease-${k}`} preview={(k) => <Demo cls={`duration-700 ease-${k}`} />} />,
 }

@@ -16,6 +16,7 @@ import {
 
 import { Label } from "@/components/ui/label"
 
+/** shadcn/ui's older form API: the React Hook Form provider. For new forms, use Field with React Hook Form's Controller (see the Form docs page). */
 const Form = FormProvider
 
 type FormFieldContextValue<
@@ -29,6 +30,7 @@ const FormFieldContext = React.createContext<FormFieldContextValue>(
   {} as FormFieldContextValue
 )
 
+/** Connects one field to React Hook Form. Render FormItem in its `render` prop. */
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -73,6 +75,7 @@ const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 )
 
+/** Wraps one form field: label, control, description and message. */
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId()
 
@@ -87,6 +90,7 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Label of the form field. Turns red when the field has an error. */
 function FormLabel({
   className,
   ...props
@@ -104,6 +108,7 @@ function FormLabel({
   )
 }
 
+/** Wraps the control and connects it to the label, description and message for screen readers. */
 function FormControl({ ...props }: React.ComponentProps<typeof Slot.Root>) {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
@@ -122,6 +127,7 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot.Root>) {
   )
 }
 
+/** Help text for the form field. */
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField()
 
@@ -135,6 +141,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** Validation message for the form field. */
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
   const body = error ? String(error?.message ?? "") : props.children

@@ -4,12 +4,14 @@ import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
 
+/** Site navigation with dropdown panels. */
 function NavigationMenu({
   className,
   children,
   viewport = true,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  /** Show open content in a shared viewport below the menu. Set to false to show it under each item. */
   viewport?: boolean
 }) {
   return (
@@ -28,6 +30,7 @@ function NavigationMenu({
   )
 }
 
+/** List of top-level navigation items. */
 function NavigationMenuList({
   className,
   ...props
@@ -44,6 +47,7 @@ function NavigationMenuList({
   )
 }
 
+/** One top-level navigation item. */
 function NavigationMenuItem({
   className,
   ...props
@@ -61,6 +65,7 @@ const navigationMenuTriggerStyle = cva(
   "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-[color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-focus focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/50 data-[state=open]:text-accent-foreground data-[state=open]:hover:bg-accent data-[state=open]:focus:bg-accent"
 )
 
+/** The element that opens the navigation menu. Use `asChild` to render your own Button. */
 function NavigationMenuTrigger({
   className,
   children,
@@ -81,6 +86,7 @@ function NavigationMenuTrigger({
   )
 }
 
+/** The navigation menu panel that holds its content. */
 function NavigationMenuContent({
   className,
   ...props
@@ -98,6 +104,7 @@ function NavigationMenuContent({
   )
 }
 
+/** Area where the open item's content is shown. NavigationMenu adds it by default. */
 function NavigationMenuViewport({
   className,
   ...props
@@ -120,6 +127,7 @@ function NavigationMenuViewport({
   )
 }
 
+/** A navigation link. Use `asChild` with your router's link. */
 function NavigationMenuLink({
   className,
   ...props
@@ -136,6 +144,7 @@ function NavigationMenuLink({
   )
 }
 
+/** Arrow that points at the open item. */
 function NavigationMenuIndicator({
   className,
   ...props

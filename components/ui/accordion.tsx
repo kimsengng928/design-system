@@ -5,12 +5,14 @@ import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
+/** Stacked headings that expand to show or hide content. */
 function Accordion({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />
 }
 
+/** One collapsible section of the accordion: an AccordionTrigger and its AccordionContent. Needs a unique `value`. */
 function AccordionItem({
   className,
   ...props
@@ -24,6 +26,7 @@ function AccordionItem({
   )
 }
 
+/** Heading button that opens and closes its section. Write text that says what is inside. */
 function AccordionTrigger({
   className,
   children,
@@ -46,6 +49,7 @@ function AccordionTrigger({
   )
 }
 
+/** The content shown when its section is open. */
 function AccordionContent({
   className,
   children,

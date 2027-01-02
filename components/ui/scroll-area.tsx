@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui"
 
+/** Scroll container with custom scrollbars. */
 function ScrollArea({
   className,
   children,
@@ -27,6 +28,7 @@ function ScrollArea({
   )
 }
 
+/** The scrollbar of a scroll area. Add one with `orientation="horizontal"` for sideways scrolling. */
 function ScrollBar({
   className,
   orientation = "vertical",

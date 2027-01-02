@@ -1,0 +1,60 @@
+{/* Usage guidance for the Progress component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ProgressStories from "../../stories/components/progress.stories"
+
+<Meta of={ProgressStories} />
+
+# Progress
+
+Bar showing completion of a task.
+
+```tsx
+import { Progress } from "@/components/ui/progress"
+```
+
+## Usage
+
+```tsx
+<Progress value={33} />
+```
+
+## When to use
+
+- Showing progress of a task with a known amount: uploads, multi-step setup
+
+## When not to use
+
+- Unknown duration: use [Spinner](?path=/docs/components-spinner--docs)
+- Showing a score or level: use text or [Chart](?path=/docs/components-chart--docs)
+
+## Related
+
+- [Spinner](?path=/docs/components-spinner--docs)
+- [Skeleton](?path=/docs/components-skeleton--docs)
+- [Chart](?path=/docs/components-chart--docs)
+
+## Do
+
+- Use it when you know how far a task has got
+- Give it an aria-label or a visible label that says what is loading
+
+## Don't
+
+- Don't use it when the duration is unknown: use Spinner
+- Don't use it to show a score or level
+
+## Options
+
+- value from 0 to 100
+
+## Accessibility and content
+
+- Pair with a text label of the percentage or step
+- Give it an aria-label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

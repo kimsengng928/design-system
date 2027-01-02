@@ -1,0 +1,55 @@
+{/* Accessibility guidelines for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+Everything built with the Kimseng Design System must meet WCAG 2.2 level AA. The components handle keyboard support, focus and ARIA roles, so most of this comes from using them as intended. Each component's page has its own accessibility notes.
+
+## Names and labels
+
+- Every form control has a visible label: `FieldLabel` in `Field`, or `Label` with `htmlFor`. A placeholder is not a label.
+- Icon-only buttons, toggles and links get an `aria-label` that says what they do, and usually a Tooltip.
+- Decorative icons next to text get `aria-hidden="true"`.
+- Images get an `alt` that describes them, or `alt=""` when they are decorative.
+- Dialogs, sheets and drawers always have a title (`DialogTitle`, `SheetTitle`, `DrawerTitle`), even if it is visually hidden.
+- Standalone `Spinner` and `Progress` get an `aria-label` that says what is loading.
+
+## Keyboard and focus
+
+- Everything that works with a mouse works with a keyboard. Use the components instead of clickable `div`s.
+- Never remove focus styles. Focus rings use `ring-focus` with `ring-ring/50`, as in every component.
+- Keep the DOM order the same as the visual order.
+
+## Colour and contrast
+
+- Text meets 4.5:1 contrast (3:1 for large text and icons). The semantic pairs (`bg-primary text-primary-foreground` and the others) are designed for this; don't mix a surface with another role's foreground.
+- Never use colour as the only signal: add text or an icon to errors, status and selected states.
+- Check both light and dark modes.
+
+## Structure and content
+
+- Use one `h1` per page and heading levels in order. A component title (CardTitle, DialogTitle) takes the level that fits where it is used.
+- Write link and button text that makes sense on its own ("Download invoice", not "Click here").
+- Use `Table` with `TableHeader` for data, never for layout.
+
+## Motion
+
+- Keep animations short, using the duration tokens (`duration-150` to `duration-300`).
+- Respect reduced motion: add `motion-reduce:` variants such as `motion-reduce:animate-none` to custom animation.
+
+## Testing
+
+Storybook checks every story for accessibility problems with axe, including the WCAG 2.2 AA rules. Run `npx storybook tools test run --changed` after a change and fix what it reports.
+
+## Do
+
+- Use the component that matches the job (a `Button` for actions, a link for navigation)
+- Test with the keyboard: Tab, Shift+Tab, Enter, Space, Escape and the arrow keys
+
+## Don't
+
+- Don't add `onClick` to a `div` or `span`
+- Don't use `tabIndex` greater than 0
+- Don't hide information people need inside a Tooltip or Hover Card

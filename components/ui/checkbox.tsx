@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { CheckIcon } from "lucide-react"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
 
+/** Toggle a single option on or off. */
 function Checkbox({
   className,
   ...props

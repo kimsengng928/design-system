@@ -1,0 +1,68 @@
+{/* Usage guidance for the Hover Card component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as HoverCardStories from "../../stories/components/hover-card.stories"
+
+<Meta of={HoverCardStories} />
+
+# Hover Card
+
+Preview card shown on hover over a link.
+
+```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+```
+
+## Usage
+
+```tsx
+<HoverCard>
+  <HoverCardTrigger>Hover</HoverCardTrigger>
+  <HoverCardContent>
+    The React Framework – created and maintained by @vercel.
+  </HoverCardContent>
+</HoverCard>
+```
+
+## When to use
+
+- Previewing content behind a link on hover: a user profile, a page summary
+
+## When not to use
+
+- Information people need (hover isn't available on touch): show it inline
+- Interactive content: use [Popover](?path=/docs/components-popover--docs)
+- Short labels: use [Tooltip](?path=/docs/components-tooltip--docs)
+
+## Related
+
+- [Tooltip](?path=/docs/components-tooltip--docs)
+- [Popover](?path=/docs/components-popover--docs)
+
+## Do
+
+- Use it for an optional preview, such as a profile behind a link
+- Keep the trigger a real link that works without hover
+
+## Don't
+
+- Don't put information people need only in a Hover Card; touch screens can't hover
+- Don't put buttons or forms in it: use Popover
+
+## Options
+
+- openDelay / closeDelay to tune timing
+
+## Accessibility and content
+
+- The trigger must still work as a normal link
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

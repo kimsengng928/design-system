@@ -1,0 +1,60 @@
+{/* Usage guidance for the Slider component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SliderStories from "../../stories/components/slider.stories"
+
+<Meta of={SliderStories} />
+
+# Slider
+
+Choose a value or range by dragging.
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+## Usage
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} />
+```
+
+## When to use
+
+- Choosing a value or range where the exact number matters less than the feel: volume, price range
+
+## When not to use
+
+- Precise values: use [Input](?path=/docs/components-input--docs) with `type="number"`
+- Very large ranges
+
+## Related
+
+- [Input](?path=/docs/components-input--docs)
+- [Progress](?path=/docs/components-progress--docs)
+
+## Do
+
+- Show the current value next to the Slider
+- Use it for approximate values such as volume or price range
+
+## Don't
+
+- Don't use it for precise values: use Input with `type="number"`
+- Don't use it to show progress: use Progress
+
+## Options
+
+- `defaultValue={[50]}` for one thumb, {[20, 80]} for a range
+- min, max, step
+
+## Accessibility and content
+
+- Show the current value as text
+- Thumbs work with arrow keys
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -1,0 +1,80 @@
+{/* Usage guidance for the Popover component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as PopoverStories from "../../stories/components/popover.stories"
+
+<Meta of={PopoverStories} />
+
+# Popover
+
+Floating panel anchored to a trigger.
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+## Usage
+
+```tsx
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Open Popover</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description text here.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## When to use
+
+- Small interactive content anchored to a trigger: a date picker, filters, a quick edit form
+
+## When not to use
+
+- Read-only hints: use [Tooltip](?path=/docs/components-tooltip--docs)
+- Menus of actions: use [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+- Large forms: use [Dialog](?path=/docs/components-dialog--docs) or [Sheet](?path=/docs/components-sheet--docs)
+
+## Related
+
+- [Tooltip](?path=/docs/components-tooltip--docs)
+- [Hover Card](?path=/docs/components-hover-card--docs)
+- [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+- [Dialog](?path=/docs/components-dialog--docs)
+
+## Do
+
+- Use it for small interactive panels, such as a filter or a date picker
+- Keep the content short and close it when the task is done
+
+## Don't
+
+- Don't use it for read-only hints: use Tooltip
+- Don't use it for menus of actions: use Dropdown Menu
+- Don't put large forms in it: use Dialog or Sheet
+
+## Options
+
+- align and side to position it
+- PopoverHeader / PopoverTitle for structure
+
+## Accessibility and content
+
+- Focus moves into the popover; Escape closes and returns focus
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

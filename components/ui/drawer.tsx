@@ -4,30 +4,35 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Drawer as DrawerPrimitive } from "vaul"
 
+/** Panel that slides up from the bottom (mobile-friendly dialog). */
 function Drawer({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />
 }
 
+/** The element that opens the drawer. Use `asChild` to render your own Button. */
 function DrawerTrigger({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
+/** Renders the drawer at the end of the document body. The content part already uses it, so you rarely need it. */
 function DrawerPortal({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
 }
 
+/** Closes the drawer. Use `asChild` to render your own Button. */
 function DrawerClose({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
+/** Dimmed backdrop behind the drawer, using the overlay token. The content part already uses it, so you rarely need it. */
 function DrawerOverlay({
   className,
   ...props
@@ -44,6 +49,7 @@ function DrawerOverlay({
   )
 }
 
+/** The drawer panel that holds its content. */
 function DrawerContent({
   className,
   children,
@@ -71,6 +77,7 @@ function DrawerContent({
   )
 }
 
+/** Top section of the drawer, for the title and description. */
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -84,6 +91,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Bottom section of the drawer, usually for actions. */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -94,6 +102,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Title of the drawer. */
 function DrawerTitle({
   className,
   ...props
@@ -107,6 +116,7 @@ function DrawerTitle({
   )
 }
 
+/** Supporting text under the drawer title, in muted text. */
 function DrawerDescription({
   className,
   ...props

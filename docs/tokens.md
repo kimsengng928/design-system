@@ -19,10 +19,10 @@ Semantic tokens are what components use. Each one points to a primitive token, a
 | `--secondary` | Lower-emphasis actions (secondary button, badge). | `color.neutral.100` (oklch(97% 0 0)) | `color.neutral.800` (oklch(26.9% 0 0)) |
 | `--secondary-foreground` | Text on secondary. | `color.neutral.900` (oklch(20.5% 0 0)) | `color.neutral.50` (oklch(98.5% 0 0)) |
 | `--muted` | Subtle backgrounds (tabs list, skeleton areas, table footer). | `color.neutral.100` (oklch(97% 0 0)) | `color.neutral.800` (oklch(26.9% 0 0)) |
-| `--muted-foreground` | Secondary text: descriptions, placeholders, helper text. | `color.neutral.500` (oklch(55.6% 0 0)) | `color.neutral.400` (oklch(70.8% 0 0)) |
+| `--muted-foreground` | Secondary text: descriptions, placeholders, helper text. | `color.neutral.600` (oklch(43.9% 0 0)) | `color.neutral.400` (oklch(70.8% 0 0)) |
 | `--accent` | Hover and highlighted states (menu items, ghost button hover). | `color.neutral.100` (oklch(97% 0 0)) | `color.neutral.800` (oklch(26.9% 0 0)) |
 | `--accent-foreground` | Text on accent. | `color.neutral.900` (oklch(20.5% 0 0)) | `color.neutral.50` (oklch(98.5% 0 0)) |
-| `--destructive` | Errors and destructive actions. | `color.red.600` (oklch(57.7% 0.245 27.325)) | `color.red.400` (oklch(70.4% 0.191 22.216)) |
+| `--destructive` | Errors and destructive actions. | `color.red.700` (oklch(50.5% 0.213 27.518)) | `color.red.400` (oklch(70.4% 0.191 22.216)) |
 | `--destructive-foreground` | Text and icons on destructive (destructive button and badge). | `color.white` (oklch(1 0 0)) | `color.white` (oklch(1 0 0)) |
 | `--border` | Default border and divider colour. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-10` (oklch(1 0 0 / 10%)) |
 | `--input` | Border of form controls. | `color.neutral.200` (oklch(92.2% 0 0)) | `color.alpha.white-15` (oklch(1 0 0 / 15%)) |

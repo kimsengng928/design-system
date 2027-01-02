@@ -6,12 +6,14 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
 
+/** Modal that interrupts the user to confirm an important action. */
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
+/** The element that opens the alert dialog. Use `asChild` to render your own Button. */
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -20,6 +22,7 @@ function AlertDialogTrigger({
   )
 }
 
+/** Renders the alert dialog at the end of the document body. The content part already uses it, so you rarely need it. */
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
@@ -28,6 +31,7 @@ function AlertDialogPortal({
   )
 }
 
+/** Dimmed backdrop behind the alert dialog, using the overlay token. The content part already uses it, so you rarely need it. */
 function AlertDialogOverlay({
   className,
   ...props
@@ -44,11 +48,13 @@ function AlertDialogOverlay({
   )
 }
 
+/** The alert dialog panel that holds its content. */
 function AlertDialogContent({
   className,
   size = "default",
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
+  /** Width of the alert dialog. */
   size?: "default" | "sm"
 }) {
   return (
@@ -67,6 +73,7 @@ function AlertDialogContent({
   )
 }
 
+/** Top section of the alert dialog, for the title and description. */
 function AlertDialogHeader({
   className,
   ...props
@@ -83,6 +90,7 @@ function AlertDialogHeader({
   )
 }
 
+/** Bottom section of the alert dialog, usually for actions. */
 function AlertDialogFooter({
   className,
   ...props
@@ -99,6 +107,7 @@ function AlertDialogFooter({
   )
 }
 
+/** Title of the alert dialog. */
 function AlertDialogTitle({
   className,
   ...props
@@ -115,6 +124,7 @@ function AlertDialogTitle({
   )
 }
 
+/** Supporting text under the alert dialog title, in muted text. */
 function AlertDialogDescription({
   className,
   ...props
@@ -128,6 +138,7 @@ function AlertDialogDescription({
   )
 }
 
+/** Optional icon area shown above the title. */
 function AlertDialogMedia({
   className,
   ...props
@@ -144,13 +155,19 @@ function AlertDialogMedia({
   )
 }
 
+/** Button that confirms the action. Use `variant="destructive"` for actions that can't be undone. */
 function AlertDialogAction({
   className,
   variant = "default",
   size = "default",
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+}: (React.ComponentProps<typeof AlertDialogPrimitive.Action> &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) & {
+  /** Button style. Use `destructive` for actions that can't be undone. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+}) {
   return (
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Action
@@ -162,13 +179,19 @@ function AlertDialogAction({
   )
 }
 
+/** Button that closes the alert dialog without doing anything. Gets focus first. */
 function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Cancel> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+}: (React.ComponentProps<typeof AlertDialogPrimitive.Cancel> &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) & {
+  /** Button style. Keep the default `outline`. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+}) {
   return (
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Cancel

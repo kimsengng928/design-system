@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Direction } from "radix-ui"
 
+/** Provider that sets left-to-right or right-to-left layout. No visual styling. */
 function DirectionProvider({
   dir,
   direction,

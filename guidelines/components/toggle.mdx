@@ -1,0 +1,62 @@
+{/* Usage guidance for the Toggle component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as ToggleStories from "../../stories/components/toggle.stories"
+
+<Meta of={ToggleStories} />
+
+# Toggle
+
+Button that switches between on and off.
+
+```tsx
+import { Toggle } from "@/components/ui/toggle"
+```
+
+## Usage
+
+```tsx
+<Toggle>Toggle</Toggle>
+```
+
+## When to use
+
+- A single button that turns a formatting or view option on and off: bold, mute, show grid
+
+## When not to use
+
+- Settings: use [Switch](?path=/docs/components-switch--docs)
+- Actions: use [Button](?path=/docs/components-button--docs)
+
+## Related
+
+- [Toggle Group](?path=/docs/components-toggle-group--docs)
+- [Switch](?path=/docs/components-switch--docs)
+- [Button](?path=/docs/components-button--docs)
+
+## Do
+
+- Use it for on/off formatting controls such as bold or italic
+- Give icon-only toggles an aria-label
+
+## Don't
+
+- Don't use it for settings: use Switch
+- Don't use it for actions: use Button
+
+## Options
+
+- `variant="default"` or `"outline"`
+- `size="sm"`, `"default"`, `"lg"`
+- pressed / onPressedChange for controlled state
+
+## Accessibility and content
+
+- Icon-only toggles need an aria-label
+- Pressed state is announced to screen readers
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

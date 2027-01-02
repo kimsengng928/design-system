@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Icons",
-  tags: ["autodocs"],
   parameters: { layout: "fullscreen" },
 } satisfies Meta
 
@@ -63,7 +64,6 @@ export const AllIcons: Story = { tags: ["!dev"], name: "All Lucide icons", rende
 
 export const Sizes: Story = {
   tags: ["!dev"],
-  name: "Sizes",
   render: () => {
     const Icon = icons.Bell
     return (

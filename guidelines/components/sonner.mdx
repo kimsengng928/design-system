@@ -1,0 +1,61 @@
+{/* Usage guidance for the Sonner component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SonnerStories from "../../stories/components/sonner.stories"
+
+<Meta of={SonnerStories} />
+
+# Sonner
+
+Toast notifications (built on the Sonner library).
+
+```tsx
+import { toast } from "sonner"
+```
+
+## Usage
+
+```tsx
+toast("Event has been created.")
+```
+
+## When to use
+
+- Brief, non-blocking notifications after an action: "Saved", "Message sent", with an optional Undo
+
+## When not to use
+
+- Errors that need attention or stay relevant: use [Alert](?path=/docs/components-alert--docs)
+- Decisions: use [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+
+## Related
+
+- [Alert](?path=/docs/components-alert--docs)
+- [Alert Dialog](?path=/docs/components-alert-dialog--docs)
+
+## Do
+
+- Keep toasts short and add an Undo action where it helps
+- Place one Toaster at the app root
+
+## Don't
+
+- Don't put essential information only in a toast; it disappears
+- Don't use it for errors that stay relevant: use Alert
+
+## Options
+
+- toast(), toast.success(), toast.error(), toast.promise()
+- action for Undo
+- Place one Toaster at the app root
+
+## Accessibility and content
+
+- Keep messages short
+- Don't put essential information only in a toast; it disappears
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

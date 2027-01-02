@@ -1,0 +1,83 @@
+{/* Usage guidance for the Drawer component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as DrawerStories from "../../stories/components/drawer.stories"
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Panel that slides up from the bottom (mobile-friendly dialog).
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+```
+
+## Usage
+
+```tsx
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Are you absolutely sure?</DrawerTitle>
+      <DrawerDescription>This action cannot be undone.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Submit</Button>
+      <DrawerClose>
+        <Button variant="outline">Cancel</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## When to use
+
+- Bottom panels on mobile for quick actions, filters or short forms
+
+## When not to use
+
+- Desktop dialogs: use [Dialog](?path=/docs/components-dialog--docs) (or show [Drawer](?path=/docs/components-drawer--docs) on mobile and [Dialog](?path=/docs/components-dialog--docs) on desktop)
+- Side navigation or wide forms: use [Sheet](?path=/docs/components-sheet--docs)
+
+## Related
+
+- [Dialog](?path=/docs/components-dialog--docs)
+- [Sheet](?path=/docs/components-sheet--docs)
+
+## Do
+
+- Use it for mobile, and show Dialog on desktop for the same content
+- Keep the handle so people know they can drag it
+
+## Don't
+
+- Don't use it for desktop-only dialogs
+- Don't use it for side navigation: use Sheet or Sidebar
+
+## Options
+
+- Drag the handle to dismiss
+- DrawerHeader, DrawerFooter for structure
+
+## Accessibility and content
+
+- Needs a DrawerTitle
+- Keep content short; it should fit without much scrolling
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

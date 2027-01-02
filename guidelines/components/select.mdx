@@ -1,0 +1,83 @@
+{/* Usage guidance for the Select component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SelectStories from "../../stories/components/select.stories"
+
+<Meta of={SelectStories} />
+
+# Select
+
+Choose one option from a dropdown list.
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+```
+
+## Usage
+
+```tsx
+<Select>
+  <SelectTrigger className="w-[180px]">
+    <SelectValue placeholder="Theme" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectItem value="light">Light</SelectItem>
+      <SelectItem value="dark">Dark</SelectItem>
+      <SelectItem value="system">System</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
+## When to use
+
+- Choosing one option from a list (about 5–15 items) in a form
+
+## When not to use
+
+- Fewer options: use [Radio Group](?path=/docs/components-radio-group--docs)
+- Long or searchable lists: use [Combobox](?path=/docs/components-combobox--docs)
+- Actions: use [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+
+## Related
+
+- [Native Select](?path=/docs/components-native-select--docs)
+- [Combobox](?path=/docs/components-combobox--docs)
+- [Radio Group](?path=/docs/components-radio-group--docs)
+- [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+
+## Do
+
+- Use it for one choice from about 5 to 15 options
+- Give it a placeholder with SelectValue and a FieldLabel
+
+## Don't
+
+- Don't use it for fewer options: use Radio Group
+- Don't use it for long searchable lists: use Combobox
+- Don't use it for actions: use Dropdown Menu
+
+## Options
+
+- `size="sm"` or `"default"`
+- SelectGroup and SelectLabel to group options
+- placeholder via SelectValue
+
+## Accessibility and content
+
+- Always pair with a Label
+- Don't use a placeholder as the only label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

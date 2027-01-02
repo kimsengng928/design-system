@@ -1,0 +1,70 @@
+{/* Usage guidance for the Tooltip component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as TooltipStories from "../../stories/components/tooltip.stories"
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+Short text label shown on hover or focus.
+
+```tsx
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+```
+
+## Usage
+
+```tsx
+<Tooltip>
+  <TooltipTrigger>Hover</TooltipTrigger>
+  <TooltipContent>
+    <p>Add to library</p>
+  </TooltipContent>
+</Tooltip>
+```
+
+## When to use
+
+- Short labels for icon-only buttons and brief hints on hover or focus
+
+## When not to use
+
+- Essential information (not available on touch): show it inline
+- Rich or interactive content: use [Popover](?path=/docs/components-popover--docs) or [Hover Card](?path=/docs/components-hover-card--docs)
+
+## Related
+
+- [Hover Card](?path=/docs/components-hover-card--docs)
+- [Popover](?path=/docs/components-popover--docs)
+- [Kbd](?path=/docs/components-kbd--docs)
+
+## Do
+
+- Use it to label icon-only buttons and show shortcuts
+- Keep the text to a few words
+
+## Don't
+
+- Don't put essential information only in a Tooltip; touch screens can't hover
+- Don't put links or buttons in it: use Popover
+
+## Options
+
+- side and align to position it
+- delayDuration on TooltipProvider
+
+## Accessibility and content
+
+- Keep to a few words
+- Tooltip text should not replace an accessible name; still give icon buttons an aria-label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

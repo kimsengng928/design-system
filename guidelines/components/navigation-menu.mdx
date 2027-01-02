@@ -1,0 +1,79 @@
+{/* Usage guidance for the Navigation Menu component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as NavigationMenuStories from "../../stories/components/navigation-menu.stories"
+
+<Meta of={NavigationMenuStories} />
+
+# Navigation Menu
+
+Site navigation with dropdown panels.
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+```
+
+## Usage
+
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink>Link</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## When to use
+
+- Top-level website navigation with dropdown panels of links
+
+## When not to use
+
+- App navigation with many sections: use [Sidebar](?path=/docs/components-sidebar--docs)
+- Action menus: use [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+
+## Related
+
+- [Sidebar](?path=/docs/components-sidebar--docs)
+- [Dropdown Menu](?path=/docs/components-dropdown-menu--docs)
+- [Menubar](?path=/docs/components-menubar--docs)
+- [Breadcrumb](?path=/docs/components-breadcrumb--docs)
+
+## Do
+
+- Use it for the top navigation of a website
+- Keep top-level labels short
+
+## Don't
+
+- Don't use it for app navigation with many sections: use Sidebar
+- Don't use it for action menus: use Dropdown Menu
+
+## Options
+
+- NavigationMenuContent for rich panels
+- NavigationMenuLink for items
+- viewport to animate between panels
+
+## Accessibility and content
+
+- Use real links for navigation
+- Mark the current page
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

@@ -4,11 +4,13 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
+/** User image with a fallback for initials. */
 function Avatar({
   className,
   size = "default",
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root> & {
+  /** Size of the avatar. */
   size?: "default" | "sm" | "lg"
 }) {
   return (
@@ -24,6 +26,7 @@ function Avatar({
   )
 }
 
+/** The person's picture. Give it an alt text with their name. */
 function AvatarImage({
   className,
   ...props
@@ -37,6 +40,7 @@ function AvatarImage({
   )
 }
 
+/** Initials or an icon shown while the image loads or when there is none. Always include it. */
 function AvatarFallback({
   className,
   ...props
@@ -53,6 +57,7 @@ function AvatarFallback({
   )
 }
 
+/** Small status dot on the avatar, such as online. */
 function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -69,6 +74,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/** Overlapping stack of avatars. */
 function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -82,6 +88,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** The "+3" count at the end of an avatar group. */
 function AvatarGroupCount({
   className,
   ...props

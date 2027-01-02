@@ -1,0 +1,60 @@
+{/* Usage guidance for the Switch component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SwitchStories from "../../stories/components/switch.stories"
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+On/off toggle for a setting.
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+```
+
+## Usage
+
+```tsx
+<Switch />
+```
+
+## When to use
+
+- Turning a setting on or off with immediate effect
+
+## When not to use
+
+- Choices that apply on submit: use [Checkbox](?path=/docs/components-checkbox--docs)
+- Choosing between two options that aren't on/off: use [Radio Group](?path=/docs/components-radio-group--docs) or [Toggle Group](?path=/docs/components-toggle-group--docs)
+
+## Related
+
+- [Checkbox](?path=/docs/components-checkbox--docs)
+- [Toggle](?path=/docs/components-toggle--docs)
+- [Radio Group](?path=/docs/components-radio-group--docs)
+
+## Do
+
+- Use it for settings that apply immediately
+- Pair it with a Label that says what it turns on
+
+## Don't
+
+- Don't use it for choices that apply on submit: use Checkbox
+- Don't use it for two options that aren't on and off
+
+## Options
+
+- `size="sm"` or `"default"`
+- Use with Field `orientation="horizontal"` for label and description
+
+## Accessibility and content
+
+- Label says what is on ("Email notifications"), not "On/Off"
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

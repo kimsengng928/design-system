@@ -1,0 +1,91 @@
+{/* Usage guidance for the Alert Dialog component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as AlertDialogStories from "../../stories/components/alert-dialog.stories"
+
+<Meta of={AlertDialogStories} />
+
+# Alert Dialog
+
+Modal that interrupts the user to confirm an important action.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+```
+
+## Usage
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        from our servers.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## When to use
+
+- Confirming a destructive or irreversible action (delete, discard, sign out of all devices)
+- Any decision the user must make before continuing
+
+## When not to use
+
+- General information or forms: use [Dialog](?path=/docs/components-dialog--docs)
+- Non-blocking feedback: use [Sonner](?path=/docs/components-sonner--docs) (toast) or [Alert](?path=/docs/components-alert--docs)
+
+## Related
+
+- [Dialog](?path=/docs/components-dialog--docs)
+- [Sonner](?path=/docs/components-sonner--docs)
+- [Alert](?path=/docs/components-alert--docs)
+
+## Do
+
+- Name the action in the title and the confirm button ("Delete project?", "Delete")
+- Use `variant="destructive"` on AlertDialogAction when the action can't be undone
+
+## Don't
+
+- Don't use it for information that needs no decision: use Sonner or Alert
+- Don't label buttons "Yes" and "No"
+
+## Options
+
+- `size="default"` or `"sm"` (compact, for short confirmations)
+- Use AlertDialogAction for the confirming button; give destructive actions `variant="destructive"`
+
+## Accessibility and content
+
+- Title states the action as a question ("Delete this project?")
+- Description explains the consequence
+- Name buttons with the verb ("Delete", "Cancel"), never "Yes" / "No"
+- Focus starts on Cancel; Escape closes
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

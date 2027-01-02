@@ -1,0 +1,76 @@
+{/* Usage guidance for the Carousel component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as CarouselStories from "../../stories/components/carousel.stories"
+
+<Meta of={CarouselStories} />
+
+# Carousel
+
+Horizontally scrolling set of slides with previous and next buttons.
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+```
+
+## Usage
+
+```tsx
+<Carousel>
+  <CarouselContent>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+## When to use
+
+- Browsing a small set of visual items in limited space: product images, testimonials
+
+## When not to use
+
+- Important content people must see (most users never swipe past the first slide)
+- Long lists: use a grid or [Scroll Area](?path=/docs/components-scroll-area--docs)
+
+## Related
+
+- [Scroll Area](?path=/docs/components-scroll-area--docs)
+- [Aspect Ratio](?path=/docs/components-aspect-ratio--docs)
+- [Tabs](?path=/docs/components-tabs--docs)
+
+## Do
+
+- Keep the previous and next buttons (CarouselPrevious, CarouselNext)
+- Show a slide count or indicator when there are many slides
+
+## Don't
+
+- Don't put important content only on later slides
+- Don't autoplay without a way to pause
+
+## Options
+
+- `orientation="horizontal"` or `"vertical"`
+- opts to control looping and alignment
+- plugins such as Autoplay (use with care)
+
+## Accessibility and content
+
+- Previous and next buttons are labelled for screen readers
+- Don't autoplay without a pause control
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

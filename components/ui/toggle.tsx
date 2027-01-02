@@ -27,13 +27,19 @@ const toggleVariants = cva(
   }
 )
 
+/** Button that switches between on and off. */
 function Toggle({
   className,
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof TogglePrimitive.Root> &
-  VariantProps<typeof toggleVariants>) {
+}: (React.ComponentProps<typeof TogglePrimitive.Root> &
+  VariantProps<typeof toggleVariants>) & {
+  /** Visual style: `default` or `outline`. */
+  variant?: VariantProps<typeof toggleVariants>["variant"]
+  /** Size of the component. */
+  size?: VariantProps<typeof toggleVariants>["size"]
+}) {
   return (
     <TogglePrimitive.Root
       data-slot="toggle"

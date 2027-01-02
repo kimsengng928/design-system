@@ -6,7 +6,7 @@ import { Slot } from "radix-ui"
 import { Button } from "@/components/ui/button"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-focus focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
@@ -23,16 +23,23 @@ const attachmentVariants = cva(
   }
 )
 
+/** File or media attachment card with title, description and actions (chat and messaging). */
 function Attachment({
   className,
   state = "done",
   size = "default",
   orientation = "horizontal",
   ...props
-}: React.ComponentProps<"div"> &
+}: (React.ComponentProps<"div"> &
   VariantProps<typeof attachmentVariants> & {
+    /** Upload state of the file, such as uploading or error. */
     state?: "idle" | "uploading" | "processing" | "error" | "done"
-  }) {
+  }) & {
+  /** Size of the attachment card. */
+  size?: VariantProps<typeof attachmentVariants>["size"]
+  /** Lay the parts out horizontally or vertically. */
+  orientation?: VariantProps<typeof attachmentVariants>["orientation"]
+}) {
   return (
     <div
       data-slot="attachment"
@@ -61,11 +68,15 @@ const attachmentMediaVariants = cva(
   }
 )
 
+/** Icon, image or avatar area of the attachment. */
 function AttachmentMedia({
   className,
   variant = "icon",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof attachmentMediaVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof attachmentMediaVariants>) & {
+  /** Use `icon` for a file icon or `image` for a preview. */
+  variant?: VariantProps<typeof attachmentMediaVariants>["variant"]
+}) {
   return (
     <div
       data-slot="attachment-media"
@@ -76,6 +87,7 @@ function AttachmentMedia({
   )
 }
 
+/** Holds the attachment's title and description. */
 function AttachmentContent({
   className,
   ...props
@@ -92,6 +104,7 @@ function AttachmentContent({
   )
 }
 
+/** File name or title of the attachment. */
 function AttachmentTitle({
   className,
   ...props
@@ -108,6 +121,7 @@ function AttachmentTitle({
   )
 }
 
+/** File type, size or other details of the attachment. */
 function AttachmentDescription({
   className,
   ...props
@@ -125,6 +139,7 @@ function AttachmentDescription({
   )
 }
 
+/** Container for the attachment's action buttons. */
 function AttachmentActions({
   className,
   ...props
@@ -141,12 +156,20 @@ function AttachmentActions({
   )
 }
 
+/** Action button of the attachment. */
 function AttachmentAction({
   className,
   variant,
   size = "icon-xs",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: (React.ComponentProps<typeof Button>) & {
+  /** Visual style. */
+  variant?: React.ComponentProps<typeof Button>["variant"]
+  /** Size of the component. */
+  size?: React.ComponentProps<typeof Button>["size"]
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: React.ComponentProps<typeof Button>["asChild"]
+}) {
   return (
     <Button
       data-slot="attachment-action"
@@ -158,12 +181,14 @@ function AttachmentAction({
   )
 }
 
+/** Makes the whole attachment clickable, for example to open or preview the file. */
 function AttachmentTrigger({
   className,
   asChild = false,
   type,
   ...props
 }: React.ComponentProps<"button"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "button"
@@ -178,6 +203,7 @@ function AttachmentTrigger({
   )
 }
 
+/** Lays out several attachments in a row or grid. */
 function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

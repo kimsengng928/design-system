@@ -1,0 +1,70 @@
+{/* Usage guidance for the Tabs component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as TabsStories from "../../stories/components/tabs.stories"
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Switch between views in the same space.
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+```
+
+## Usage
+
+```tsx
+<Tabs defaultValue="account" className="w-[400px]">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Make changes to your account here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+</Tabs>
+```
+
+## When to use
+
+- Switching between related views of the same subject without leaving the page
+
+## When not to use
+
+- Steps in a sequence: use a stepper or separate pages
+- Page navigation: use links
+- Comparing content side by side
+
+## Related
+
+- [Toggle Group](?path=/docs/components-toggle-group--docs)
+- [Accordion](?path=/docs/components-accordion--docs)
+- [Navigation Menu](?path=/docs/components-navigation-menu--docs)
+
+## Do
+
+- Use short tab labels that say what each view shows
+- Keep all tabs at the same level of importance
+
+## Don't
+
+- Don't use Tabs for steps in a sequence
+- Don't use Tabs for page navigation: use links
+
+## Options
+
+- `variant="default"` (pill) or `"line"` (underlined)
+- defaultValue sets the first tab
+- orientation for vertical tabs
+
+## Accessibility and content
+
+- Arrow keys move between tabs
+- Keep tab labels short (one or two words)
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

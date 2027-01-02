@@ -1,0 +1,80 @@
+{/* Usage guidance for the Card component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as CardStories from "../../stories/components/card.stories"
+
+<Meta of={CardStories} />
+
+# Card
+
+Container with header, content and footer.
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+```
+
+## Usage
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Card Title</CardTitle>
+    <CardDescription>Card Description</CardDescription>
+    <CardAction>Card Action</CardAction>
+  </CardHeader>
+  <CardContent>
+    <p>Card Content</p>
+  </CardContent>
+  <CardFooter>
+    <p>Card Footer</p>
+  </CardFooter>
+</Card>
+```
+
+## When to use
+
+- Grouping related content and actions about one subject: a summary, a settings section, a form
+
+## When not to use
+
+- Every block of content on a page (too many cards add noise)
+- Clickable list rows: use [Item](?path=/docs/components-item--docs)
+
+## Related
+
+- [Item](?path=/docs/components-item--docs)
+- [Accordion](?path=/docs/components-accordion--docs)
+- [Table](?path=/docs/components-table--docs)
+
+## Do
+
+- Use CardHeader, CardContent and CardFooter in that order
+- Put the main action in CardFooter or CardAction
+
+## Don't
+
+- Don't wrap every block of a page in a Card
+- Don't nest Cards inside Cards
+
+## Options
+
+- Structure: CardHeader (CardTitle, CardDescription, CardAction), CardContent, CardFooter
+
+## Accessibility and content
+
+- Use a real heading level for CardTitle in context
+- Keep the main action in CardFooter or CardAction
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

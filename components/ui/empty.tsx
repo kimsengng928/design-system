@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
+/** Empty state with icon, title, description and actions. */
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -14,6 +15,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Top section of the empty, for the title and description. */
 function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -42,11 +44,15 @@ const emptyMediaVariants = cva(
   }
 )
 
+/** Icon or image at the top of the empty state. Use `variant="icon"` for a Lucide icon. */
 function EmptyMedia({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) & {
+  /** Use `icon` to show a Lucide icon in a tinted square. */
+  variant?: VariantProps<typeof emptyMediaVariants>["variant"]
+}) {
   return (
     <div
       data-slot="empty-icon"
@@ -57,6 +63,7 @@ function EmptyMedia({
   )
 }
 
+/** Title of the empty. */
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -67,6 +74,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** Supporting text under the empty title, in muted text. */
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
@@ -80,6 +88,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** Area for the next-step actions, such as a Button. */
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

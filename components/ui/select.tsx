@@ -5,30 +5,35 @@ import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 import { Select as SelectPrimitive } from "radix-ui"
 
+/** Choose one option from a dropdown list. */
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
+/** Groups related items in the select. */
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
+/** Shows the selected value, or the `placeholder`. */
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
+/** The button that shows the selected value and opens the list. */
 function SelectTrigger({
   className,
   size = "default",
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  /** Height of the trigger. */
   size?: "sm" | "default"
 }) {
   return (
@@ -49,6 +54,7 @@ function SelectTrigger({
   )
 }
 
+/** The select panel that holds its content. */
 function SelectContent({
   className,
   children,
@@ -86,6 +92,7 @@ function SelectContent({
   )
 }
 
+/** Non-interactive heading for a group of items in the select. */
 function SelectLabel({
   className,
   ...props
@@ -99,6 +106,7 @@ function SelectLabel({
   )
 }
 
+/** One item in the select. */
 function SelectItem({
   className,
   children,
@@ -126,6 +134,7 @@ function SelectItem({
   )
 }
 
+/** Divider line between groups in the select. */
 function SelectSeparator({
   className,
   ...props
@@ -139,6 +148,7 @@ function SelectSeparator({
   )
 }
 
+/** Scrolls the list up when it is too long. SelectContent already uses it. */
 function SelectScrollUpButton({
   className,
   ...props
@@ -157,6 +167,7 @@ function SelectScrollUpButton({
   )
 }
 
+/** Scrolls the list down when it is too long. SelectContent already uses it. */
 function SelectScrollDownButton({
   className,
   ...props

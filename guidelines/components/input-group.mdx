@@ -1,0 +1,73 @@
+{/* Usage guidance for the Input Group component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as InputGroupStories from "../../stories/components/input-group.stories"
+
+<Meta of={InputGroupStories} />
+
+# Input Group
+
+Input with attached icons, text or buttons.
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+## Usage
+
+```tsx
+<InputGroup>
+  <InputGroupInput placeholder="Search..." />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## When to use
+
+- Inputs with attached icons, text, buttons or a character count: search with an icon, URL with a prefix, a chat composer
+
+## When not to use
+
+- Plain text inputs: use [Input](?path=/docs/components-input--docs)
+
+## Related
+
+- [Input](?path=/docs/components-input--docs)
+- [Button Group](?path=/docs/components-button-group--docs)
+- [Field](?path=/docs/components-field--docs)
+
+## Do
+
+- Use InputGroupAddon for icons, text and InputGroupButton
+- Give icon-only InputGroupButtons an aria-label
+
+## Don't
+
+- Don't use it for a plain text field: use Input
+- Don't position icons over an Input with absolute positioning
+
+## Options
+
+- InputGroupAddon `align="inline-start"`, `"inline-end"`, `"block-start"`, `"block-end"`
+- InputGroupButton `size="xs"`, `"sm"`, `"icon-xs"`, `"icon-sm"`
+- Works with Textarea too
+
+## Accessibility and content
+
+- Icon-only add-on buttons need an aria-label
+- Don't put the label inside the group; keep a visible Label
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

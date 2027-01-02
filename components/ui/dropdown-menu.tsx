@@ -5,12 +5,14 @@ import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
+/** Menu that opens from a button. */
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+/** Renders the dropdown menu at the end of the document body. The content part already uses it, so you rarely need it. */
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
@@ -19,6 +21,7 @@ function DropdownMenuPortal({
   )
 }
 
+/** The element that opens the dropdown menu. Use `asChild` to render your own Button. */
 function DropdownMenuTrigger({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -30,6 +33,7 @@ function DropdownMenuTrigger({
   )
 }
 
+/** The dropdown menu panel that holds its content. */
 function DropdownMenuContent({
   className,
   sideOffset = 4,
@@ -50,6 +54,7 @@ function DropdownMenuContent({
   )
 }
 
+/** Groups related items in the dropdown menu. */
 function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
@@ -58,13 +63,16 @@ function DropdownMenuGroup({
   )
 }
 
+/** One item in the dropdown menu. */
 function DropdownMenuItem({
   className,
   inset,
   variant = "default",
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
+  /** Use `destructive` for items that delete. */
   variant?: "default" | "destructive"
 }) {
   return (
@@ -81,6 +89,7 @@ function DropdownMenuItem({
   )
 }
 
+/** Menu item with a checkbox that can be turned on and off. */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -107,6 +116,7 @@ function DropdownMenuCheckboxItem({
   )
 }
 
+/** Group of radio items in the dropdown menu; only one can be chosen. */
 function DropdownMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
@@ -118,6 +128,7 @@ function DropdownMenuRadioGroup({
   )
 }
 
+/** Item in a radio group; only one item in the group can be selected. */
 function DropdownMenuRadioItem({
   className,
   children,
@@ -142,11 +153,13 @@ function DropdownMenuRadioItem({
   )
 }
 
+/** Non-interactive heading for a group of items in the dropdown menu. */
 function DropdownMenuLabel({
   className,
   inset,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -162,6 +175,7 @@ function DropdownMenuLabel({
   )
 }
 
+/** Divider line between groups in the dropdown menu. */
 function DropdownMenuSeparator({
   className,
   ...props
@@ -175,6 +189,7 @@ function DropdownMenuSeparator({
   )
 }
 
+/** Keyboard shortcut text shown at the end of an item. */
 function DropdownMenuShortcut({
   className,
   ...props
@@ -191,18 +206,21 @@ function DropdownMenuShortcut({
   )
 }
 
+/** Wraps a nested submenu: a SubTrigger and its SubContent. */
 function DropdownMenuSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
   return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
 }
 
+/** Item that opens a nested submenu. */
 function DropdownMenuSubTrigger({
   className,
   inset,
   children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
+  /** Indent the item so it lines up with items that have an icon. */
   inset?: boolean
 }) {
   return (
@@ -221,6 +239,7 @@ function DropdownMenuSubTrigger({
   )
 }
 
+/** Panel of a nested submenu. */
 function DropdownMenuSubContent({
   className,
   ...props

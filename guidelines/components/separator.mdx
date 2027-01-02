@@ -1,0 +1,58 @@
+{/* Usage guidance for the Separator component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as SeparatorStories from "../../stories/components/separator.stories"
+
+<Meta of={SeparatorStories} />
+
+# Separator
+
+Horizontal or vertical divider line.
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+```
+
+## Usage
+
+```tsx
+<Separator />
+```
+
+## When to use
+
+- Dividing content into groups: in menus, toolbars, between sections
+
+## When not to use
+
+- Spacing alone is enough (prefer space over lines)
+
+## Related
+
+- [Marker](?path=/docs/components-marker--docs)
+- [Card](?path=/docs/components-card--docs)
+
+## Do
+
+- Use it to separate groups of content or menu items
+- Set `orientation="vertical"` between inline items
+
+## Don't
+
+- Don't add a line where spacing alone is enough
+- Don't use a border class on a div instead
+
+## Options
+
+- `orientation="horizontal"` or `"vertical"`
+- decorative (default) hides it from screen readers
+
+## Accessibility and content
+
+- Use semantic sections or headings when the split matters
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

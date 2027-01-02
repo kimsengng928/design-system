@@ -1,0 +1,62 @@
+{/* Usage guidance for the Badge component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as BadgeStories from "../../stories/components/badge.stories"
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+Small label for status, count or category.
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+```
+
+## Usage
+
+```tsx
+<Badge variant="default | outline | secondary | destructive">Badge</Badge>
+```
+
+## When to use
+
+- Short status, category or count labels next to content ("New", "Draft", "3")
+
+## When not to use
+
+- Anything clickable that triggers an action: use [Button](?path=/docs/components-button--docs)
+- Long text (keep to 1–3 words)
+- Removable filter chips: use [Toggle Group](?path=/docs/components-toggle-group--docs) or a [Button](?path=/docs/components-button--docs)
+
+## Related
+
+- [Button](?path=/docs/components-button--docs)
+- [Toggle Group](?path=/docs/components-toggle-group--docs)
+- [Avatar](?path=/docs/components-avatar--docs)
+
+## Do
+
+- Keep labels to 1 to 3 words
+- Use one variant per meaning, for example `destructive` only for errors
+
+## Don't
+
+- Don't make a Badge clickable to trigger an action: use Button
+- Don't rely on colour alone; the text must say the status
+
+## Options
+
+- `variant="default"` (high emphasis), `"secondary"` (neutral), `"outline"` (subtle), `"destructive"` (errors), `"ghost"`, `"link"`
+- Use asChild to render as a link when the badge navigates
+
+## Accessibility and content
+
+- Don't use colour as the only signal; the text must say the status
+- Keep wording consistent across the product (one word per status)
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

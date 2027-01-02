@@ -37,16 +37,23 @@ const buttonVariants = cva(
   }
 )
 
+/** Triggers an action. Variants: default, destructive, outline, secondary, ghost, link. */
 function Button({
   className,
   variant = "default",
   size = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
+}: (React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
+    /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
     asChild?: boolean
-  }) {
+  }) & {
+  /** Visual style: `default` for the main action (one per area), `secondary` or `outline` for other actions, `ghost` for toolbars, `destructive` for deleting, `link` for inline text actions. */
+  variant?: VariantProps<typeof buttonVariants>["variant"]
+  /** Height and padding. Use the `icon` sizes for icon-only buttons, with an aria-label. */
+  size?: VariantProps<typeof buttonVariants>["size"]
+}) {
   const Comp = asChild ? Slot.Root : "button"
 
   return (

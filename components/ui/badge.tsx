@@ -25,13 +25,18 @@ const badgeVariants = cva(
   }
 )
 
+/** Small label for status, count or category. */
 function Badge({
   className,
   variant = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+}: (React.ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants> & { /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
+  asChild?: boolean }) & {
+  /** Visual style: `default` for high emphasis, `secondary` for neutral, `outline` for subtle, `destructive` for errors. */
+  variant?: VariantProps<typeof badgeVariants>["variant"]
+}) {
   const Comp = asChild ? Slot.Root : "span"
 
   return (

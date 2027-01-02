@@ -4,11 +4,13 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
+/** On/off toggle for a setting. */
 function Switch({
   className,
   size = "default",
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root> & {
+  /** Size of the switch. */
   size?: "sm" | "default"
 }) {
   return (

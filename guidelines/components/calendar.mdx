@@ -1,0 +1,71 @@
+{/* Usage guidance for the Calendar component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as CalendarStories from "../../stories/components/calendar.stories"
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+Date picker grid for choosing a date or range.
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+```
+
+## Usage
+
+```tsx
+const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+return (
+  <Calendar
+    mode="single"
+    selected={date}
+    onSelect={setDate}
+    className="rounded-lg border"
+  />
+)
+```
+
+## When to use
+
+- Picking a date or a date range, usually inside a Popover as a date picker
+
+## When not to use
+
+- Typing a known date such as a birthday: use [Input](?path=/docs/components-input--docs) with a date format
+- Showing events over time: a calendar view needs a different component
+
+## Related
+
+- [Input](?path=/docs/components-input--docs)
+- [Popover](?path=/docs/components-popover--docs)
+- [Field](?path=/docs/components-field--docs)
+
+## Do
+
+- Put it in a Popover for date pickers (see Patterns / Date Picker)
+- Use `mode="range"` for date ranges
+
+## Don't
+
+- Don't use it to type known dates such as birthdays: use Input
+- Don't use it as an events calendar
+
+## Options
+
+- `mode="single"`, `"multiple"` or `"range"`
+- `captionLayout="dropdown"` for quick month/year jumps
+- disabled to block dates (past dates, weekends)
+
+## Accessibility and content
+
+- Supports arrow-key navigation
+- Always show the chosen date as text next to the trigger
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

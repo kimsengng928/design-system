@@ -1,0 +1,78 @@
+{/* Usage guidance for the Empty component, for people and AI agents. Agents read this source through Storybook's MCP server and skills. */}
+import { ArgTypes, Meta, Stories } from "@storybook/addon-docs/blocks"
+
+import * as EmptyStories from "../../stories/components/empty.stories"
+
+<Meta of={EmptyStories} />
+
+# Empty
+
+Empty state with icon, title, description and actions.
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+```
+
+## Usage
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <Icon />
+    </EmptyMedia>
+    <EmptyTitle>No data</EmptyTitle>
+    <EmptyDescription>No data found</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Add data</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## When to use
+
+- Empty states: no data yet, no search results, nothing to show
+
+## When not to use
+
+- Loading states: use [Skeleton](?path=/docs/components-skeleton--docs) or [Spinner](?path=/docs/components-spinner--docs)
+- Errors: use [Alert](?path=/docs/components-alert--docs)
+
+## Related
+
+- [Skeleton](?path=/docs/components-skeleton--docs)
+- [Spinner](?path=/docs/components-spinner--docs)
+- [Alert](?path=/docs/components-alert--docs)
+
+## Do
+
+- Say what is empty and give the next step as a Button
+- Use a Lucide icon in EmptyMedia
+
+## Don't
+
+- Don't use it while content is loading: use Skeleton or Spinner
+- Don't use it for errors: use Alert
+
+## Options
+
+- EmptyMedia `variant="default"` or `"icon"`
+- EmptyTitle, EmptyDescription, EmptyContent for actions
+
+## Accessibility and content
+
+- Explain why it's empty and give the next step ("Create your first project")
+
+<Stories title="Examples" includePrimary />
+
+## Props
+
+<ArgTypes />

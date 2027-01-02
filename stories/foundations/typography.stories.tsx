@@ -1,12 +1,13 @@
 // hand-written: type tokens, followed by shadcn's typography examples.
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import Demo from "@/stories/examples/typography-demo"
+import Demo from "@/stories/lib/typography-demo"
 import { TokenTable } from "@/stories/lib/token-table"
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Typography",
-  tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
 

@@ -21,11 +21,15 @@ const buttonGroupVariants = cva(
   }
 )
 
+/** Groups related buttons together as one control. */
 function ButtonGroup({
   className,
   orientation,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
+}: (React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) & {
+  /** Lay the buttons out in a row or a column. */
+  orientation?: VariantProps<typeof buttonGroupVariants>["orientation"]
+}) {
   return (
     <div
       role="group"
@@ -37,11 +41,13 @@ function ButtonGroup({
   )
 }
 
+/** Non-interactive text or label inside a button group. */
 function ButtonGroupText({
   className,
   asChild = false,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Render the child element instead, such as a link, keeping this component's styles and behaviour. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "div"
@@ -57,6 +63,7 @@ function ButtonGroupText({
   )
 }
 
+/** Divider between buttons in a button group. */
 function ButtonGroupSeparator({
   className,
   orientation = "vertical",

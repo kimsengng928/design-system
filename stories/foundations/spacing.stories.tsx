@@ -9,8 +9,9 @@ const STEPS = Object.entries(primitive.spacing).filter(([k]) => !k.startsWith("$
   .sort(([a], [b]) => parseFloat(a.replace("-", ".")) - parseFloat(b.replace("-", "."))) as [string, Token][]
 
 const meta = {
+  // Token tables, not a component: keep them out of the component list agents read.
+  tags: ["!manifest"],
   title: "Foundations/Spacing",
-  tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
 
@@ -19,7 +20,6 @@ type Story = StoryObj<typeof meta>
 
 export const Scale: Story = {
   tags: ["!dev"],
-  name: "Scale",
   render: () => (
     <div className="grid gap-1">
       <div className="grid grid-cols-[4rem_7rem_5rem_1fr] gap-4 px-2 pb-2 text-xs font-medium text-muted-foreground">

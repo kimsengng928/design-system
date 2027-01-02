@@ -38,6 +38,7 @@ function useChart() {
   return context
 }
 
+/** Wrapper for Recharts charts that applies chart-1 to chart-5 colours, tooltip and legend. */
 function ChartContainer({
   id,
   className,
@@ -46,10 +47,13 @@ function ChartContainer({
   initialDimension = INITIAL_DIMENSION,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Labels and colours for each data series. Use the `var(--chart-1)` to `var(--chart-5)` tokens. */
   config: ChartConfig
+  /** A Recharts chart, such as BarChart or LineChart. */
   children: React.ComponentProps<
     typeof RechartsPrimitive.ResponsiveContainer
   >["children"]
+  /** Size used before the chart has measured its container. */
   initialDimension?: {
     width: number
     height: number
@@ -80,7 +84,10 @@ function ChartContainer({
   )
 }
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+/** Writes the chart's colour variables. ChartContainer already uses it, so you rarely need it. */
+const ChartStyle = ({ id, config }: { /** The chart's id. */
+id: string; /** The chart config to write colour variables for. */
+config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme ?? config.color
   )
@@ -113,8 +120,10 @@ ${colorConfig
   )
 }
 
+/** Recharts tooltip. Pass `content={<ChartTooltipContent />}` for the design system's styling. */
 const ChartTooltip = RechartsPrimitive.Tooltip
 
+/** Styled tooltip content that reads labels and colours from the chart config. */
 function ChartTooltipContent({
   active,
   payload,
@@ -131,10 +140,15 @@ function ChartTooltipContent({
   labelKey,
 }: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
   React.ComponentProps<"div"> & {
+    /** Hide the label at the top of the tooltip. */
     hideLabel?: boolean
+    /** Hide the colour indicator next to each value. */
     hideIndicator?: boolean
+    /** Shape of the colour indicator: dot, line or dashed. */
     indicator?: "line" | "dot" | "dashed"
+    /** Data key to use for each value's name. */
     nameKey?: string
+    /** Data key to use for the label. */
     labelKey?: string
   } & Omit<
     RechartsPrimitive.DefaultTooltipContentProps<
@@ -269,8 +283,10 @@ function ChartTooltipContent({
   )
 }
 
+/** Recharts legend. Pass `content={<ChartLegendContent />}` for the design system's styling. */
 const ChartLegend = RechartsPrimitive.Legend
 
+/** Styled legend that reads labels and colours from the chart config. */
 function ChartLegendContent({
   className,
   hideIcon = false,
@@ -278,7 +294,9 @@ function ChartLegendContent({
   verticalAlign = "bottom",
   nameKey,
 }: React.ComponentProps<"div"> & {
+  /** Hide the colour icon next to each legend item. */
   hideIcon?: boolean
+  /** Data key to use for each item's name. */
   nameKey?: string
 } & RechartsPrimitive.DefaultLegendContentProps) {
   const { config } = useChart()
