@@ -18,7 +18,7 @@ color.alpha.white-10      --border (dark)                 Card: border, bg-card
 - **Semantic tokens** describe a purpose (`primary`, `muted-foreground`, `border`). They have the same names as shadcn's CSS variables, so every shadcn component works with them unchanged. Each one points to a primitive, with a different primitive in light and dark mode.
 - **Components** use semantic tokens only. [docs/components.md](docs/components.md) lists every shadcn component and the tokens it uses.
 
-The default values reproduce shadcn's **Neutral** theme exactly (checked token by token against shadcn's source, light and dark).
+The default values follow shadcn's **Neutral** theme (checked token by token against shadcn's source, light and dark), except two light-mode colours darkened one step to pass WCAG AA contrast: `muted-foreground` (neutral-600) and `destructive` (red-700).
 
 ## What's in the repo
 

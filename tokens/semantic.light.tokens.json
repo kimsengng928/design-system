@@ -47,7 +47,7 @@
       "$description": "Subtle backgrounds (tabs list, skeleton areas, table footer)."
     },
     "muted-foreground": {
-      "$value": "{color.neutral.500}",
+      "$value": "{color.neutral.600}",
       "$description": "Secondary text: descriptions, placeholders, helper text."
     },
     "accent": {
@@ -59,7 +59,7 @@
       "$description": "Text on accent."
     },
     "destructive": {
-      "$value": "{color.red.600}",
+      "$value": "{color.red.700}",
       "$description": "Errors and destructive actions."
     },
     "destructive-foreground": {
